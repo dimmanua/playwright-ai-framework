@@ -1,0 +1,1 @@
+Update `tests/fixtures/forms-fixture.ts` to import `{ test as base, expect }` from `./step-screenshot-fixture`, preserve its navigation to `/practice/forms` and wait for `#login-email`, then export `const test = base.extend(...)` so tests inherit the `step` fixture. Export `expect`. Use proper fixture typing, no `any`. Output the complete updated fixture file only.

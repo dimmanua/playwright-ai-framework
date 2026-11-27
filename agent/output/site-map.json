@@ -1,0 +1,376 @@
+{
+  "title": "Form Automation Practice | QA Playground | QA Playground",
+  "buttons": [
+    "",
+    "",
+    "",
+    "Practice5",
+    "Test Cases15",
+    "Learn",
+    "Login",
+    "Reset",
+    "💡 Show Hint",
+    "Save Details",
+    "Reset",
+    "💡 Show Hint",
+    "Save Address",
+    "Reset",
+    "💡 Show Hint",
+    "Save Interests",
+    "Reset",
+    "💡 Show Hint",
+    "Submit",
+    "Reset",
+    "💡 Show Hint",
+    "Selenium",
+    "Playwright",
+    "Cypress",
+    "All 15",
+    "✅ Positive",
+    "❌ Negative",
+    "⚠️ Edge",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "Playwright",
+    "Selenium",
+    "Cypress",
+    "Copy",
+    "Playwright",
+    "Selenium",
+    "Cypress",
+    "Copy",
+    "Playwright",
+    "Selenium",
+    "Cypress",
+    "Copy",
+    "Playwright",
+    "Selenium",
+    "Cypress",
+    "Copy",
+    "Playwright",
+    "Selenium",
+    "Cypress",
+    "Copy",
+    "Playwright",
+    "Selenium",
+    "Cypress",
+    "Copy",
+    "Playwright",
+    "Selenium",
+    "Cypress",
+    "Copy",
+    "Playwright",
+    "Selenium",
+    "Cypress",
+    "Copy",
+    "How do I fill and submit a form with Selenium WebDriver?>",
+    "How do I test form validation errors in Playwright?>",
+    "How do I locate form inputs by their label text in Playwright?>",
+    "How do I handle the country select element in Selenium?>",
+    "How do I reset or clear a form in automation testing?>",
+    ""
+  ],
+  "inputs": [
+    {
+      "type": "email",
+      "name": "email",
+      "placeholder": "you@example.com"
+    },
+    {
+      "type": "password",
+      "name": "password",
+      "placeholder": "Enter password"
+    },
+    {
+      "type": "text",
+      "name": "firstName",
+      "placeholder": "First name"
+    },
+    {
+      "type": "text",
+      "name": "lastName",
+      "placeholder": "Last name"
+    },
+    {
+      "type": "tel",
+      "name": "phone",
+      "placeholder": "10-digit number"
+    },
+    {
+      "type": "date",
+      "name": "dob",
+      "placeholder": ""
+    },
+    {
+      "type": "radio",
+      "name": "gender",
+      "placeholder": ""
+    },
+    {
+      "type": "radio",
+      "name": "gender",
+      "placeholder": ""
+    },
+    {
+      "type": "radio",
+      "name": "gender",
+      "placeholder": ""
+    },
+    {
+      "type": "text",
+      "name": "city",
+      "placeholder": "Enter city"
+    },
+    {
+      "type": "checkbox",
+      "name": "interests",
+      "placeholder": ""
+    },
+    {
+      "type": "checkbox",
+      "name": "interests",
+      "placeholder": ""
+    },
+    {
+      "type": "checkbox",
+      "name": "interests",
+      "placeholder": ""
+    },
+    {
+      "type": "checkbox",
+      "name": "interests",
+      "placeholder": ""
+    },
+    {
+      "type": "checkbox",
+      "name": "interests",
+      "placeholder": ""
+    },
+    {
+      "type": "password",
+      "name": "password",
+      "placeholder": "Min. 6 characters"
+    },
+    {
+      "type": "password",
+      "name": "confirmPassword",
+      "placeholder": "Re-enter password"
+    },
+    {
+      "type": "checkbox",
+      "name": "terms",
+      "placeholder": ""
+    }
+  ],
+  "links": [
+    {
+      "text": "Skip to content",
+      "href": "https://qaplayground.com/practice/forms#main-content"
+    },
+    {
+      "text": "QA Playground",
+      "href": "https://qaplayground.com/"
+    },
+    {
+      "text": "Home",
+      "href": "https://qaplayground.com/"
+    },
+    {
+      "text": "Practice",
+      "href": "https://qaplayground.com/practice"
+    },
+    {
+      "text": "Demo Apps",
+      "href": "https://qaplayground.com/demo"
+    },
+    {
+      "text": "Challenges",
+      "href": "https://qaplayground.com/challenges"
+    },
+    {
+      "text": "Blogs",
+      "href": "https://qaplayground.com/blog"
+    },
+    {
+      "text": "Log in / Sign up",
+      "href": "https://qaplayground.com/auth/sign-in"
+    },
+    {
+      "text": "Home",
+      "href": "https://qaplayground.com/"
+    },
+    {
+      "text": "Practice",
+      "href": "https://qaplayground.com/practice"
+    },
+    {
+      "text": "Demo Apps",
+      "href": "https://qaplayground.com/demo"
+    },
+    {
+      "text": "Challenges",
+      "href": "https://qaplayground.com/challenges"
+    },
+    {
+      "text": "Blogs",
+      "href": "https://qaplayground.com/blog"
+    },
+    {
+      "text": "Log in / Sign up",
+      "href": "https://qaplayground.com/auth/sign-in"
+    },
+    {
+      "text": "Home",
+      "href": "https://qaplayground.com/"
+    },
+    {
+      "text": "Practice",
+      "href": "https://qaplayground.com/practice"
+    },
+    {
+      "text": "⬇️DropdownsHandle single and multi-option dropdown selections›",
+      "href": "https://qaplayground.com/practice/dropdowns"
+    },
+    {
+      "text": "Overview",
+      "href": "https://qaplayground.com/practice/forms#learn-overview"
+    },
+    {
+      "text": "1 · Fill Text Inputs",
+      "href": "https://qaplayground.com/practice/forms#learn-fill-text"
+    },
+    {
+      "text": "2 · Fill Date of Birth",
+      "href": "https://qaplayground.com/practice/forms#learn-dob"
+    },
+    {
+      "text": "3 · Select Radio Button",
+      "href": "https://qaplayground.com/practice/forms#learn-radio"
+    },
+    {
+      "text": "4 · Select Country",
+      "href": "https://qaplayground.com/practice/forms#learn-country"
+    },
+    {
+      "text": "5 · Check Interests",
+      "href": "https://qaplayground.com/practice/forms#learn-checkboxes"
+    },
+    {
+      "text": "6 · Fill Password",
+      "href": "https://qaplayground.com/practice/forms#learn-password"
+    },
+    {
+      "text": "7 · Accept Terms & Submit",
+      "href": "https://qaplayground.com/practice/forms#learn-terms"
+    },
+    {
+      "text": "8 · Assert Validation Errors",
+      "href": "https://qaplayground.com/practice/forms#learn-errors"
+    },
+    {
+      "text": "Method Summary",
+      "href": "https://qaplayground.com/practice/forms#learn-methods"
+    },
+    {
+      "text": "FAQ",
+      "href": "https://qaplayground.com/practice/forms#learn-faq"
+    },
+    {
+      "text": "QA Playground",
+      "href": "https://qaplayground.com/"
+    },
+    {
+      "text": "",
+      "href": "https://youtube.com/"
+    },
+    {
+      "text": "",
+      "href": "https://github.com/kundalik-dev"
+    },
+    {
+      "text": "",
+      "href": "https://x.com/"
+    },
+    {
+      "text": "",
+      "href": "https://t.me/"
+    },
+    {
+      "text": "Practice Elements",
+      "href": "https://qaplayground.com/practice"
+    },
+    {
+      "text": "AI Mock Interviews",
+      "href": "https://qaplayground.com/interview-practice"
+    },
+    {
+      "text": "Job Hub & CRM",
+      "href": "https://qaplayground.com/job-crm"
+    },
+    {
+      "text": "Bank Demo",
+      "href": "https://qaplayground.com/demo/bank"
+    },
+    {
+      "text": "Dashboard",
+      "href": "https://qaplayground.com/dashboard"
+    },
+    {
+      "text": "QA Tools",
+      "href": "https://qaplayground.com/qa-tools"
+    },
+    {
+      "text": "Blog & Tutorials",
+      "href": "https://qaplayground.com/blog"
+    },
+    {
+      "text": "Resources",
+      "href": "https://qaplayground.com/resources"
+    },
+    {
+      "text": "Interview Questions",
+      "href": "https://qaplayground.com/interview-questions"
+    },
+    {
+      "text": "Automation Framework",
+      "href": "https://github.com/kundalik5545/QA_PlayGround_Automation_Framework"
+    },
+    {
+      "text": "About Us",
+      "href": "https://qaplayground.com/about-us"
+    },
+    {
+      "text": "Contact",
+      "href": "https://qaplayground.com/contact-us"
+    },
+    {
+      "text": "Report an Issue",
+      "href": "https://github.com/kundalik-dev/qaplayground-support/issues"
+    },
+    {
+      "text": "Privacy Policy",
+      "href": "https://qaplayground.com/privacy-policy"
+    },
+    {
+      "text": "Login",
+      "href": "https://qaplayground.com/auth/sign-in"
+    },
+    {
+      "text": "Kundalik Jadhav",
+      "href": "https://github.com/kundalik-dev"
+    }
+  ]
+}
