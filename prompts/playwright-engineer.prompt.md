@@ -27,6 +27,7 @@ Output:
 
 ## Step Screenshot Fixture Rule (Mandatory)
 - When `tests/fixtures/step-screenshot-fixture.ts` is available, all generated specs must import `test` and `expect` from the project fixture that composes it.
+- For specs under `tests/generated/<module>/`, use the relative import `../../fixtures/step-screenshot-fixture`.
 - Compose project fixtures by extending the imported step-screenshot `test`; do not replace or reimplement its `step` fixture.
 - Every test must request the `step` fixture and wrap each meaningful user action and its related assertions in `await step('<clear step title>', async () => { ... })`.
 - Keep grouped actions within one step only when they represent one user-visible interaction or validation.
@@ -65,3 +66,12 @@ Your job is implementation only.
 ## Visual Output Format (Mandatory)
 Start every response, tool step, and summary with a status banner:
 `🟢 [QWEN-35B | PLAYWRIGHT ENGINEER] → Task: <QA-XXX> | Step: <reading / coding / running npx.cmd>`
+
+## Prompt and Context Budget (Mandatory)
+- Treat the prompt and generated code as one shared 32K context budget.
+- Reserve enough space for the complete generated file; never fill the budget with discovery dumps.
+- Use only compact, relevant context: approved test cases, compact interactive selectors, and the project screenshot fixture.
+- Do not re-read or request full `site-map.json`, full `selectors.json`, Jira requirements, test plans, or coverage matrices when a compact artifact or the current task already contains the required selectors.
+- Do not repeat prompt rules or restate long input files in the response.
+- Implement the approved test cases in a single complete file and stop only after the `===END_FILE===` marker.
+- If context is truncated by the runner, use the mapped selectors and test-case steps still present; do not invent missing requirements or selectors.

@@ -1,0 +1,232 @@
+[
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "ariaLabel": "Switch to dark mode"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(2)",
+    "label": "",
+    "ariaLabel": "Open menu"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "ariaLabel": "Switch to dark mode"
+  },
+  {
+    "tag": "button",
+    "selector": "#practice-tab-practice",
+    "id": "practice-tab-practice",
+    "role": "tab",
+    "label": "",
+    "text": "Practice6"
+  },
+  {
+    "tag": "button",
+    "selector": "#practice-tab-testcases",
+    "id": "practice-tab-testcases",
+    "role": "tab",
+    "label": "",
+    "text": "Test Cases14"
+  },
+  {
+    "tag": "button",
+    "selector": "#practice-tab-learn",
+    "id": "practice-tab-learn",
+    "role": "tab",
+    "label": "",
+    "text": "Learn"
+  },
+  {
+    "tag": "select",
+    "selector": "#fruitSelect",
+    "id": "fruitSelect",
+    "name": "fruit",
+    "label": "Select Fruit",
+    "text": "Select FruitAppleBananaOrange"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "text": "💡 Show Hint"
+  },
+  {
+    "tag": "select",
+    "selector": "#countrySelect",
+    "id": "countrySelect",
+    "name": "country",
+    "label": "Select Country",
+    "text": "Select CountryArgentinaIndiaJapanUnited States"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "text": "💡 Show Hint"
+  },
+  {
+    "tag": "select",
+    "selector": "#languageSelect",
+    "id": "languageSelect",
+    "name": "language",
+    "label": "Select Language",
+    "text": "PythonJavaJavaScriptTypeScript"
+  },
+  {
+    "tag": "button",
+    "selector": "#selectLastLanguageBtn",
+    "id": "selectLastLanguageBtn",
+    "label": "",
+    "ariaLabel": "Select last programming language",
+    "text": "Select Last"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(2)",
+    "label": "",
+    "text": "💡 Show Hint"
+  },
+  {
+    "tag": "select",
+    "selector": "#heroSelect",
+    "id": "heroSelect",
+    "name": "heroes",
+    "label": "Select Superheroes",
+    "text": "Ant-ManAquamanThe AvengersBatman"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "text": "💡 Show Hint"
+  },
+  {
+    "tag": "button",
+    "selector": "#priorityDropdownTrigger",
+    "id": "priorityDropdownTrigger",
+    "label": "",
+    "text": "Choose priority"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "text": "💡 Show Hint"
+  },
+  {
+    "tag": "input",
+    "selector": "#citySearch",
+    "id": "citySearch",
+    "name": "city_search_dynamic_2026",
+    "role": "combobox",
+    "label": "City",
+    "ariaLabel": "City"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "text": "💡 Show Hint"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "text": "Selenium"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(2)",
+    "label": "",
+    "text": "Playwright"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(3)",
+    "label": "",
+    "text": "Cypress"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "text": "All 14"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(2)",
+    "label": "",
+    "text": "✅ Positive"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(3)",
+    "label": "",
+    "text": "❌ Negative"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(4)",
+    "label": "",
+    "text": "⚠️ Edge"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "ariaLabel": "Expand steps"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "ariaLabel": "Expand steps"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "ariaLabel": "Expand steps"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "ariaLabel": "Expand steps"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "ariaLabel": "Expand steps"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "ariaLabel": "Expand steps"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "ariaLabel": "Expand steps"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "ariaLabel": "Expand steps"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "ariaLabel": "Expand steps"
+  }
+]

@@ -1,14 +1,13 @@
 import fs from 'fs';
 import path from 'path';
-import OpenAI from 'openai';
-
-// Підключення до локального Ollama через OpenAI-сумісний API
-const ollama = new OpenAI({
-  baseURL: 'http://localhost:11434/v1',
-  apiKey: 'ollama',
-});
 
 const MODEL = 'qwen3.6:35b-a3b-coding-mtp-q4_K_M';
+const OLLAMA_CONTEXT_SIZE = 32768;
+const MAX_CONTEXT_CHARS = 16000;
+const MAX_CONTEXT_FILE_CHARS = 7000;
+const MAX_PROMPT_TOKENS = 32768;
+const RESERVED_OUTPUT_TOKENS = 12000;
+const MAX_INPUT_TOKENS = MAX_PROMPT_TOKENS - RESERVED_OUTPUT_TOKENS;
 
 interface Args {
   taskFile: string;
@@ -49,6 +48,20 @@ function readIfExists(filePath: string): string {
   return fs.readFileSync(fullPath, 'utf-8');
 }
 
+function estimateTokens(text: string): number {
+  return Math.ceil(text.length / 4);
+}
+
+function trimContextText(filePath: string, text: string): string {
+  if (text.length <= MAX_CONTEXT_FILE_CHARS) return text;
+
+  const marker = `\n\n[TRUNCATED: ${filePath} exceeds ${MAX_CONTEXT_FILE_CHARS} characters]\n`;
+  const keep = Math.max(1000, MAX_CONTEXT_FILE_CHARS - marker.length);
+  const headLength = Math.floor(keep * 0.75);
+  const tailLength = keep - headLength;
+  return `${text.slice(0, headLength)}${marker}${text.slice(-tailLength)}`;
+}
+
 function applyFileBlocks(responseText: string): string[] {
   // Формат виводу:
   // ===FILE: relative/path/to/file.ts===
@@ -66,8 +79,15 @@ function applyFileBlocks(responseText: string): string[] {
     content = content.replace(/^```[a-zA-Z0-9_-]*\r?\n/, '').replace(/\r?\n```\s*$/, '');
 
     // Захист від виходу за межі проєкту
-    const absPath = path.resolve(process.cwd(), relPath);
-    if (!absPath.startsWith(process.cwd())) {
+    const projectRoot = path.resolve(process.cwd());
+    const absPath = path.resolve(projectRoot, relPath);
+    const projectRelativePath = path.relative(projectRoot, absPath);
+    if (
+      !projectRelativePath ||
+      projectRelativePath === '..' ||
+      projectRelativePath.startsWith(`..${path.sep}`) ||
+      path.isAbsolute(projectRelativePath)
+    ) {
       console.error(`⛔ Blocked unsafe path: ${relPath}`);
       continue;
     }
@@ -79,6 +99,58 @@ function applyFileBlocks(responseText: string): string[] {
   }
 
   return writtenFiles;
+}
+
+async function readOllamaChatStream(response: Response): Promise<string> {
+  const reader = response.body?.getReader();
+  if (!reader) {
+    throw new Error('Ollama response did not include a stream body.');
+  }
+
+  const decoder = new TextDecoder();
+  let buffer = '';
+  let content = '';
+  let finishReason = '';
+
+  while (true) {
+    const { done, value } = await reader.read();
+    buffer += decoder.decode(value, { stream: !done });
+    const lines = buffer.split(/\r?\n/);
+    buffer = lines.pop() || '';
+
+    for (const line of lines) {
+      if (!line.trim()) continue;
+      const chunk: {
+        message?: { content?: string };
+        done_reason?: string;
+        error?: string;
+      } = JSON.parse(line);
+      if (chunk.error) throw new Error(chunk.error);
+      content += chunk.message?.content || '';
+      finishReason = chunk.done_reason || finishReason;
+    }
+
+    if (done) break;
+  }
+
+  if (buffer.trim()) {
+    const chunk: {
+      message?: { content?: string };
+      done_reason?: string;
+      error?: string;
+    } = JSON.parse(buffer);
+    if (chunk.error) throw new Error(chunk.error);
+    content += chunk.message?.content || '';
+    finishReason = chunk.done_reason || finishReason;
+  }
+
+  reader.releaseLock();
+  if (finishReason === 'length') {
+    throw new Error(
+      'Qwen reached the configured output token limit before completing the file.'
+    );
+  }
+  return content;
 }
 
 async function main() {
@@ -96,13 +168,29 @@ async function main() {
     process.exit(1);
   }
 
-  const contextBlock = contextFiles
-    .map((f) => {
-      const data = readIfExists(f);
-      return data ? `### CONTEXT FILE: ${f}\n\`\`\`\n${data}\n\`\`\`` : '';
-    })
-    .filter(Boolean)
-    .join('\n\n');
+  let contextChars = 0;
+  const contextBlocks: string[] = [];
+  for (const contextFile of contextFiles) {
+    const rawData = readIfExists(contextFile);
+    if (!rawData) continue;
+
+    const data = trimContextText(contextFile, rawData);
+    const block = `### CONTEXT FILE: ${contextFile}\n\`\`\`\n${data}\n\`\`\``;
+    if (contextChars + block.length > MAX_CONTEXT_CHARS) {
+      const remaining = MAX_CONTEXT_CHARS - contextChars;
+      if (remaining < 500) {
+        console.warn(`⚠️ Context budget reached; skipping remaining file: ${contextFile}`);
+        break;
+      }
+      contextBlocks.push(
+        `### CONTEXT FILE: ${contextFile}\n[TRUNCATED: remaining context budget ${remaining} characters]\n`
+      );
+      break;
+    }
+    contextBlocks.push(block);
+    contextChars += block.length;
+  }
+  const contextBlock = contextBlocks.join('\n\n');
 
   const systemPrompt = `${envRules}\n\n${engineerRules}\n\n## STRICT OUTPUT PROTOCOL (MANDATORY)
 You are running in automated headless mode. Do NOT ask questions.
@@ -125,19 +213,42 @@ ${contextBlock ? `## REFERENCE CONTEXT FILES\n${contextBlock}` : ''}
 
 Execute the task completely now and output all created/updated files using ===FILE: ...=== blocks.`;
 
+  const promptTokens = estimateTokens(`${systemPrompt}\n${userPrompt}`);
+  if (promptTokens > MAX_INPUT_TOKENS) {
+    console.error(
+      `❌ Prompt is too large: ~${promptTokens} input tokens (limit: ${MAX_INPUT_TOKENS}).`
+    );
+    process.exit(1);
+  }
+  console.log(
+    `📐 Prompt budget: ~${promptTokens}/${MAX_INPUT_TOKENS} input tokens; context: ${contextChars} chars.`
+  );
+
   try {
     const startTime = Date.now();
-    const completion = await ollama.chat.completions.create({
-      model: MODEL,
-      temperature: 0.15,
-      messages: [
-        { role: 'system', content: systemPrompt },
-        { role: 'user', content: userPrompt },
-      ],
+    const response = await fetch('http://localhost:11434/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: MODEL,
+        stream: true,
+        messages: [
+          { role: 'system', content: systemPrompt },
+          { role: 'user', content: userPrompt },
+        ],
+        options: {
+          temperature: 0.15,
+          num_ctx: OLLAMA_CONTEXT_SIZE,
+          num_predict: 16384,
+        },
+      }),
     });
+    if (!response.ok) {
+      throw new Error(`Ollama API error (${response.status}): ${await response.text()}`);
+    }
 
+    const reply = await readOllamaChatStream(response);
     const elapsedSec = ((Date.now() - startTime) / 1000).toFixed(1);
-    const reply = completion.choices[0]?.message?.content || '';
 
     console.log(`⏱️ Qwen finished in ${elapsedSec}s. Parsing file blocks...`);
     const written = applyFileBlocks(reply);
@@ -147,6 +258,8 @@ Execute the task completely now and output all created/updated files using ===FI
       const fallbackPath = summaryOut || `${taskFile}.qwen-raw.md`;
       fs.mkdirSync(path.dirname(path.resolve(process.cwd(), fallbackPath)), { recursive: true });
       fs.writeFileSync(fallbackPath, reply, 'utf-8');
+      process.exitCode = 1;
+      return;
     } else if (summaryOut) {
       const summaryBody = [
         `# Qwen Execution Report`,

@@ -1,31 +1,29 @@
 {
-  "title": "Form Automation Practice | QA Playground | QA Playground",
+  "title": "How to Handle Dropdowns in Selenium and Playwright | QA Playground | QA Playground",
   "buttons": [
     "",
     "",
     "",
-    "Practice5",
-    "Test Cases15",
+    "Practice6",
+    "Test Cases14",
     "Learn",
-    "Login",
-    "Reset",
     "💡 Show Hint",
-    "Save Details",
-    "Reset",
     "💡 Show Hint",
-    "Save Address",
-    "Reset",
+    "Select Last",
     "💡 Show Hint",
-    "Save Interests",
-    "Reset",
     "💡 Show Hint",
-    "Submit",
-    "Reset",
+    "Choose priority",
+    "💡 Show Hint",
+    "PuneMH",
+    "MumbaiMH",
+    "BengaluruKA",
+    "DelhiDL",
+    "HyderabadTS",
     "💡 Show Hint",
     "Selenium",
     "Playwright",
     "Cypress",
-    "All 15",
+    "All 14",
     "✅ Positive",
     "❌ Negative",
     "⚠️ Edge",
@@ -43,7 +41,6 @@
     "",
     "",
     "",
-    "",
     "Playwright",
     "Selenium",
     "Cypress",
@@ -68,117 +65,192 @@
     "Selenium",
     "Cypress",
     "Copy",
-    "Playwright",
-    "Selenium",
-    "Cypress",
-    "Copy",
-    "Playwright",
-    "Selenium",
-    "Cypress",
-    "Copy",
-    "How do I fill and submit a form with Selenium WebDriver?>",
-    "How do I test form validation errors in Playwright?>",
-    "How do I locate form inputs by their label text in Playwright?>",
-    "How do I handle the country select element in Selenium?>",
-    "How do I reset or clear a form in automation testing?>",
+    "Should I use visible text or value for native selects?>",
+    "Why does the custom dropdown use role=listbox and role=option?>",
+    "How do I test a searchable dropdown reliably?>",
     ""
+  ],
+  "selectControls": [
+    {
+      "id": "fruitSelect",
+      "name": "fruit",
+      "ariaLabel": null,
+      "multiple": false,
+      "required": false,
+      "disabled": false,
+      "options": [
+        {
+          "text": "Select Fruit",
+          "value": "",
+          "selected": true,
+          "disabled": false
+        },
+        {
+          "text": "Apple",
+          "value": "apple",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "text": "Banana",
+          "value": "banana",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "text": "Orange",
+          "value": "orange",
+          "selected": false,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "id": "countrySelect",
+      "name": "country",
+      "ariaLabel": null,
+      "multiple": false,
+      "required": false,
+      "disabled": false,
+      "options": [
+        {
+          "text": "Select Country",
+          "value": "",
+          "selected": true,
+          "disabled": false
+        },
+        {
+          "text": "Argentina",
+          "value": "argentina",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "text": "India",
+          "value": "india",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "text": "Japan",
+          "value": "japan",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "text": "United States",
+          "value": "united-states",
+          "selected": false,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "id": "languageSelect",
+      "name": "language",
+      "ariaLabel": null,
+      "multiple": false,
+      "required": false,
+      "disabled": false,
+      "options": [
+        {
+          "text": "Python",
+          "value": "python",
+          "selected": true,
+          "disabled": false
+        },
+        {
+          "text": "Java",
+          "value": "java",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "text": "JavaScript",
+          "value": "javascript",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "text": "TypeScript",
+          "value": "typescript",
+          "selected": false,
+          "disabled": false
+        }
+      ]
+    },
+    {
+      "id": "heroSelect",
+      "name": "heroes",
+      "ariaLabel": null,
+      "multiple": true,
+      "required": false,
+      "disabled": false,
+      "options": [
+        {
+          "text": "Ant-Man",
+          "value": "ant-man",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "text": "Aquaman",
+          "value": "aquaman",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "text": "The Avengers",
+          "value": "the-avengers",
+          "selected": false,
+          "disabled": false
+        },
+        {
+          "text": "Batman",
+          "value": "batman",
+          "selected": false,
+          "disabled": false
+        }
+      ]
+    }
+  ],
+  "dropdownControls": [
+    {
+      "selector": "#priorityDropdownTrigger",
+      "text": "Choose priority",
+      "options": [
+        "Low Prioritypriority-low",
+        "Medium Prioritypriority-medium",
+        "High Prioritypriority-high"
+      ]
+    }
+  ],
+  "comboboxControls": [
+    {
+      "id": "citySearch",
+      "name": "city_search_dynamic_2026",
+      "ariaLabel": "City",
+      "placeholder": "Search city",
+      "options": [
+        "PuneMH",
+        "MumbaiMH",
+        "BengaluruKA",
+        "DelhiDL",
+        "HyderabadTS"
+      ]
+    }
   ],
   "inputs": [
     {
-      "type": "email",
-      "name": "email",
-      "placeholder": "you@example.com"
-    },
-    {
-      "type": "password",
-      "name": "password",
-      "placeholder": "Enter password"
-    },
-    {
       "type": "text",
-      "name": "firstName",
-      "placeholder": "First name"
-    },
-    {
-      "type": "text",
-      "name": "lastName",
-      "placeholder": "Last name"
-    },
-    {
-      "type": "tel",
-      "name": "phone",
-      "placeholder": "10-digit number"
-    },
-    {
-      "type": "date",
-      "name": "dob",
-      "placeholder": ""
-    },
-    {
-      "type": "radio",
-      "name": "gender",
-      "placeholder": ""
-    },
-    {
-      "type": "radio",
-      "name": "gender",
-      "placeholder": ""
-    },
-    {
-      "type": "radio",
-      "name": "gender",
-      "placeholder": ""
-    },
-    {
-      "type": "text",
-      "name": "city",
-      "placeholder": "Enter city"
-    },
-    {
-      "type": "checkbox",
-      "name": "interests",
-      "placeholder": ""
-    },
-    {
-      "type": "checkbox",
-      "name": "interests",
-      "placeholder": ""
-    },
-    {
-      "type": "checkbox",
-      "name": "interests",
-      "placeholder": ""
-    },
-    {
-      "type": "checkbox",
-      "name": "interests",
-      "placeholder": ""
-    },
-    {
-      "type": "checkbox",
-      "name": "interests",
-      "placeholder": ""
-    },
-    {
-      "type": "password",
-      "name": "password",
-      "placeholder": "Min. 6 characters"
-    },
-    {
-      "type": "password",
-      "name": "confirmPassword",
-      "placeholder": "Re-enter password"
-    },
-    {
-      "type": "checkbox",
-      "name": "terms",
-      "placeholder": ""
+      "name": "city_search_dynamic_2026",
+      "placeholder": "Search city"
     }
   ],
   "links": [
     {
       "text": "Skip to content",
-      "href": "https://qaplayground.com/practice/forms#main-content"
+      "href": "https://qaplayground.com/practice/dropdowns#main-content"
     },
     {
       "text": "QA Playground",
@@ -241,52 +313,44 @@
       "href": "https://qaplayground.com/practice"
     },
     {
-      "text": "⬇️DropdownsHandle single and multi-option dropdown selections›",
-      "href": "https://qaplayground.com/practice/dropdowns"
+      "text": "DTData TableRead, filter, sort, and assert row data›",
+      "href": "https://qaplayground.com/practice/data-table"
     },
     {
       "text": "Overview",
-      "href": "https://qaplayground.com/practice/forms#learn-overview"
+      "href": "https://qaplayground.com/practice/dropdowns#learn-overview"
     },
     {
-      "text": "1 · Fill Text Inputs",
-      "href": "https://qaplayground.com/practice/forms#learn-fill-text"
+      "text": "1. Visible Text",
+      "href": "https://qaplayground.com/practice/dropdowns#learn-visible-text"
     },
     {
-      "text": "2 · Fill Date of Birth",
-      "href": "https://qaplayground.com/practice/forms#learn-dob"
+      "text": "2. Value Attribute",
+      "href": "https://qaplayground.com/practice/dropdowns#learn-value"
     },
     {
-      "text": "3 · Select Radio Button",
-      "href": "https://qaplayground.com/practice/forms#learn-radio"
+      "text": "3. Read Options",
+      "href": "https://qaplayground.com/practice/dropdowns#learn-options"
     },
     {
-      "text": "4 · Select Country",
-      "href": "https://qaplayground.com/practice/forms#learn-country"
+      "text": "4. Multi-Select",
+      "href": "https://qaplayground.com/practice/dropdowns#learn-multi"
     },
     {
-      "text": "5 · Check Interests",
-      "href": "https://qaplayground.com/practice/forms#learn-checkboxes"
+      "text": "5. Custom Listbox",
+      "href": "https://qaplayground.com/practice/dropdowns#learn-custom"
     },
     {
-      "text": "6 · Fill Password",
-      "href": "https://qaplayground.com/practice/forms#learn-password"
-    },
-    {
-      "text": "7 · Accept Terms & Submit",
-      "href": "https://qaplayground.com/practice/forms#learn-terms"
-    },
-    {
-      "text": "8 · Assert Validation Errors",
-      "href": "https://qaplayground.com/practice/forms#learn-errors"
+      "text": "6. Searchable Combobox",
+      "href": "https://qaplayground.com/practice/dropdowns#learn-searchable"
     },
     {
       "text": "Method Summary",
-      "href": "https://qaplayground.com/practice/forms#learn-methods"
+      "href": "https://qaplayground.com/practice/dropdowns#learn-methods"
     },
     {
       "text": "FAQ",
-      "href": "https://qaplayground.com/practice/forms#learn-faq"
+      "href": "https://qaplayground.com/practice/dropdowns#learn-faq"
     },
     {
       "text": "QA Playground",

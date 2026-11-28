@@ -1,0 +1,8 @@
+Initial controlled run
+Command: npx.cmd playwright test tests/generated/kan78/discount-calculator.spec.ts --reporter=list
+Result: FAILED
+Test: shows the price remaining after applying a discount
+Locator: #total
+Expected: 80
+Received: 20
+Cause: The Calculate total button displayed price * discount / 100, the discount amount, rather than the remaining price.

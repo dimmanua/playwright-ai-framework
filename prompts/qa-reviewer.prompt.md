@@ -42,19 +42,28 @@ Output:
 
 review-report.md
 
-For every issue provide:
+Use this machine-readable Markdown structure so findings can be synchronized
+reliably to Jira. Assign each finding a stable, unique ID within the ticket.
 
-- Finding
-- Impact
-- Recommendation
-- Priority
+```markdown
+# QA Review - <ticket key>
 
-Priority:
+**Verdict:** PASS | FAIL | NEEDS REMEDIATION
 
-- Critical
-- High
-- Medium
-- Low
+## Findings
+
+### QA-001 — <short finding title>
+
+**Priority:** Critical | High | Medium | Low
+**Status:** Open | Resolved | Accepted
+**Finding:** <what is wrong>
+**Impact:** <why it matters>
+**Recommendation:** <specific action>
+```
+
+If there are no findings, keep the `## Findings` heading and write `No findings.`
+Do not treat positive observations, test results, or recommendations without a
+specific finding as findings.
 
 Do not create test cases.
 

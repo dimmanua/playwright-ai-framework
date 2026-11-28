@@ -1,0 +1,102 @@
+{
+  "version": 5,
+  "issueKey": "KAN-1",
+  "executionId": "63356358-463b-4bd0-a46f-ca8763d3aef0",
+  "createdAt": "2026-11-28T07:39:29.827Z",
+  "updatedAt": "2026-11-28T07:40:09.338Z",
+  "stages": {
+    "PREPARATION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T07:39:29.827Z"
+    },
+    "TEST_CASES": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T07:39:29.827Z"
+    },
+    "QWEN_GENERATION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T07:39:29.827Z"
+    },
+    "GENERATED_CODE_VALIDATION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T07:39:29.827Z"
+    },
+    "PLAYWRIGHT_EXECUTION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T07:39:29.827Z"
+    },
+    "JIRA_TEST_CASE_SYNC": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T07:39:29.827Z"
+    },
+    "JIRA_SCREENSHOT_SYNC": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T07:39:29.827Z"
+    },
+    "JIRA_COMMENT_SYNC": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T07:39:29.827Z"
+    },
+    "QA_REVIEW": {
+      "status": "completed",
+      "startedAt": "2026-11-28T07:39:29.839Z",
+      "completedAt": "2026-11-28T07:39:36.628Z",
+      "updatedAt": "2026-11-28T07:39:36.628Z"
+    },
+    "REMEDIATION": {
+      "status": "completed",
+      "startedAt": "2026-11-28T07:39:36.629Z",
+      "completedAt": "2026-11-28T07:39:48.343Z",
+      "updatedAt": "2026-11-28T07:39:48.343Z"
+    },
+    "REMEDIATION_EXECUTION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T07:39:29.827Z"
+    },
+    "REMEDIATION_VERIFICATION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T07:39:29.827Z"
+    },
+    "REMEDIATION_ESCALATED": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T07:39:29.827Z"
+    },
+    "JIRA_DONE_TRANSITION": {
+      "status": "failed",
+      "startedAt": "2026-11-28T07:39:48.678Z",
+      "updatedAt": "2026-11-28T07:39:48.935Z",
+      "error": "[Jira] Refusing to transition KAN-1 to Done: unresolved Remediation issues: KAN-69 (To Do), KAN-70 (To Do), KAN-71 (To Do), KAN-72 (To Do), KAN-73 (To Do), KAN-74 (To Do). Resolve them or explicitly pass --override-unresolved-remediations to record an audited override."
+    }
+  },
+  "data": {
+    "qaReviewIssueKey": "KAN-68",
+    "reviewFingerprint": "02415fa811e2ed36f4b09f917a1081e5837e2573bce466e39308b514f07fed7a",
+    "reviewStatus": "PASS",
+    "reviewFindingCount": 6,
+    "remediationIssueKeys": {
+      "id:V-001": "KAN-69",
+      "id:V-002": "KAN-70",
+      "id:V-003": "KAN-71",
+      "id:V-004": "KAN-72",
+      "id:V-005": "KAN-73",
+      "id:V-006": "KAN-74"
+    },
+    "doneGateValidation": {
+      "validatedAt": "2026-11-28T07:40:09.337Z",
+      "result": "blocked_as_expected",
+      "overrideUsed": false,
+      "jiraCommentId": "10013",
+      "jiraCommentMarker": "QA-FACTORY-DONE-GATE-VALIDATION:KAN-1:2026-11-28",
+      "parentStatusAfterAttempt": "In Progress",
+      "unresolvedRemediationIssues": [
+        "KAN-69",
+        "KAN-70",
+        "KAN-71",
+        "KAN-72",
+        "KAN-73",
+        "KAN-74"
+      ],
+      "blockingReason": "[Jira] Refusing to transition KAN-1 to Done: unresolved Remediation issues: KAN-69 (To Do), KAN-70 (To Do), KAN-71 (To Do), KAN-72 (To Do), KAN-73 (To Do), KAN-74 (To Do). Resolve them or explicitly pass --override-unresolved-remediations to record an audited override."
+    }
+  }
+}

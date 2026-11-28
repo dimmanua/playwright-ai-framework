@@ -1,0 +1,6 @@
+[
+  { "tag": "input", "id": "price", "type": "number", "label": "Original price" },
+  { "tag": "input", "id": "discount", "type": "number", "label": "Discount percent" },
+  { "tag": "button", "id": "calculate", "role": "button", "text": "Calculate total" },
+  { "tag": "output", "id": "total", "selector": "#total", "text": "Not calculated" }
+]

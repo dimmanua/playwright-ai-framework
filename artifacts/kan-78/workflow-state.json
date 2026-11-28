@@ -1,0 +1,117 @@
+{
+  "version": 6,
+  "issueKey": "KAN-78",
+  "executionId": "e9145d30-251f-44bc-809a-5d7c651453a4",
+  "createdAt": "2026-11-28T08:41:44.640Z",
+  "updatedAt": "2026-11-28T08:54:06.668Z",
+  "stages": {
+    "PREPARATION": {
+      "status": "completed",
+      "updatedAt": "2026-11-28T08:49:39.636Z",
+      "completedAt": "2026-11-28T08:49:39.636Z"
+    },
+    "TEST_CASES": {
+      "status": "completed",
+      "updatedAt": "2026-11-28T08:49:39.637Z",
+      "completedAt": "2026-11-28T08:49:39.637Z"
+    },
+    "QWEN_GENERATION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T08:41:44.640Z"
+    },
+    "GENERATED_CODE_VALIDATION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T08:54:06.668Z"
+    },
+    "BEHAVIOR_VALIDATION": {
+      "status": "completed",
+      "updatedAt": "2026-11-28T08:49:39.639Z",
+      "completedAt": "2026-11-28T08:49:39.639Z"
+    },
+    "PLAYWRIGHT_EXECUTION": {
+      "status": "failed",
+      "updatedAt": "2026-11-28T08:49:40.113Z",
+      "error": "Initial controlled Playwright assertion failed: expected 80, received 20."
+    },
+    "JIRA_TEST_CASE_SYNC": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T08:41:44.640Z"
+    },
+    "JIRA_SCREENSHOT_SYNC": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T08:41:44.640Z"
+    },
+    "JIRA_COMMENT_SYNC": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T08:41:44.640Z"
+    },
+    "QA_REVIEW": {
+      "status": "completed",
+      "updatedAt": "2026-11-28T08:49:43.162Z",
+      "completedAt": "2026-11-28T08:49:43.162Z"
+    },
+    "REMEDIATION": {
+      "status": "completed",
+      "updatedAt": "2026-11-28T08:49:45.677Z",
+      "completedAt": "2026-11-28T08:49:45.677Z"
+    },
+    "REMEDIATION_EXECUTION": {
+      "status": "completed",
+      "updatedAt": "2026-11-28T08:51:12.217Z",
+      "startedAt": "2026-11-28T08:49:45.845Z",
+      "completedAt": "2026-11-28T08:51:12.217Z"
+    },
+    "REMEDIATION_VERIFICATION": {
+      "status": "completed",
+      "updatedAt": "2026-11-28T08:51:12.217Z",
+      "startedAt": "2026-11-28T08:51:06.534Z",
+      "completedAt": "2026-11-28T08:51:12.217Z"
+    },
+    "REMEDIATION_ESCALATED": {
+      "status": "completed",
+      "updatedAt": "2026-11-28T08:51:12.218Z",
+      "completedAt": "2026-11-28T08:51:12.218Z"
+    },
+    "JIRA_DONE_TRANSITION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T08:41:44.640Z"
+    }
+  },
+  "data": {
+    "behaviorValidation": {
+      "status": "passed",
+      "checkedLocators": 2,
+      "specHash": "0bef5ca7e3a6ea013d3a56c11c6189667d9b1146916510e9f4730d254c039115",
+      "discoveryHash": "074ae23cc3e472f52fc231f0e9c08293665979f3a51ec3ce2aec6fab922930fb",
+      "updatedAt": "2026-11-28T08:49:40.113Z"
+    },
+    "playwrightResult": {
+      "testStatus": "FAILED",
+      "evidence": "Initial controlled test: expected 80, received 20."
+    },
+    "qaReviewIssueKey": "KAN-79",
+    "remediationIssueKeys": {
+      "id:REM-001": "KAN-80"
+    },
+    "remediationExecution": {
+      "KAN-80": {
+        "issueKey": "KAN-80",
+        "status": "closed",
+        "currentStatus": "closed",
+        "totalAttempts": 3,
+        "attempts": 3,
+        "updatedAt": "2026-11-28T08:51:12.215Z",
+        "firstAttemptAt": "2026-11-28T08:41:51.956Z",
+        "lastAttemptAt": "2026-11-28T08:49:47.767Z",
+        "lastError": "Playwright verification failed.",
+        "qwenOutputFile": "artifacts/kan-78/remediation-execution/kan-80/attempt-003/qwen-output.txt",
+        "qwenSummaryFile": "artifacts/kan-78/remediation-execution/kan-80/attempt-003/qwen-summary.md",
+        "qwenSucceeded": true,
+        "playwrightSucceeded": true,
+        "resultFile": "artifacts/kan-78/remediation-execution/kan-80/attempt-003/execution-result.md",
+        "resultFilename": "remediation-KAN-80-attempt-3.md",
+        "lastFailureReason": "Playwright verification failed."
+      }
+    }
+  }
+}

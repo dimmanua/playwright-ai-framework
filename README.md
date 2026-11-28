@@ -1,131 +1,410 @@
-# AI QA Factory — Autonomous Playwright Test Automation Framework
+# AI QA Factory
 
-An autonomous AI-driven QA pipeline for website discovery, test design, **Playwright (TypeScript)** end-to-end test generation, test execution, dual code review, and atomic defect remediation without manual prompt copy-pasting.
+An autonomous AI-driven QA platform built on top of Playwright, Jira, and local LLMs.
 
----
+The project continuously evolves from a traditional test automation framework into a controlled autonomous QA system capable of:
 
-## 🎯 What the Project Does
-
-1. **Discovers Target Pages Automatically** — inspects DOM structure, interactive controls, selectors, and visual captures.
-2. **Designs QA Artifacts** — generates test strategy, test plan, detailed test cases (`TC-001`..`TC-XXX`), and a coverage matrix mapping UI elements to test scenarios.
-3. **Generates Typed Playwright Tests** — creates modular fixtures (`tests/fixtures/`) and spec files (`tests/generated/`) where each step captures automatic screenshots for reporting.
-4. **Runs Tests & Performs Dual Code Review** — validates scenario coverage, resilient locators (`getByRole`, `getByLabel`, `getByPlaceholder`), absence of anti-patterns, and runtime execution results.
-5. **Remediates Issues Sequentially** — breaks review and execution findings into atomic tasks (`QA-001`, `QA-002`...) and dispatches them one by one to a local coding model, re-running tests after each fix.
-
----
-
-## 🧠 Architecture & AI Agent Roles
-
-The framework uses a hybrid multi-agent workflow: **GitHub Copilot (Agent Mode)** acts as orchestrator, architect, and reviewer, while a local **Qwen (`qwen3.6:35b-a3b-coding-mtp-q4_K_M`)** model served via **Ollama** acts as Playwright test engineer. Handoffs run automatically over CLI through `agent/ask-qwen.ts`.
-
-| Role | Executor | Responsibilities |
-| :--- | :--- | :--- |
-| **🔵 QA Architect & Orchestrator** | GitHub Copilot (Agent Mode) | Analyzes `site-map.json` and `selectors.json`, authors `test-strategy.md`, `test-plan.md`, `test-cases.md`, and `coverage-matrix.md`, coordinates stages, and updates `STATUS.md`. |
-| **🟢 Playwright Engineer** | Local Qwen 35B (`Ollama` via `agent/ask-qwen.ts`) | Implements fixtures, helpers/page objects, and `.spec.ts` suites strictly mapped to `TC-XXX`, and executes atomic `QA-XXX` fixes. |
-| **🟣 QA Reviewer** | GitHub Copilot | Validates test cases (Gate 3) and performs internal code review for `TC-XXX` alignment and Playwright best practices. |
-| **🟠 External Code Reviewer** | GitHub Copilot (independent review pass) | Audits locator resilience, assertion quality, maintainability, and compiles `remediation-backlog.md`. |
+- Discovering target applications
+- Designing test strategies
+- Generating Playwright tests with AI
+- Executing tests automatically
+- Performing QA reviews
+- Creating remediation tasks
+- Self-healing defects through AI-generated fixes
+- Synchronizing execution state with Jira
+- Enforcing validation and safety gates
 
 ---
 
-## 🔄 End-to-End Autonomous Pipeline
+# Current Status
+
+**Production Readiness**
+
+✅ Ready for Controlled Autonomous Operation
+
+The platform has been validated through live Jira, Playwright, and Ollama/Qwen execution workflows.
+
+Validated capabilities include:
+
+- Jira synchronization
+- Test Case deduplication
+- Workflow state persistence
+- Workflow resumption
+- QA Review synchronization
+- Remediation synchronization
+- Retry limits and escalation
+- Generated Code Validation
+- Behavioral Validation
+- Autonomous remediation lifecycle
+- Done Gate enforcement
+
+---
+
+# Architecture
 
 ```text
-[Target URL]
-     │
-     ▼
-1. Site & Selector Discovery (site-analyzer.ts, selector-analyzer.ts, smoke-test.ts)
-     │
-     ▼
-2. QA Architecture & Test Design ──► test-strategy.md, test-plan.md, test-cases.md, coverage-matrix.md
-     │
-     ▼
-3. Test Case Validation Gate ──────► test-case-validation.md
-     │
-     ▼
-4. Automated Test Generation ──────► agent/ask-qwen.ts (Ollama Qwen) ──► tests/fixtures/ + tests/generated/
-     │
-     ▼
-5. Playwright Execution ───────────► npx.cmd playwright test + per-step screenshots
-     │
-     ▼
-6. Dual Code Review & Remediation ─► QA-001..QA-XXX ──► ask-qwen.ts (one task at a time) ──► Re-test
+Jira Ticket
+    ↓
+Discovery
+    ↓
+QA Strategy
+    ↓
+Test Case Design
+    ↓
+Validation
+    ↓
+Qwen Test Generation
+    ↓
+Generated Code Validation
+    ↓
+Behavioral Validation
+    ↓
+Playwright Execution
+    ↓
+QA Review
+    ↓
+Remediation Creation
+    ↓
+Autonomous Remediation
+    ↓
+Verification
+    ↓
+Jira Synchronization
 ```
 
 ---
 
-## 📂 Project Structure
+# Core Components
+
+## Jira Integration
+
+The platform treats Jira as the source of truth.
+
+Features:
+
+- Parent ticket synchronization
+- Test Case generation
+- QA Review generation
+- Remediation issue generation
+- Jira linking
+- Jira execution reporting
+- Workflow-state persistence
+
+---
+
+## Discovery Engine
+
+Discovery stages analyze target applications before test generation.
+
+Components:
 
 ```text
-playwright-ai-framework/
-├── agent/                          # Site discovery tools and local LLM bridge
-│   ├── ask-qwen.ts                 # CLI bridge to invoke Ollama (Qwen) and write generated files
-│   ├── environment-doctor.ts       # Environment health checks (Node, Playwright, browsers)
-│   ├── site-analyzer.ts            # Page structure and visual state capture
-│   ├── selector-analyzer.ts        # Interactive element selector extraction and analysis
-│   ├── smoke-test.ts               # Quick availability check for target URLs
-│   ├── run.ts                      # Analyzer runner entry point
-│   └── output/                     # Discovery outputs (site-map.json, selectors.json, screenshots)
-├── artifacts/                      # Per-module QA artifacts (e.g., artifacts/forms/)
-│   └── <module>/
-│       ├── STATUS.md               # Live pipeline stage and task tracker
-│       ├── test-plans/             # Test strategy and test plan documents
-│       ├── test-cases/             # Detailed test cases (TC-XXX) and coverage matrix
-│       ├── reviews/                # Validation, test execution, and dual code review reports
-│       └── tasks/                  # Atomic remediation tasks (QA-001.md, QA-002.md...)
-├── prompts/                        # Role instructions and governance prompts
-│   ├── environment-rules.prompt.md
-│   ├── qa-architect.prompt.md
-│   ├── playwright-engineer.prompt.md
-│   ├── qa-reviewer.prompt.md
-│   ├── external-code-reviewer.prompt.md
-│   └── website-analysis-request.md
+agent/site-analyzer.ts
+agent/selector-analyzer.ts
+agent/smoke-test.ts
+```
+
+Outputs:
+
+- Page inventory
+- Locator inventory
+- Navigation structure
+- Element metadata
+
+---
+
+## AI Test Generation
+
+Playwright tests are generated using a local LLM.
+
+Current model:
+
+```text
+qwen3.6:35b-a3b-coding-mtp-q4_K_M
+```
+
+Execution path:
+
+```powershell
+npx.cmd ts-node agent/ask-qwen.ts
+```
+
+Model runtime:
+
+```text
+Ollama
+```
+
+Generated tests are stored under:
+
+```text
+tests/generated/
+```
+
+---
+
+## Generated Code Validation
+
+Before execution, generated code must pass:
+
+- TypeScript validation
+- Import validation
+- Fixture validation
+- Structure validation
+- Assertion validation
+
+Invalid code never reaches Playwright.
+
+---
+
+## Behavioral Validation
+
+Behavioral Validation prevents syntactically valid but behaviorally incorrect tests.
+
+Examples:
+
+- Non-existent locator
+- Invalid control reference
+- Missing page element
+- Discovery mismatch
+
+Execution flow:
+
+```text
+Generated Code Validation
+        ↓
+Behavioral Validation
+        ↓
+Playwright
+```
+
+---
+
+## Playwright Execution
+
+Framework capabilities:
+
+- Parallel execution
+- Screenshots
+- HTML reports
+- Workflow-state tracking
+- Jira synchronization
+
+Execution:
+
+```powershell
+npx.cmd playwright test
+```
+
+---
+
+## QA Review System
+
+Generated suites undergo automated review.
+
+Artifacts include:
+
+```text
+reviews/
+```
+
+Outputs:
+
+- Findings
+- Quality recommendations
+- Remediation candidates
+
+---
+
+## Autonomous Remediation
+
+The platform can automatically remediate selected findings.
+
+Workflow:
+
+```text
+Review Finding
+        ↓
+Remediation Issue
+        ↓
+Qwen
+        ↓
+Code Change
+        ↓
+Validation
+        ↓
+Playwright
+        ↓
+Jira Done
+```
+
+Successful autonomous remediation has been validated through live execution.
+
+---
+
+# Workflow State Engine
+
+Persistent workflow state enables recovery after interruptions.
+
+Location:
+
+```text
+artifacts/<ticket>/workflow-state.json
+```
+
+Capabilities:
+
+- Resume support
+- Retry tracking
+- Escalation tracking
+- Stage persistence
+- Auditability
+
+---
+
+# Safety Mechanisms
+
+## Deduplication
+
+Prevents duplicate:
+
+- Test Cases
+- Reviews
+- Remediation issues
+- Jira links
+
+---
+
+## Done Gate
+
+Parent items cannot transition to Done while unresolved remediation work exists.
+
+Override support exists for audited exceptions.
+
+---
+
+## Escalation
+
+Failed remediation automatically escalates after configurable retry limits.
+
+Default:
+
+```text
+MAX_REMEDIATION_ATTEMPTS = 5
+```
+
+---
+
+## Repository Locking
+
+Prevents conflicting remediation execution.
+
+---
+
+# Project Structure
+
+```text
+playwright-ai-framework
+│
+├── agent/
+│   ├── ask-qwen.ts
+│   ├── site-analyzer.ts
+│   ├── selector-analyzer.ts
+│   └── smoke-test.ts
+│
+├── artifacts/
+│
+├── prompts/
+│
 ├── tests/
 │   ├── fixtures/
-│   │   ├── step-screenshot-fixture.ts  # Base fixture: automatic per-step screenshot capture & report attachment
-│   │   └── <module>-fixture.ts         # Feature-specific fixtures and helpers
 │   └── generated/
-│       └── test-<module>.*.spec.ts     # Generated Playwright test specs
-├── docs/                           # Architecture notes and coding standards
-└── playwright.config.ts            # Playwright runner configuration
+│
+├── jira-pipeline.ts
+├── workflow-state.ts
+└── README.md
 ```
 
 ---
 
-## ⚙️ Prerequisites & Environment Setup
+# Common Commands
 
-* **OS:** Windows (PowerShell)
-* **Node.js** with dependencies installed (`npm.cmd install`)
-* **Playwright Browsers** (`npx.cmd playwright install`)
-* **Ollama** running locally on `http://localhost:11434` with the target model pulled:
-  ```powershell
-  ollama pull qwen3.6:35b-a3b-coding-mtp-q4_K_M
-  ```
-* **VS Code** with **GitHub Copilot Chat (Agent Mode)** enabled
+Prepare Jira ticket:
 
-> **Windows PowerShell Note:** Explicit `npm.cmd` and `npx.cmd` commands are used instead of bare `npm`/`npx` to avoid PowerShell script/alias issues.
+```powershell
+npm.cmd run jira:prepare
+```
+
+Execute workflow:
+
+```powershell
+npm.cmd run jira:execute
+```
+
+Run Playwright:
+
+```powershell
+npx.cmd playwright test
+```
+
+TypeScript validation:
+
+```powershell
+npx.cmd tsc --noEmit
+```
 
 ---
 
-## 🚀 Quick Start
+# Validation Status
 
-### 1. Install dependencies and browsers
-```powershell
-npm.cmd install
-npx.cmd playwright install
-```
+Validated Live:
 
-### 2. Verify environment
-```powershell
-npx.cmd ts-node agent/environment-doctor.ts
-```
+✅ Jira
 
-### 3. Run Playwright tests and view the HTML report
-```powershell
-npx.cmd playwright test --reporter=list
-npx.cmd playwright show-report
-```
+✅ Playwright
 
-### 4. Invoke local Qwen directly for a specific task (optional)
-```powershell
-npx.cmd ts-node agent/ask-qwen.ts --task artifacts/forms/tasks/QA-001.md --context tests/fixtures/forms-fixture.ts --summary artifacts/forms/tasks/QA-001-summary.md
-```
+✅ Ollama
+
+✅ Qwen
+
+✅ Behavioral Validation
+
+✅ Generated Code Validation
+
+✅ Done Gate
+
+✅ Autonomous Remediation
+
+✅ Workflow Resume
+
+✅ State Persistence
+
+✅ Escalation
+
+---
+
+# Roadmap
+
+## Hardening & Operational Excellence
+
+Planned improvements:
+
+- Workflow-state consistency
+- Repository lock live validation
+- Jira artifact idempotency
+- Failure reporting standardization
+- Advanced behavioral reasoning
+- Multi-step workflow validation
+- Cross-browser autonomous execution
+
+---
+
+# License
+
+MIT
+
+---
+
+# Vision
+
+The long-term goal is to evolve from traditional test automation toward a controlled autonomous QA platform capable of discovering, generating, validating, repairing, and maintaining automated tests with minimal human intervention while preserving traceability, governance, and operational safety.

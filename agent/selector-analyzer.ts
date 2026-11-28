@@ -68,7 +68,7 @@ import * as fs from 'fs';
 
     return [
       ...document.querySelectorAll(
-        'input,button,select,textarea,form'
+        'input,button,select,textarea,form,a,[role],[data-testid],img[alt]'
       )
     ].map(el => ({
 
@@ -90,11 +90,27 @@ import * as fs from 'fs';
 
       ariaLabel: el.getAttribute('aria-label'),
 
+      title: el.getAttribute('title'),
+
+      testId: el.getAttribute('data-testid'),
+
+      alt: el.getAttribute('alt'),
+
+      href: el.getAttribute('href'),
+
       required: el.hasAttribute('required'),
 
-      disabled: el.hasAttribute('disabled'),
+      disabled: el.matches(':disabled'),
+
+      ariaDisabled: el.getAttribute('aria-disabled') === 'true',
 
       readonly: el.hasAttribute('readonly'),
+
+      multiple: el instanceof HTMLSelectElement && el.multiple,
+
+      contentEditable: el instanceof HTMLElement
+        ? el.isContentEditable
+        : el.getAttribute('contenteditable') === 'true',
 
       text: el.textContent?.trim()
 
