@@ -1,0 +1,30 @@
+{
+  "version": 2,
+  "outcome": "RETIRED",
+  "classification": "ARCHITECTURE_SUPERSEDED",
+  "executionId": "fd821be2-d7b8-4b98-a452-8ae3938f21d9",
+  "story": {
+    "id": "10092",
+    "key": "KAN-83",
+    "summary": "[validation] E2E Autonomous Workflow Validation",
+    "status": "In Progress"
+  },
+  "statePath": "artifacts\\workflows\\fd821be2-d7b8-4b98-a452-8ae3938f21d9\\workflow-state.json",
+  "retiredAt": "2026-11-28T17:10:13.348Z",
+  "reason": "Legacy single-spec execution superseded by bounded-v1 architecture.",
+  "evidencePath": "kan-83-architecture-supersession-evidence.md",
+  "originalPointer": {
+    "version": 1,
+    "executionId": "fd821be2-d7b8-4b98-a452-8ae3938f21d9",
+    "story": {
+      "id": "10092",
+      "key": "KAN-83",
+      "summary": "[validation] E2E Autonomous Workflow Validation",
+      "status": "In Progress"
+    },
+    "statePath": "artifacts\\workflows\\fd821be2-d7b8-4b98-a452-8ae3938f21d9\\workflow-state.json",
+    "startedAt": "2026-11-28T15:30:17.032Z",
+    "updatedAt": "2026-11-28T15:48:27.009Z",
+    "status": "active"
+  }
+}

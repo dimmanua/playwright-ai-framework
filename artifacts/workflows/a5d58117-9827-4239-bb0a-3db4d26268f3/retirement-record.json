@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "outcome": "RETIRED",
+  "executionId": "a5d58117-9827-4239-bb0a-3db4d26268f3",
+  "story": {
+    "id": "10091",
+    "key": "KAN-82",
+    "summary": "[QA Factory Validation] Fresh Jira Workflow Ownership Story",
+    "status": "In Progress"
+  },
+  "statePath": "artifacts\\workflows\\a5d58117-9827-4239-bb0a-3db4d26268f3\\workflow-state.json",
+  "retiredAt": "2026-11-28T15:23:38.775Z",
+  "reason": "Readiness FAIL: no target URL, acceptance criteria, or executable UI requirements; continuing would require inventing behavior.",
+  "evidencePath": "requirement-readiness-report.md",
+  "originalPointer": {
+    "version": 1,
+    "executionId": "a5d58117-9827-4239-bb0a-3db4d26268f3",
+    "story": {
+      "id": "10091",
+      "key": "KAN-82",
+      "summary": "[QA Factory Validation] Fresh Jira Workflow Ownership Story",
+      "status": "In Progress"
+    },
+    "statePath": "artifacts\\workflows\\a5d58117-9827-4239-bb0a-3db4d26268f3\\workflow-state.json",
+    "startedAt": "2026-11-28T12:03:07.028Z",
+    "updatedAt": "2026-11-28T12:19:03.246Z",
+    "status": "active"
+  }
+}

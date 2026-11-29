@@ -5,11 +5,14 @@ import { randomUUID } from 'crypto';
 export const WORKFLOW_STAGES = [
   'PREPARATION',
   'TEST_CASES',
+  'JIRA_TEST_CASE_SYNC',
+  'QA_APPROVAL_GATE',
   'QWEN_GENERATION',
+  'GENERATED_CODE_REVIEW',
   'GENERATED_CODE_VALIDATION',
   'BEHAVIOR_VALIDATION',
   'PLAYWRIGHT_EXECUTION',
-  'JIRA_TEST_CASE_SYNC',
+  'JIRA_TEST_CASE_RESULT_SYNC',
   'JIRA_SCREENSHOT_SYNC',
   'JIRA_COMMENT_SYNC',
   'QA_REVIEW',
@@ -18,6 +21,7 @@ export const WORKFLOW_STAGES = [
   'REMEDIATION_VERIFICATION',
   'REMEDIATION_ESCALATED',
   'JIRA_DONE_TRANSITION',
+  'WORKFLOW_STATE_VALIDATION',
 ] as const;
 
 const VERSION_1_WORKFLOW_STAGES = [
@@ -68,8 +72,43 @@ const VERSION_5_WORKFLOW_STAGES = [
   'JIRA_DONE_TRANSITION',
 ] as const;
 
+const VERSION_6_WORKFLOW_STAGES = [
+  'PREPARATION', 'TEST_CASES', 'JIRA_TEST_CASE_SYNC', 'QWEN_GENERATION',
+  'GENERATED_CODE_VALIDATION', 'BEHAVIOR_VALIDATION', 'PLAYWRIGHT_EXECUTION',
+  'JIRA_SCREENSHOT_SYNC', 'JIRA_COMMENT_SYNC', 'QA_REVIEW', 'REMEDIATION',
+  'REMEDIATION_EXECUTION', 'REMEDIATION_VERIFICATION', 'REMEDIATION_ESCALATED',
+  'JIRA_DONE_TRANSITION',
+] as const;
+
+const VERSION_7_WORKFLOW_STAGES = [
+  'PREPARATION', 'TEST_CASES', 'QA_APPROVAL_GATE', 'JIRA_TEST_CASE_SYNC',
+  'QWEN_GENERATION', 'GENERATED_CODE_VALIDATION', 'BEHAVIOR_VALIDATION',
+  'PLAYWRIGHT_EXECUTION', 'JIRA_SCREENSHOT_SYNC', 'JIRA_COMMENT_SYNC', 'QA_REVIEW',
+  'REMEDIATION', 'REMEDIATION_EXECUTION', 'REMEDIATION_VERIFICATION',
+  'REMEDIATION_ESCALATED', 'JIRA_DONE_TRANSITION',
+] as const;
+
+const VERSION_8_WORKFLOW_STAGES = [
+  'PREPARATION', 'TEST_CASES', 'QA_APPROVAL_GATE', 'JIRA_TEST_CASE_SYNC',
+  'QWEN_GENERATION', 'GENERATED_CODE_REVIEW', 'GENERATED_CODE_VALIDATION',
+  'BEHAVIOR_VALIDATION', 'PLAYWRIGHT_EXECUTION', 'JIRA_SCREENSHOT_SYNC',
+  'JIRA_COMMENT_SYNC', 'QA_REVIEW', 'REMEDIATION', 'REMEDIATION_EXECUTION',
+  'REMEDIATION_VERIFICATION', 'REMEDIATION_ESCALATED', 'JIRA_DONE_TRANSITION',
+] as const;
+
+const VERSION_9_WORKFLOW_STAGES = [
+  'PREPARATION', 'TEST_CASES', 'QA_APPROVAL_GATE', 'JIRA_TEST_CASE_SYNC',
+  'QWEN_GENERATION', 'GENERATED_CODE_REVIEW', 'GENERATED_CODE_VALIDATION',
+  'BEHAVIOR_VALIDATION', 'PLAYWRIGHT_EXECUTION', 'JIRA_TEST_CASE_RESULT_SYNC',
+  'JIRA_SCREENSHOT_SYNC', 'JIRA_COMMENT_SYNC', 'QA_REVIEW', 'REMEDIATION',
+  'REMEDIATION_EXECUTION', 'REMEDIATION_VERIFICATION', 'REMEDIATION_ESCALATED',
+  'JIRA_DONE_TRANSITION',
+] as const;
+
 export type WorkflowStage = (typeof WORKFLOW_STAGES)[number];
 export type WorkflowStageStatus = 'pending' | 'in_progress' | 'completed' | 'failed';
+export type WorkflowOutcome = 'DONE' | 'FAILED' | 'BLOCKED' | 'RETIRED';
+export type WorkflowRetirementClassification = 'READINESS_FAIL' | 'ARCHITECTURE_SUPERSEDED';
 
 export interface WorkflowStageRecord {
   status: WorkflowStageStatus;
@@ -80,17 +119,22 @@ export interface WorkflowStageRecord {
 }
 
 export interface WorkflowState {
-  version: 6;
+  version: 10;
   issueKey: string;
   executionId: string;
   createdAt: string;
   updatedAt: string;
+  outcome?: WorkflowOutcome;
+  retiredAt?: string;
+  retirementReason?: string;
+  retirementClassification?: WorkflowRetirementClassification;
+  retirementEvidence?: string;
   stages: Record<WorkflowStage, WorkflowStageRecord>;
   data: Record<string, unknown>;
 }
 
 interface LegacyWorkflowState {
-  version: 1 | 2 | 3 | 4 | 5;
+  version: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
   issueKey: string;
   executionId: string;
   createdAt: string;
@@ -104,18 +148,18 @@ export interface StageRunResult<T> {
   value?: T;
 }
 
-export function workflowStatePath(issueKey: string): string {
-  return path.join('artifacts', issueKey.toLowerCase(), 'workflow-state.json');
+export function executionWorkflowStatePath(executionId: string): string {
+  return path.join('artifacts', 'workflows', executionId, 'workflow-state.json');
 }
 
-function createInitialState(issueKey: string): WorkflowState {
+export function createWorkflowState(issueKey: string): WorkflowState {
   const timestamp = new Date().toISOString();
   const stages = Object.fromEntries(
     WORKFLOW_STAGES.map((stage) => [stage, { status: 'pending', updatedAt: timestamp }]),
   ) as Record<WorkflowStage, WorkflowStageRecord>;
 
   return {
-    version: 6,
+    version: 10,
     issueKey: issueKey.toUpperCase(),
     executionId: randomUUID(),
     createdAt: timestamp,
@@ -141,7 +185,7 @@ export function saveWorkflowState(filePath: string, state: WorkflowState): void 
 
 export function loadWorkflowState(filePath: string, issueKey: string): WorkflowState {
   if (!fs.existsSync(filePath)) {
-    const state = createInitialState(issueKey);
+    const state = createWorkflowState(issueKey);
     saveWorkflowState(filePath, state);
     return state;
   }
@@ -157,9 +201,9 @@ export function loadWorkflowState(filePath: string, issueKey: string): WorkflowS
     for (const stage of WORKFLOW_STAGES) {
       stages[stage] = migrated.stages[stage] || { status: 'pending', updatedAt: timestamp };
     }
-    const state: WorkflowState = { ...migrated, version: 6, stages };
+    const state: WorkflowState = { ...migrated, version: 10, stages };
     saveWorkflowState(filePath, state);
-    console.log('[STATE] Migrated saved workflow state to version 6.');
+    console.log('[STATE] Migrated saved workflow state to version 10.');
     return state;
   }
   throw new Error(`[STATE] Invalid or mismatched workflow state at ${filePath}.`);
@@ -172,11 +216,16 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 function isWorkflowState(value: unknown): value is WorkflowState {
   if (
     !isRecord(value) ||
-    value.version !== 6 ||
+    value.version !== 10 ||
     typeof value.issueKey !== 'string' ||
     typeof value.executionId !== 'string' ||
     typeof value.createdAt !== 'string' ||
     typeof value.updatedAt !== 'string' ||
+    (value.outcome !== undefined && !['DONE', 'FAILED', 'BLOCKED', 'RETIRED'].includes(String(value.outcome))) ||
+    (value.retiredAt !== undefined && typeof value.retiredAt !== 'string') ||
+    (value.retirementReason !== undefined && typeof value.retirementReason !== 'string') ||
+    (value.retirementClassification !== undefined && !['READINESS_FAIL', 'ARCHITECTURE_SUPERSEDED'].includes(String(value.retirementClassification))) ||
+    (value.retirementEvidence !== undefined && typeof value.retirementEvidence !== 'string') ||
     !isRecord(value.stages) ||
     !isRecord(value.data)
   ) {
@@ -196,7 +245,7 @@ function isLegacyWorkflowState(value: unknown): value is LegacyWorkflowState {
   if (
     !isRecord(value) ||
     (value.version !== 1 && value.version !== 2 && value.version !== 3 &&
-      value.version !== 4 && value.version !== 5) ||
+      value.version !== 4 && value.version !== 5 && value.version !== 6 && value.version !== 7 && value.version !== 8 && value.version !== 9) ||
     typeof value.issueKey !== 'string' ||
     typeof value.executionId !== 'string' ||
     typeof value.createdAt !== 'string' ||
@@ -216,7 +265,15 @@ function isLegacyWorkflowState(value: unknown): value is LegacyWorkflowState {
         ? VERSION_3_WORKFLOW_STAGES
         : value.version === 4
           ? VERSION_4_WORKFLOW_STAGES
-          : VERSION_5_WORKFLOW_STAGES;
+          : value.version === 5
+            ? VERSION_5_WORKFLOW_STAGES
+          : value.version === 6
+            ? VERSION_6_WORKFLOW_STAGES
+            : value.version === 7
+              ? VERSION_7_WORKFLOW_STAGES
+              : value.version === 8
+                ? VERSION_8_WORKFLOW_STAGES
+                : VERSION_9_WORKFLOW_STAGES;
   return legacyStages.every((stage) =>
     isWorkflowStageRecord(stages[stage], validStatuses),
   );
@@ -246,18 +303,23 @@ export function invalidateWorkflowFrom(
     state.stages[downstreamStage] = { status: 'pending', updatedAt: timestamp };
   }
   const dataToClear: Partial<Record<WorkflowStage, string[]>> = {
-    PREPARATION: ['testCasesHash', 'specHash', 'generatedCodeAttempts', 'generatedCodeValidation', 'behaviorValidation', 'playwrightResult', 'caseSyncResults'],
-    TEST_CASES: ['testCasesHash', 'specHash', 'generatedCodeAttempts', 'generatedCodeValidation', 'behaviorValidation', 'playwrightResult', 'caseSyncResults'],
-    QWEN_GENERATION: ['specHash', 'generatedCodeAttempts', 'generatedCodeValidation', 'behaviorValidation', 'playwrightResult', 'caseSyncResults'],
-    GENERATED_CODE_VALIDATION: ['behaviorValidation', 'playwrightResult', 'caseSyncResults'],
-    BEHAVIOR_VALIDATION: ['behaviorValidation', 'playwrightResult', 'caseSyncResults'],
-    PLAYWRIGHT_EXECUTION: ['playwrightResult', 'caseSyncResults'],
+    PREPARATION: ['testCasesHash', 'testCaseGeneration', 'testCaseTraceability', 'qaApprovalGate', 'specHash', 'generatedCodeAttempts', 'generatedCodeReview', 'generatedCodeReviewHistory', 'generatedCodeValidation', 'behaviorValidation', 'playwrightResult', 'caseSyncResults', 'testCaseLifecycle', 'workflowStateValidation'],
+    TEST_CASES: ['testCasesHash', 'testCaseGeneration', 'testCaseTraceability', 'qaApprovalGate', 'specHash', 'generatedCodeAttempts', 'generatedCodeReview', 'generatedCodeReviewHistory', 'generatedCodeValidation', 'behaviorValidation', 'playwrightResult', 'caseSyncResults', 'testCaseLifecycle', 'workflowStateValidation'],
+    QA_APPROVAL_GATE: ['qaApprovalGate'],
+    QWEN_GENERATION: ['specHash', 'generatedCodeAttempts', 'generatedCodeReview', 'generatedCodeReviewHistory', 'generatedCodeValidation', 'behaviorValidation', 'playwrightResult'],
+    GENERATED_CODE_REVIEW: ['generatedCodeReview'],
+    GENERATED_CODE_VALIDATION: ['generatedCodeValidation', 'behaviorValidation', 'playwrightResult'],
+    BEHAVIOR_VALIDATION: ['behaviorValidation', 'playwrightResult'],
+    PLAYWRIGHT_EXECUTION: ['playwrightResult', 'testCasePlaywrightResults', 'testCaseResultSync', 'testCaseResultSyncReport'],
+    JIRA_TEST_CASE_RESULT_SYNC: ['testCaseResultSync', 'testCaseResultSyncReport'],
     JIRA_TEST_CASE_SYNC: ['caseSyncResults'],
     QA_REVIEW: ['reviewFingerprint', 'reviewStatus', 'reviewFindingCount', 'remediationIssueKeys'],
     REMEDIATION: ['remediationIssueKeys'],
+    WORKFLOW_STATE_VALIDATION: ['workflowStateValidation'],
   };
   for (const key of dataToClear[stage] || []) delete state.data[key];
-  state.executionId = randomUUID();
+  // An execution identifier is stable across process resumes. A new execution
+  // gets a new identifier when Jira ownership is acquired.
   saveWorkflowState(filePath, state);
 }
 

@@ -21,7 +21,7 @@ export interface GenerateUntilValidOptions {
   createRetryTask(diagnostics: string[]): string;
   onAttempt(attempt: number): void;
   runGeneration(taskFile: string): Promise<GeneratedCodeAttemptResult>;
-  validate(): GeneratedCodeValidationResult;
+  validate(): GeneratedCodeValidationResult | Promise<GeneratedCodeValidationResult>;
   onFailure(attempt: number, diagnostics: string[]): void;
 }
 
@@ -66,7 +66,7 @@ export async function generateUntilValid(
     } else if (!generation.wroteExpectedSpec) {
       diagnostics = ['Qwen did not write the expected generated Playwright spec.'];
     } else {
-      const validation = options.validate();
+      const validation = await options.validate();
       if (validation.valid) return { attempts, validation };
       diagnostics = validation.diagnostics;
     }

@@ -1,0 +1,95 @@
+{
+  "version": 10,
+  "issueKey": "KAN-83",
+  "executionId": "69fab19d-2fbc-47bb-8177-88969d1b6521",
+  "createdAt": "2026-11-28T12:01:19.928Z",
+  "updatedAt": "2026-11-28T12:01:34.596Z",
+  "stages": {
+    "PREPARATION": {
+      "status": "completed",
+      "startedAt": "2026-11-28T12:01:21.167Z",
+      "completedAt": "2026-11-28T12:01:34.596Z",
+      "updatedAt": "2026-11-28T12:01:34.596Z"
+    },
+    "TEST_CASES": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T12:01:19.928Z"
+    },
+    "QA_APPROVAL_GATE": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T12:01:19.928Z"
+    },
+    "JIRA_TEST_CASE_SYNC": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T12:01:19.928Z"
+    },
+    "QWEN_GENERATION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T12:01:19.928Z"
+    },
+    "GENERATED_CODE_REVIEW": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T12:01:19.928Z"
+    },
+    "GENERATED_CODE_VALIDATION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T12:01:19.928Z"
+    },
+    "BEHAVIOR_VALIDATION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T12:01:19.928Z"
+    },
+    "PLAYWRIGHT_EXECUTION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T12:01:19.928Z"
+    },
+    "JIRA_TEST_CASE_RESULT_SYNC": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T12:01:19.928Z"
+    },
+    "JIRA_SCREENSHOT_SYNC": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T12:01:19.928Z"
+    },
+    "JIRA_COMMENT_SYNC": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T12:01:19.928Z"
+    },
+    "QA_REVIEW": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T12:01:19.928Z"
+    },
+    "REMEDIATION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T12:01:19.928Z"
+    },
+    "REMEDIATION_EXECUTION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T12:01:19.928Z"
+    },
+    "REMEDIATION_VERIFICATION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T12:01:19.928Z"
+    },
+    "REMEDIATION_ESCALATED": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T12:01:19.928Z"
+    },
+    "JIRA_DONE_TRANSITION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T12:01:19.928Z"
+    },
+    "WORKFLOW_STATE_VALIDATION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T12:01:19.928Z"
+    }
+  },
+  "data": {
+    "activeJiraStory": {
+      "id": "10092",
+      "key": "KAN-83",
+      "summary": "[validation] E2E Autonomous Workflow Validation",
+      "status": "To Do"
+    }
+  }
+}

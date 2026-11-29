@@ -1,0 +1,233 @@
+[
+  {
+    "tag": "nav",
+    "selector": "#nav",
+    "id": "nav",
+    "role": "navigation",
+    "label": "",
+    "ariaLabel": "Main navigation",
+    "text": "QA PlaygroundHomePracticeDemo AppsChallengesBlogsLog in / Si"
+  },
+  {
+    "tag": "ul",
+    "selector": "ul:nth-of-type(1)",
+    "role": "list",
+    "label": "",
+    "text": "HomePracticeDemo AppsChallengesBlogs"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "ariaLabel": "Switch to dark mode"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(2)",
+    "label": "",
+    "ariaLabel": "Open menu"
+  },
+  {
+    "tag": "div",
+    "selector": "#nav-mobile",
+    "id": "nav-mobile",
+    "role": "dialog",
+    "label": "",
+    "ariaLabel": "Mobile navigation",
+    "text": "HomePracticeDemo AppsChallengesBlogsLog in / Sign upSwitch t"
+  },
+  {
+    "tag": "ul",
+    "selector": "ul:nth-of-type(1)",
+    "role": "list",
+    "label": "",
+    "text": "HomePracticeDemo AppsChallengesBlogs"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "ariaLabel": "Switch to dark mode"
+  },
+  {
+    "tag": "div",
+    "selector": "div:nth-of-type(1)",
+    "role": "tablist",
+    "label": "",
+    "ariaLabel": "Practice page tabs",
+    "text": "Practice8Test Cases16Learn"
+  },
+  {
+    "tag": "button",
+    "selector": "#practice-tab-practice",
+    "id": "practice-tab-practice",
+    "role": "tab",
+    "label": "",
+    "text": "Practice8"
+  },
+  {
+    "tag": "button",
+    "selector": "#practice-tab-testcases",
+    "id": "practice-tab-testcases",
+    "role": "tab",
+    "label": "",
+    "text": "Test Cases16"
+  },
+  {
+    "tag": "button",
+    "selector": "#practice-tab-learn",
+    "id": "practice-tab-learn",
+    "role": "tab",
+    "label": "",
+    "text": "Learn"
+  },
+  {
+    "tag": "div",
+    "selector": "#practice-panel-practice",
+    "id": "practice-panel-practice",
+    "role": "tabpanel",
+    "label": "",
+    "text": "Interactive ScenariosS01Close Info Alert DialogOpen Info Dia"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "text": "Open Info Dialog"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(2)",
+    "label": "",
+    "text": "💡 Show Hint"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "text": "Open Confirm Dialog"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(2)",
+    "label": "",
+    "text": "💡 Show Hint"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "text": "Open Unsaved Dialog"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(2)",
+    "label": "",
+    "text": "💡 Show Hint"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "text": "Open Delete Dialog"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(2)",
+    "label": "",
+    "text": "💡 Show Hint"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "text": "Open Backdrop Dialog"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(2)",
+    "label": "",
+    "text": "💡 Show Hint"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "text": "Open Keyboard Dialog"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(2)",
+    "label": "",
+    "text": "💡 Show Hint"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "text": "Open Notification"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(2)",
+    "label": "",
+    "text": "💡 Show Hint"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "text": "Dismiss"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "text": "Dismiss"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "text": "Dismiss"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "text": "💡 Show Hint"
+  },
+  {
+    "tag": "div",
+    "selector": "div:nth-of-type(1)",
+    "role": "progressbar",
+    "label": "",
+    "ariaLabel": "Practice progress"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "text": "Selenium"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(2)",
+    "label": "",
+    "text": "Playwright"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(3)",
+    "label": "",
+    "text": "Cypress"
+  },
+  {
+    "tag": "div",
+    "selector": "#practice-panel-testcases",
+    "id": "practice-panel-testcases",
+    "role": "tabpanel",
+    "label": "",
+    "text": "All 16✅ Positive❌ Negative⚠️ EdgeShowing 16 test casesIDScen"
+  }
+]

@@ -1,0 +1,139 @@
+{
+  "version": 10,
+  "issueKey": "KAN-82",
+  "executionId": "ba9038c0-9860-401b-881e-13df2b320eb0",
+  "createdAt": "2026-11-28T11:31:08.354Z",
+  "updatedAt": "2026-11-28T11:39:55.901Z",
+  "stages": {
+    "PREPARATION": {
+      "status": "completed",
+      "startedAt": "2026-11-28T11:31:08.356Z",
+      "completedAt": "2026-11-28T11:31:09.761Z",
+      "updatedAt": "2026-11-28T11:31:09.761Z"
+    },
+    "TEST_CASES": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T11:31:08.354Z"
+    },
+    "QA_APPROVAL_GATE": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T11:31:08.354Z"
+    },
+    "JIRA_TEST_CASE_SYNC": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T11:31:08.354Z"
+    },
+    "QWEN_GENERATION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T11:31:08.354Z"
+    },
+    "GENERATED_CODE_REVIEW": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T11:31:08.354Z"
+    },
+    "GENERATED_CODE_VALIDATION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T11:31:08.354Z"
+    },
+    "BEHAVIOR_VALIDATION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T11:31:08.354Z"
+    },
+    "PLAYWRIGHT_EXECUTION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T11:31:08.354Z"
+    },
+    "JIRA_TEST_CASE_RESULT_SYNC": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T11:31:08.354Z"
+    },
+    "JIRA_SCREENSHOT_SYNC": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T11:31:08.354Z"
+    },
+    "JIRA_COMMENT_SYNC": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T11:31:08.354Z"
+    },
+    "QA_REVIEW": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T11:31:08.354Z"
+    },
+    "REMEDIATION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T11:31:08.354Z"
+    },
+    "REMEDIATION_EXECUTION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T11:31:08.354Z"
+    },
+    "REMEDIATION_VERIFICATION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T11:31:08.354Z"
+    },
+    "REMEDIATION_ESCALATED": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T11:31:08.354Z"
+    },
+    "JIRA_DONE_TRANSITION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T11:31:08.354Z"
+    },
+    "WORKFLOW_STATE_VALIDATION": {
+      "status": "completed",
+      "startedAt": "2026-11-28T11:39:49.704Z",
+      "completedAt": "2026-11-28T11:39:49.706Z",
+      "updatedAt": "2026-11-28T11:39:49.706Z"
+    }
+  },
+  "data": {
+    "activeJiraStory": {
+      "id": "10091",
+      "key": "KAN-82",
+      "summary": "[QA Factory Validation] Fresh Jira Workflow Ownership Story",
+      "status": "In Progress"
+    },
+    "remediationEscalationSummary": {
+      "status": "none",
+      "issueKeys": [],
+      "updatedAt": "2026-11-28T11:39:49.705Z"
+    },
+    "executionHistory": [],
+    "remediationSummary": {
+      "status": "pending_or_none",
+      "latestExecutionResult": "NOT_RUN",
+      "issueKeys": [],
+      "attemptCount": 0,
+      "resolvedFailureCount": 0,
+      "updatedAt": "2026-11-28T11:39:49.705Z"
+    },
+    "workflowSummary": {
+      "executionId": "ba9038c0-9860-401b-881e-13df2b320eb0",
+      "latestExecutionResult": "NOT_RUN",
+      "initialPlaywrightResult": "NOT_RUN",
+      "remediationStatus": "pending_or_none",
+      "activeEscalationIssueKeys": [],
+      "updatedAt": "2026-11-28T11:39:49.705Z"
+    },
+    "workflowStateReconciliation": {
+      "actions": [],
+      "detected": [],
+      "reconciledAt": "2026-11-28T11:39:49.705Z"
+    },
+    "workflowStateValidation": {
+      "valid": true,
+      "findings": [],
+      "checkedAt": "2026-11-28T11:39:49.705Z",
+      "evidence": {
+        "parentJiraStatus": "In Progress",
+        "remediationJiraStatuses": {}
+      },
+      "reconciliation": {
+        "actions": [],
+        "detected": [],
+        "reconciledAt": "2026-11-28T11:39:49.705Z"
+      },
+      "updatedAt": "2026-11-28T11:39:49.705Z"
+    }
+  }
+}

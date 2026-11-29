@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+  "updatedAt": "2026-11-29T11:05:50.996Z",
+  "mappings": [
+    {
+      "testCaseId": "TC-001",
+      "sourceReferences": [
+        "Functional Acceptance Criteria - Locate all text input fields"
+      ],
+      "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
+      "jiraIssueKey": null,
+      "generatedSpec": null,
+      "playwrightResult": null
+    },
+    {
+      "testCaseId": "TC-002",
+      "sourceReferences": [
+        "Functional Acceptance Criteria - Enter valid text into supported inputs"
+      ],
+      "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
+      "jiraIssueKey": null,
+      "generatedSpec": null,
+      "playwrightResult": null
+    },
+    {
+      "testCaseId": "TC-003",
+      "sourceReferences": [
+        "Functional Acceptance Criteria - Verify entered values are persisted"
+      ],
+      "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
+      "jiraIssueKey": null,
+      "generatedSpec": null,
+      "playwrightResult": null
+    },
+    {
+      "testCaseId": "TC-004",
+      "sourceReferences": [
+        "Functional Acceptance Criteria - Verify disabled inputs cannot be modified"
+      ],
+      "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
+      "jiraIssueKey": null,
+      "generatedSpec": null,
+      "playwrightResult": null
+    },
+    {
+      "testCaseId": "TC-005",
+      "sourceReferences": [
+        "Functional Acceptance Criteria - Verify input state is reflected correctly in the UI"
+      ],
+      "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
+      "jiraIssueKey": null,
+      "generatedSpec": null,
+      "playwrightResult": null
+    },
+    {
+      "testCaseId": "TC-006",
+      "sourceReferences": [
+        "Functional Acceptance Criteria - Verify disabled inputs cannot be modified"
+      ],
+      "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
+      "jiraIssueKey": null,
+      "generatedSpec": null,
+      "playwrightResult": null
+    },
+    {
+      "testCaseId": "TC-007",
+      "sourceReferences": [
+        "Functional Acceptance Criteria - Verify field validation behavior if present"
+      ],
+      "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
+      "jiraIssueKey": null,
+      "generatedSpec": null,
+      "playwrightResult": null
+    },
+    {
+      "testCaseId": "TC-008",
+      "sourceReferences": [
+        "Functional Acceptance Criteria - Generate Playwright coverage for discovered input controls"
+      ],
+      "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
+      "jiraIssueKey": null,
+      "generatedSpec": null,
+      "playwrightResult": null
+    }
+  ]
+}

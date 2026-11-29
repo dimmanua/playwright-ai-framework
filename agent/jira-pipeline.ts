@@ -1,12 +1,11 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import { createHash } from 'crypto';
-import { execSync } from 'child_process';
+import { execSync, spawnSync } from 'child_process';
 import * as dotenv from 'dotenv';
 import {
   buildTestCaseMetadata,
   ExistingTestCaseIssue,
-  parentMetadataLabel,
   parseTestCases,
   synchronizeTestCases,
   TestCaseDefinition,
@@ -31,6 +30,11 @@ import {
   validateGeneratedCode,
 } from './generated-code-validator';
 import {
+  GeneratedCodeReviewResult,
+  reviewGeneratedCode,
+  saveGeneratedCodeReviewReport,
+} from './generated-code-review';
+import {
   hashBehaviorDiscoveryArtifacts,
   validateGeneratedBehavior,
 } from './behavior-validator';
@@ -43,8 +47,53 @@ import {
   runWorkflowStage,
   saveWorkflowState,
   WorkflowState,
-  workflowStatePath,
 } from './workflow-state';
+import {
+  beginOrResumeWorkflow,
+  completeActiveWorkflow,
+  acquireWorkflowOwnershipLock,
+  refreshActiveWorkflowStory,
+  resumeActiveWorkflow,
+  readActiveWorkflow,
+  ActiveJiraStory,
+} from './jira-workflow-ownership';
+import {
+  allTestCasesPassed,
+  associateTestCaseIssues,
+  blockTestCases,
+  getTestCaseLifecycle,
+  getTestCaseTraceability,
+  initializeTestCaseLifecycle,
+  mapGeneratedTestFile,
+  recordPlaywrightLifecycleResults,
+  TestCaseLifecycleRecord,
+  validateTestCaseDefinitions,
+} from './test-case-lifecycle';
+import {
+  reconcileWorkflowState,
+  validateWorkflowStateAccuracy,
+  WorkflowStateValidationEvidence,
+  writeWorkflowStateAccuracyReport,
+} from './workflow-state-accuracy';
+import {
+  buildQaApprovalResult,
+  createQaApprovalIteration,
+  QaApprovalIteration,
+  saveQaApprovalArtifacts,
+  validateQaApproval,
+} from './qa-approval-gate';
+import { generateTestCaseArtifacts } from './test-case-generation';
+import { normalizeUrlsInText, resolveDiscoveryTargetUrl } from './discovery-url';
+import {
+  BOUNDED_SPEC_STRATEGY,
+  isBatchReusable,
+  invalidateSpecBatch,
+  loadOrCreateSpecBatchManifest,
+  saveSpecBatchManifest,
+  SpecBatchManifest,
+  validateBatchCoverage,
+  validateBatchSpecCaseIds,
+} from './bounded-spec-generation';
 
 dotenv.config();
 
@@ -52,9 +101,12 @@ const JIRA_BASE_URL = (process.env.JIRA_BASE_URL || '').replace(/\/+$/, '');
 const JIRA_EMAIL = process.env.JIRA_EMAIL || '';
 const JIRA_API_TOKEN = process.env.JIRA_API_TOKEN || '';
 const JIRA_PROJECT_KEY = process.env.JIRA_PROJECT_KEY || 'KAN';
+const JIRA_BOARD_ID = process.env.JIRA_BOARD_ID;
 const JIRA_TESTCASE_ISSUE_TYPE = process.env.JIRA_TESTCASE_ISSUE_TYPE || 'Test Case';
+const JIRA_STORY_ISSUE_TYPE = process.env.JIRA_STORY_ISSUE_TYPE || 'Story';
 const JIRA_QA_REVIEW_ISSUE_TYPE = process.env.JIRA_QA_REVIEW_ISSUE_TYPE || 'Task';
 const JIRA_REMEDIATION_ISSUE_TYPE = process.env.JIRA_REMEDIATION_ISSUE_TYPE || 'Task';
+const MAX_QA_APPROVAL_ITERATIONS = 8;
 
 if (!JIRA_BASE_URL || !JIRA_EMAIL || !JIRA_API_TOKEN) {
   console.error('[Jira] Missing JIRA_BASE_URL, JIRA_EMAIL, or JIRA_API_TOKEN in .env');
@@ -114,6 +166,14 @@ async function jiraRequest(endpoint: string, options: RequestInit = {}) {
   return JSON.parse(rawBody);
 }
 
+async function jiraAgileRequest(endpoint: string): Promise<any> {
+  const response = await fetch(`${JIRA_BASE_URL}/rest/agile/1.0${endpoint}`, {
+    headers: { Authorization: AUTH_HEADER, Accept: 'application/json' },
+  });
+  if (!response.ok) throw new Error(`Jira Agile API error (${response.status}) on ${endpoint}: ${await response.text()}`);
+  return response.json();
+}
+
 function extractTextFromADF(node: any): string {
   if (!node) return '';
   if (typeof node === 'string') return node;
@@ -170,15 +230,14 @@ function toADFWithLinks(text: string, links: JiraArtifactLink[] = []) {
 }
 
 async function getTicketByStatus(statusName: string): Promise<JiraIssue | null> {
-  const jql = `project = "${JIRA_PROJECT_KEY}" AND status = "${statusName}" AND issuetype != "${JIRA_TESTCASE_ISSUE_TYPE}" ORDER BY created ASC`;
-  const data = await jiraRequest('/search/jql', {
-    method: 'POST',
-    body: JSON.stringify({
-      jql,
-      maxResults: 1,
-      fields: ['summary', 'description', 'status', 'issuelinks'],
-    }),
-  });
+  const boardId = JIRA_BOARD_ID || (await jiraAgileRequest(
+    `/board?projectKeyOrId=${encodeURIComponent(JIRA_PROJECT_KEY)}&maxResults=50`,
+  )).values?.[0]?.id;
+  if (!boardId) throw new Error(`[Jira] No accessible board is configured for project ${JIRA_PROJECT_KEY}. Set JIRA_BOARD_ID.`);
+  const jql = `status = "${statusName}" AND issuetype = "${JIRA_STORY_ISSUE_TYPE}" ORDER BY created ASC`;
+  const data = await jiraAgileRequest(
+    `/board/${encodeURIComponent(String(boardId))}/issue?jql=${encodeURIComponent(jql)}&maxResults=1&fields=summary,description,status,project,issuetype,issuelinks`,
+  );
   return data.issues?.[0] || null;
 }
 
@@ -195,31 +254,6 @@ async function getTicketByKey(issueKey: string): Promise<JiraIssue> {
     throw new Error(`[Jira] ${issueKey} is a Test Case issue, not a parent ticket.`);
   }
   return ticket;
-}
-
-function getLinkedTestCaseLinks(issue: JiraIssue): Array<{ key: string; summary: string }> {
-  const linkedIssues = (issue.fields.issuelinks || []).flatMap((link) =>
-    [link.inwardIssue, link.outwardIssue].filter(
-      (linkedIssue): linkedIssue is NonNullable<typeof linkedIssue> => Boolean(linkedIssue)
-    )
-  );
-  return linkedIssues
-    .filter(
-      (linkedIssue) =>
-        linkedIssue.fields?.issuetype?.name?.toLowerCase() === JIRA_TESTCASE_ISSUE_TYPE.toLowerCase()
-    )
-    .map((linkedIssue) => ({
-      key: linkedIssue.key,
-      summary: linkedIssue.fields?.summary || '',
-    }));
-}
-
-function testCaseIdFromSummary(summary: string): string | undefined {
-  return summary.match(/^\s*(TC-\d+)\s*:/i)?.[1].toUpperCase();
-}
-
-function testCaseTitleFromSummary(summary: string): string {
-  return summary.replace(/^\s*TC-\d+\s*:\s*/i, '').trim();
 }
 
 function jiraText(value: string): string {
@@ -261,8 +295,8 @@ function asExistingTestCase(
   };
 }
 
-async function searchTestCasesByParentMetadata(parentKey: string): Promise<ExistingTestCaseIssue[]> {
-  const label = parentMetadataLabel(parentKey);
+async function searchTestCasesByExecution(executionId: string): Promise<ExistingTestCaseIssue[]> {
+  const label = `qa-factory-execution-${executionId.toLowerCase()}`;
   const jql = [
     `project = "${jiraText(JIRA_PROJECT_KEY)}"`,
     `issuetype = "${jiraText(JIRA_TESTCASE_ISSUE_TYPE)}"`,
@@ -301,35 +335,13 @@ async function searchTestCasesByParentMetadata(parentKey: string): Promise<Exist
 async function searchExistingTestCases(
   parentIssue: JiraIssue,
   testCases: TestCaseDefinition[],
+  executionId: string,
 ): Promise<ExistingTestCaseIssue[]> {
-  const parentKey = parentIssue.key;
-  const targetIds = new Set(testCases.map((testCase) => testCase.id));
-  const targetTitles = new Set(testCases.map((testCase) => testCase.title.trim().toLowerCase()));
-  const linkedCandidates = getLinkedTestCaseLinks(parentIssue).filter(({ summary }) => {
-    const id = testCaseIdFromSummary(summary);
-    return id ? targetIds.has(id) : targetTitles.has(testCaseTitleFromSummary(summary).toLowerCase());
-  });
-  const uniqueLinkedCandidates = Array.from(
-    new Map(linkedCandidates.map((candidate) => [candidate.key, candidate])).values(),
-  );
-
-  const [linked, metadataMatches] = await Promise.all([
-    mapWithConcurrency(uniqueLinkedCandidates, 5, async ({ key }) => {
-      const issue = await jiraRequest(
-        `/issue/${encodeURIComponent(key)}?fields=summary,description,labels,issuetype,project,created`
-      );
-      return asExistingTestCase(issue, parentKey);
-    }),
-    searchTestCasesByParentMetadata(parentKey),
-  ]);
-  const results = new Map<string, ExistingTestCaseIssue>();
-  for (const existing of [...metadataMatches, ...linked]) {
-    if (existing) results.set(existing.key, existing);
-  }
-  console.log(
-    `[DEDUP] Searched ${uniqueLinkedCandidates.length} linked and ${metadataMatches.length} metadata-associated Test Case issues for ${parentKey}.`
-  );
-  return [...results.values()];
+  void parentIssue;
+  void testCases;
+  const activeExecutionCases = await searchTestCasesByExecution(executionId);
+  console.log(`[Jira] Found ${activeExecutionCases.length} Test Case issues for active execution ${executionId}.`);
+  return activeExecutionCases;
 }
 
 function getIssueKeyArgument(): string | undefined {
@@ -342,7 +354,7 @@ function getIssueKeyArgument(): string | undefined {
 
   const issueKey = process.argv[indexes[0] + 1];
   if (!issueKey || issueKey.startsWith('--') || !/^[A-Z][A-Z0-9_]*-\d+$/i.test(issueKey)) {
-    throw new Error('[Jira] Expected a Jira key after --issue-key (for example: --issue-key KAN-1).');
+    throw new Error('[Jira] Expected a valid key after --issue-key.');
   }
   return issueKey.toUpperCase();
 }
@@ -386,8 +398,15 @@ async function transitionIssue(issueKey: string, targetStatusName: string): Prom
 async function createTestCaseTicket(
   parentKey: string,
   testCase: TestCaseDefinition,
+  qaApproval: { classification: string; iterations?: Array<{ iteration: number }> },
+  executionId: string,
 ): Promise<ExistingTestCaseIssue> {
-  const metadata = buildTestCaseMetadata(parentKey, testCase);
+  const metadata = buildTestCaseMetadata(parentKey, testCase, {
+    automationStatus: 'VALIDATED',
+    qaApprovalStatus: qaApproval.classification,
+    qaApprovalIteration: qaApproval.iterations?.length,
+    executionId,
+  });
   const summary = `${testCase.id}: ${testCase.title}`.slice(0, 250);
   const created = await jiraRequest('/issue', {
     method: 'POST',
@@ -419,6 +438,114 @@ async function createTestCaseTicket(
     parentKeys: [parentKey],
     createdAt: new Date().toISOString(),
   };
+}
+
+function testCasePlaywrightSummary(record: TestCaseLifecycleRecord): string {
+  const result = record.playwrightResult;
+  if (!result) return 'Not run';
+  const details = [result.status, result.testTitle, result.error].filter(Boolean).join(' — ');
+  return details.slice(0, 1200);
+}
+
+async function syncTestCaseLifecycleToJira(
+  parentKey: string,
+  testCases: TestCaseDefinition[],
+  existingIssues: ExistingTestCaseIssue[],
+  state: WorkflowState,
+  statePath: string,
+): Promise<void> {
+  const lifecycle = getTestCaseLifecycle(state);
+  if (!lifecycle) return;
+  const traceability = getTestCaseTraceability(state);
+  const batchTraceability = state.data.testCaseBatchTraceability as Array<{ testCaseId: string; batchId?: string; specHash?: string }> | undefined;
+  state.data.testCaseTraceability = {
+    version: 1,
+    updatedAt: new Date().toISOString(),
+    mappings: traceability,
+  };
+  const traceabilityMatrix = [
+    '# Test Case Traceability Matrix',
+    '',
+    '| Test Case | Jira Issue | Batch | Spec File | Test Title | Playwright | Execution ID | Spec Hash |',
+    '|---|---|---|---|---|---|---|---|',
+    ...traceability.map((mapping) =>
+      `| ${mapping.testCaseId} | ${mapping.jiraIssueKey || 'Pending'} | ${batchTraceability?.find((entry) => entry.testCaseId === mapping.testCaseId)?.batchId || 'N/A'} | ${mapping.specFile || 'Pending'} | ${
+        (mapping.testTitle || 'Pending').replace(/\|/g, '\\|')
+      } | ${mapping.playwrightStatus || 'Not run'} | ${mapping.executionId || 'N/A'} | ${batchTraceability?.find((entry) => entry.testCaseId === mapping.testCaseId)?.specHash || 'N/A'} |`,
+    ),
+    '',
+  ].join('\n');
+  const issueArtifactDir = path.join('artifacts', parentKey.toLowerCase());
+  fs.mkdirSync(path.join(issueArtifactDir, 'reviews'), { recursive: true });
+  fs.writeFileSync(path.join(issueArtifactDir, 'test-cases', 'traceability-matrix.md'), traceabilityMatrix, 'utf-8');
+  const mappedCount = traceability.filter((mapping) => mapping.jiraIssueKey && mapping.specFile && mapping.testTitle).length;
+  const passedCount = traceability.filter((mapping) => mapping.playwrightStatus === 'PASSED').length;
+  fs.writeFileSync('test-case-traceability-report.md', [
+    '# Test Case Driven Automation Traceability Report',
+    '',
+    `**Issue:** ${parentKey.toUpperCase()}`,
+    `**Generated:** ${new Date().toISOString()}`,
+    `**Traceable cases:** ${mappedCount}/${traceability.length}`,
+    `**Playwright passed:** ${passedCount}/${traceability.length}`,
+    '',
+    '## Jira Test Case → Spec File → Test Title',
+    '',
+    ...traceability.map((mapping) => [
+      `### ${mapping.testCaseId}${mapping.jiraIssueKey ? ` (${mapping.jiraIssueKey})` : ''}`,
+      `- Spec file: ${mapping.specFile || 'Pending generation'}`,
+      `- Test title: ${mapping.testTitle || 'Pending generation'}`,
+      `- Playwright result: ${mapping.playwrightStatus || 'Not run'}`,
+      `- Execution ID: ${mapping.executionId || 'N/A'}`,
+      '',
+    ]).flat(),
+    `**Current mapping completeness:** ${mappedCount === traceability.length ? 'COMPLETE' : 'PENDING'}`,
+  ].join('\n'), 'utf-8');
+  const qaApproval = state.data.qaApprovalGate as {
+    classification?: string;
+    iterations?: Array<{ iteration: number }>;
+  } | undefined;
+  const testCasesById = new Map(testCases.map((testCase) => [testCase.id, testCase]));
+  const existingByKey = new Map(existingIssues.map((existing) => [existing.key, existing]));
+  const records = Object.values(lifecycle.cases);
+
+  await mapWithConcurrency(records, 5, async (record) => {
+    if (!record.jiraIssueKey) {
+      throw new Error(`[Test Case Lifecycle] ${record.testCaseId} has no Jira issue mapping.`);
+    }
+    const testCase = testCasesById.get(record.testCaseId);
+    if (!testCase) throw new Error(`[Test Case Lifecycle] ${record.testCaseId} has no parsed definition.`);
+    const metadata = buildTestCaseMetadata(parentKey, testCase, {
+      automationStatus: record.automationStatus,
+      generatedTestFile: record.generatedTestFile,
+      generatedTestTitle: record.generatedTestTitle,
+      playwrightResult: testCasePlaywrightSummary(record),
+      qaApprovalStatus: qaApproval?.classification || 'PENDING',
+      qaApprovalIteration: qaApproval?.iterations?.length,
+      executionId: state.executionId,
+    });
+    const metadataHash = sha256(metadata.description);
+    if (record.jiraMetadataHash === metadataHash) return;
+
+    const previousLabels = (existingByKey.get(record.jiraIssueKey)?.labels || [])
+      .filter((label) => !label.startsWith('qa-approval-'));
+    const labels = [...new Set([...previousLabels, ...metadata.labels])];
+    const summary = `${testCase.id}: ${testCase.title}`.slice(0, 250);
+    await jiraRequest(`/issue/${encodeURIComponent(record.jiraIssueKey)}`, {
+      method: 'PUT',
+      body: JSON.stringify({ fields: { summary, description: toADF(metadata.description), labels } }),
+    });
+    record.jiraMetadataHash = metadataHash;
+    record.updatedAt = new Date().toISOString();
+    lifecycle.updatedAt = record.updatedAt;
+    saveWorkflowState(statePath, state);
+  });
+}
+
+function testCaseLifecycleCounts(state: WorkflowState): Record<string, number> {
+  const counts = { DRAFT: 0, VALIDATED: 0, AUTOMATED: 0, PASSED: 0, FAILED: 0, BLOCKED: 0 };
+  const lifecycle = getTestCaseLifecycle(state);
+  for (const record of Object.values(lifecycle?.cases || {})) counts[record.automationStatus] += 1;
+  return counts;
 }
 
 async function addCommentToIssue(issueKey: string, commentText: string) {
@@ -486,7 +613,7 @@ async function uploadJiraAttachment(
 }
 
 async function attachScreenshot(issueKey: string, filePath: string) {
-  await uploadJiraAttachment(issueKey, filePath);
+  return uploadJiraAttachment(issueKey, filePath);
 }
 
 interface JiraAttachment {
@@ -506,20 +633,195 @@ async function getIssueAttachments(issueKey: string): Promise<JiraAttachment[]> 
   }));
 }
 
+interface TestCaseResultSyncRecord {
+  testCaseId: string;
+  jiraIssueKey?: string;
+  result: 'PASSED' | 'FAILED' | 'BLOCKED';
+  jiraStatus?: string;
+  jiraStatusTransitioned: boolean;
+  statusLabelUpdated: boolean;
+  commentAdded: boolean;
+  screenshotsAttached: string[];
+  missingScreenshots: string[];
+  error?: string;
+  timestamp: string;
+}
+
+async function synchronizeTestCaseResults(
+  parentKey: string,
+  state: WorkflowState,
+  statePath: string,
+  overallPlaywrightSummary: string,
+): Promise<TestCaseResultSyncRecord[]> {
+  const lifecycle = getTestCaseLifecycle(state);
+  if (!lifecycle) throw new Error('[Test Case Result Sync] Lifecycle state is missing.');
+  const results: TestCaseResultSyncRecord[] = [];
+
+  for (const record of Object.values(lifecycle.cases)) {
+    const timestamp = record.playwrightResult?.updatedAt || new Date().toISOString();
+    const result = record.playwrightResult?.status ||
+      (record.automationStatus === 'FAILED' || record.automationStatus === 'BLOCKED'
+        ? record.automationStatus
+        : 'BLOCKED');
+    const sync: TestCaseResultSyncRecord = {
+      testCaseId: record.testCaseId,
+      jiraIssueKey: record.jiraIssueKey,
+      result,
+      jiraStatusTransitioned: false,
+      statusLabelUpdated: false,
+      commentAdded: false,
+      screenshotsAttached: [],
+      missingScreenshots: [],
+      timestamp,
+    };
+    try {
+      if (!record.jiraIssueKey) throw new Error('No Jira Test Case issue key is mapped.');
+      sync.jiraStatusTransitioned = await transitionIssue(record.jiraIssueKey, result);
+
+      const issue = await jiraRequest(
+        `/issue/${encodeURIComponent(record.jiraIssueKey)}?fields=status,labels`,
+      );
+      sync.jiraStatus = issue.fields.status?.name;
+      const statusLabel = `test-case-result-${result.toLowerCase()}`;
+      const labels = [...new Set([
+        ...(issue.fields.labels || []).filter((label: string) => !label.startsWith('test-case-result-')),
+        statusLabel,
+      ])];
+      await jiraRequest(`/issue/${encodeURIComponent(record.jiraIssueKey)}`, {
+        method: 'PUT',
+        body: JSON.stringify({ fields: { labels } }),
+      });
+      sync.statusLabelUpdated = true;
+
+      const existingAttachments = await getIssueAttachments(record.jiraIssueKey);
+      const attachedKeys = new Set(existingAttachments.map(({ filename, size }) => `${filename}:${size}`));
+      for (const screenshot of record.playwrightResult?.screenshots || []) {
+        if (!fs.existsSync(screenshot)) {
+          sync.missingScreenshots.push(screenshot);
+          continue;
+        }
+        const attachmentKey = `${path.basename(screenshot)}:${fs.statSync(screenshot).size}`;
+        if (attachedKeys.has(attachmentKey)) {
+          sync.screenshotsAttached.push(path.basename(screenshot));
+          continue;
+        }
+        await attachScreenshot(record.jiraIssueKey, screenshot);
+        attachedKeys.add(attachmentKey);
+        sync.screenshotsAttached.push(path.basename(screenshot));
+      }
+
+      const commentFingerprint = sha256(JSON.stringify({
+        result,
+        title: record.playwrightResult?.testTitle,
+        duration: record.playwrightResult?.durationMs,
+        error: record.playwrightResult?.error,
+        spec: record.generatedTestFile,
+        screenshots: sync.screenshotsAttached,
+      })).slice(0, 16);
+      const marker = `QA-FACTORY-TEST-CASE-RESULT:${state.executionId}:${record.testCaseId}:${commentFingerprint}`;
+      if (!(await hasCommentWithMarker(record.jiraIssueKey, marker))) {
+        const playwrightResult = record.playwrightResult;
+        const summary = [
+          playwrightResult?.testTitle ? `Test ${playwrightResult.testTitle}` : '',
+          playwrightResult?.durationMs !== undefined ? `${playwrightResult.durationMs} ms` : '',
+          playwrightResult?.error || '',
+          `Overall run: ${overallPlaywrightSummary}`,
+        ].filter(Boolean).join('; ');
+        const comment = [
+          marker,
+          `Execution result: ${result}`,
+          `Timestamp: ${timestamp}`,
+          `Playwright summary: ${summary}`,
+          `Generated spec: ${record.generatedTestFile || 'Unavailable'}`,
+          `Screenshots: ${sync.screenshotsAttached.length
+            ? sync.screenshotsAttached.join(', ')
+            : 'None available'}`,
+          ...(sync.missingScreenshots.length
+            ? [`Missing screenshot files: ${sync.missingScreenshots.join(', ')}`]
+            : []),
+          `Jira workflow status: ${sync.jiraStatus || 'Unknown'}${sync.jiraStatusTransitioned ? '' : ` (no ${result} transition available; result label was applied)`}`,
+        ].join('\n');
+        await addCommentToIssue(record.jiraIssueKey, comment);
+      }
+      sync.commentAdded = true;
+    } catch (error) {
+      sync.error = error instanceof Error ? error.message : String(error);
+    }
+    results.push(sync);
+    state.data.testCaseResultSync = results;
+    saveWorkflowState(statePath, state);
+  }
+
+  const successful = results.filter((item) => !item.error && item.statusLabelUpdated && item.commentAdded).length;
+  const report = [
+    '# Jira Test Case Result Synchronization Report',
+    '',
+    `**Parent:** ${parentKey.toUpperCase()}`,
+    `**Execution ID:** ${state.executionId}`,
+    `**Synchronized at:** ${new Date().toISOString()}`,
+    '',
+    '| Test Case | Jira Issue | Result | Jira status | Transition | Result label | Comment | Screenshots | Error |',
+    '|---|---|---|---|---|---|---|---|---|---|',
+    ...results.map((item) =>
+      `| ${item.testCaseId} | ${item.jiraIssueKey || 'Missing'} | ${item.result} | ${item.jiraStatus || 'Unknown'} | ${item.jiraStatusTransitioned ? 'Updated' : 'Not available'} | ${item.statusLabelUpdated ? 'Updated' : 'No'} | ${item.commentAdded ? 'Added/already present' : 'No'} | ${item.screenshotsAttached.join(', ') || 'None'} | ${(item.error || '').replace(/\|/g, '\\|')} |`,
+    ),
+    '',
+    `**Issue updates succeeded:** ${successful}/${results.length}`,
+  ].join('\n');
+  fs.mkdirSync(path.join('artifacts', parentKey.toLowerCase(), 'reviews'), { recursive: true });
+  fs.writeFileSync(path.join('artifacts', parentKey.toLowerCase(), 'reviews', 'jira-test-case-result-sync-report.md'), report, 'utf-8');
+  fs.writeFileSync('jira-test-case-result-sync-report.md', report, 'utf-8');
+  state.data.testCaseResultSyncReport = {
+    executionId: state.executionId,
+    updatedAt: new Date().toISOString(),
+    successCount: successful,
+    totalCount: results.length,
+    results,
+  };
+  saveWorkflowState(statePath, state);
+  return results;
+}
+
+function requireTestCaseResultSyncSuccess(results: TestCaseResultSyncRecord[]): void {
+  const failures = results.filter((result) =>
+    result.error || !result.statusLabelUpdated || !result.commentAdded,
+  );
+  if (failures.length > 0) {
+    throw new Error(
+      `[Test Case Result Sync] ${failures.length}/${results.length} Jira Test Case updates failed: ` +
+      failures.map((item) => `${item.testCaseId} (${item.jiraIssueKey || 'no Jira key'}): ${item.error || 'incomplete update'}`).join('; '),
+    );
+  }
+}
+
+async function runTestCaseResultSyncStage(
+  parentKey: string,
+  state: WorkflowState,
+  statePath: string,
+  overallPlaywrightSummary: string,
+): Promise<void> {
+  await runWorkflowStage(state, statePath, 'JIRA_TEST_CASE_RESULT_SYNC', async () => {
+    const results = await synchronizeTestCaseResults(
+      parentKey,
+      state,
+      statePath,
+      overallPlaywrightSummary,
+    );
+    requireTestCaseResultSyncSuccess(results);
+    return results;
+  }, { force: true });
+}
+
 async function searchRemediationIssues(
   parentKey: string,
   includeResolved: boolean,
-  linkedIssueKeys: string[] = [],
+  executionId: string,
 ): Promise<RemediationIssue[]> {
-  const associations = [
-    `labels = "${jiraText(parentMetadataLabel(parentKey))}"`,
-    ...linkedIssueKeys.map((key) => `issue in linkedIssues("${jiraText(key)}")`),
-  ];
   const clauses = [
     `project = "${jiraText(JIRA_PROJECT_KEY)}"`,
     `issuetype = "${jiraText(JIRA_REMEDIATION_ISSUE_TYPE)}"`,
     'labels = "qa-remediation"',
-    `(${associations.join(' OR ')})`,
+    `labels = "qa-factory-execution-${jiraText(executionId.toLowerCase())}"`,
   ];
   if (!includeResolved) {
     clauses.push('(statusCategory != Done OR status = "Escalated")');
@@ -564,15 +866,16 @@ async function searchRemediationIssues(
   );
 }
 
-async function searchOpenRemediationIssues(parentKey: string): Promise<RemediationIssue[]> {
-  return searchRemediationIssues(parentKey, false);
+async function searchOpenRemediationIssues(parentKey: string, executionId = ''): Promise<RemediationIssue[]> {
+  if (!executionId) throw new Error('[Jira] Current execution identifier is required for remediation discovery.');
+  return searchRemediationIssues(parentKey, false, executionId);
 }
 
 async function searchAllRemediationIssues(
   parentKey: string,
-  linkedIssueKeys: string[],
+  executionId: string,
 ): Promise<RemediationIssue[]> {
-  return searchRemediationIssues(parentKey, true, linkedIssueKeys);
+  return searchRemediationIssues(parentKey, true, executionId);
 }
 
 const jiraRemediationClient: RemediationExecutionClient = {
@@ -785,31 +1088,40 @@ function runCmd(command: string): { ok: boolean; output: string } {
   }
 }
 
+function runDiscoveryAnalyzer(scriptPath: string, targetUrl: string): { ok: boolean; output: string } {
+  const runnerPath = path.resolve('node_modules', 'ts-node', 'dist', 'bin.js');
+  const result = spawnSync(process.execPath, [runnerPath, scriptPath, targetUrl], {
+    encoding: 'utf-8',
+    maxBuffer: 10 * 1024 * 1024,
+    windowsHide: true,
+  });
+  const output = `${result.stdout || ''}\n${result.stderr || ''}`.trim();
+  return { ok: result.status === 0 && !result.error, output: result.error ? `${output}\n${result.error.message}`.trim() : output };
+}
+
 /**
  * PHASE 1: Discovery & Brief generation for Copilot (Senior QA Architect)
  */
 async function prepareForCopilot(issue: JiraIssue) {
-  const statePath = workflowStatePath(issue.key);
-  const state = loadWorkflowState(statePath, issue.key);
+  const owned = beginOrResumeWorkflow(toActiveStory(issue));
+  const statePath = owned.statePath;
+  const state = owned.state;
   if (process.argv.includes('--regenerate-discovery')) {
     invalidateWorkflowFrom(state, statePath, 'PREPARATION');
   }
+  if (!(await transitionIssue(issue.key, 'In Progress'))) {
+    throw new Error(`[Jira] ${issue.key} could not be transitioned to In Progress.`);
+  }
+  refreshActiveWorkflowStory({ ...toActiveStory(issue), status: 'In Progress' });
   logWorkflowResume(state);
   await runWorkflowStage(state, statePath, 'PREPARATION', () => performPreparation(issue));
 }
 
 async function performPreparation(issue: JiraIssue) {
   const rawDescription = extractTextFromADF(issue.fields.description);
-  const urlMatch = rawDescription.match(/https?:\/\/[^\s)]+/);
-  const targetUrl = urlMatch ? urlMatch[0] : '';
   const moduleName = issue.key.toLowerCase();
 
   console.log(`\n=== [PHASE 1: DISCOVERY] ${issue.key}: ${issue.fields.summary} ===`);
-  const transitioned = await transitionIssue(issue.key, 'In Progress');
-  if (!transitioned) {
-    throw new Error(`[Jira] ${issue.key} could not be transitioned to In Progress.`);
-  }
-
   const artifactDir = path.join('artifacts', moduleName);
   const testPlansDir = path.join(artifactDir, 'test-plans');
   const testCasesDir = path.join(artifactDir, 'test-cases');
@@ -822,9 +1134,17 @@ async function performPreparation(issue: JiraIssue) {
   fs.mkdirSync(reviewsDir, { recursive: true });
 
   const reqFile = path.join(artifactDir, 'jira-requirements.md');
+  const previousRequirements = fs.existsSync(reqFile) ? fs.readFileSync(reqFile, 'utf8') : '';
+  const targetUrl = resolveDiscoveryTargetUrl({
+    descriptionText: rawDescription,
+    descriptionAdf: issue.fields.description,
+    requirementsArtifact: previousRequirements,
+    storyMetadata: issue.fields,
+  });
+  const normalizedDescription = normalizeUrlsInText(rawDescription);
   fs.writeFileSync(
     reqFile,
-    `# ${issue.key}: ${issue.fields.summary}\n\nTarget URL: ${targetUrl}\n\n## Requirements\n${rawDescription}\n`,
+    `# ${issue.key}: ${issue.fields.summary}\n\nTarget URL: ${targetUrl}\n\n## Requirements\n${normalizedDescription}\n`,
     'utf-8'
   );
 
@@ -833,7 +1153,7 @@ async function performPreparation(issue: JiraIssue) {
 
   if (targetUrl && fs.existsSync(path.join('agent', 'site-analyzer.ts'))) {
     console.log('[Discovery] Running site-analyzer...');
-    const r = runCmd(`npx.cmd ts-node agent/site-analyzer.ts "${targetUrl}"`);
+    const r = runDiscoveryAnalyzer('agent/site-analyzer.ts', targetUrl);
     console.log(r.output.trim());
     if (!r.ok) throw new Error('[Discovery] site-analyzer failed; preparation was not marked complete.');
     if (fs.existsSync('agent/output/site-map.json')) {
@@ -843,7 +1163,7 @@ async function performPreparation(issue: JiraIssue) {
 
   if (targetUrl && fs.existsSync(path.join('agent', 'selector-analyzer.ts'))) {
     console.log('[Discovery] Running selector-analyzer...');
-    const r = runCmd(`npx.cmd ts-node agent/selector-analyzer.ts "${targetUrl}"`);
+    const r = runDiscoveryAnalyzer('agent/selector-analyzer.ts', targetUrl);
     console.log(r.output.trim());
     if (!r.ok) throw new Error('[Discovery] selector-analyzer failed; preparation was not marked complete.');
     if (fs.existsSync('agent/output/selectors.json')) {
@@ -851,47 +1171,74 @@ async function performPreparation(issue: JiraIssue) {
     }
   }
 
-  const briefFile = path.join(artifactDir, 'COPILOT-QA-BRIEF.md');
+  const siteMapData = fs.existsSync(siteMapArtifact)
+    ? JSON.parse(fs.readFileSync(siteMapArtifact, 'utf8')) as { requestedUrl?: string; finalUrl?: string; httpStatus?: number; title?: string; headings?: string[] }
+    : undefined;
+  const selectorData = fs.existsSync(selectorsArtifact)
+    ? JSON.parse(fs.readFileSync(selectorsArtifact, 'utf8')) as Array<{ tag?: string; type?: string }>
+    : [];
+  const radioCheckboxCount = selectorData.filter((element) =>
+    element.tag === 'input' && ['radio', 'checkbox'].includes((element.type || '').toLowerCase()),
+  ).length;
+
+  const briefFile = path.join(artifactDir, 'DISCOVERY-REPORT.md');
   fs.writeFileSync(
     briefFile,
     [
-      `# Senior QA Architect Brief for ${issue.key}`,
+      `# Discovery Report for ${issue.key}`,
       '',
-      '## Role & Rules',
-      '- Follow `prompts/qa-architect.prompt.md`, `prompts/qa-reviewer.prompt.md`, and `prompts/environment-rules.prompt.md`.',
-      '- Do NOT write Playwright `.spec.ts` code — Qwen will implement the tests after your test cases are ready.',
-      '- Do NOT fetch external URLs or browse the web — rely strictly on local discovery files (`site-map.json`, `selectors.json`, `jira-requirements.md`).',
+      '## Autonomous QA Pipeline',
+      '- Automated QA analysis uses the repository QA rules and discovery evidence.',
+      '- The workflow generates Test Cases autonomously; no manual authoring is needed.',
+      '- Generated cases use the Jira requirements and local discovery artifacts as their evidence.',
       '',
       '## Inputs',
       `- Jira Requirements: \`${reqFile}\``,
       `- Target URL: ${targetUrl || 'Not specified'}`,
+      `- Normalized URL: ${targetUrl || 'Not specified'}`,
+      `- Discovery HTTP status: ${siteMapData?.httpStatus ?? 'Not recorded'}`,
+      `- Discovery final URL: ${siteMapData?.finalUrl ?? 'Not recorded'}`,
+      `- Discovered page title: ${siteMapData?.title ?? 'Not recorded'}`,
+      `- Radio/checkbox selectors: ${radioCheckboxCount}`,
       `- Site Map JSON: \`${siteMapArtifact}\``,
       `- Selectors JSON: \`${selectorsArtifact}\``,
       '',
-      '## Required Deliverables (Written by Copilot)',
-      `1. \`${path.join(testPlansDir, 'test-strategy.md')}\``,
-      `2. \`${path.join(testPlansDir, 'test-plan.md')}\``,
-      `3. \`${path.join(testCasesDir, 'test-cases.md')}\` (Use \`## TC-001: <Title>\` headings so Jira sync parses each test case automatically)`,
-      `4. \`${path.join(testCasesDir, 'coverage-matrix.md')}\``,
-      `5. \`${path.join(reviewsDir, 'test-case-validation.md')}\``,
+      '- Test Cases, the coverage matrix, and validation documentation are generated by the workflow; no manual authoring is required.',
       '',
-      '## Next Step After Completion',
-      `Run \`npm.cmd run jira:execute -- --issue-key ${issue.key}\` to dispatch Playwright test implementation to Qwen, execute tests, create Jira Test Case tickets, and attach screenshots.`,
+      '## Generated Artifacts',
+      `- \`${path.join(testPlansDir, 'traceability.json')}\``,
+      `- \`${path.join(testCasesDir, 'test-cases.md')}\``,
+      `- \`${path.join(testCasesDir, 'coverage-matrix.md')}\``,
+      `- \`${path.join(reviewsDir, 'test-case-validation.md')}\``,
+      '',
+      '## Autonomous Next Step',
+      'Run `npm.cmd run jira:execute` to generate artifacts and synchronize Jira Test Cases under the active execution before QA Approval.',
     ].join('\n'),
     'utf-8'
   );
 
   console.log(`\n✅ Discovery complete for ${issue.key}.`);
-  console.log(`👉 Ask Copilot (Agent Mode): "Read ${briefFile} and generate all Senior QA deliverables including test-cases.md."`);
-  console.log(`👉 Then run: npm.cmd run jira:execute -- --issue-key ${issue.key}\n`);
+  if (siteMapData?.requestedUrl && siteMapData.requestedUrl !== targetUrl) {
+    throw new Error(`[Discovery] Analyzer requested URL ${siteMapData.requestedUrl}, expected normalized URL ${targetUrl}.`);
+  }
+  if (siteMapData?.httpStatus !== undefined && (siteMapData.httpStatus < 200 || siteMapData.httpStatus >= 300)) {
+    throw new Error(`[Discovery] Normalized target returned HTTP ${siteMapData.httpStatus}; Discovery artifacts were retained for diagnosis.`);
+  }
+  console.log('Run npm.cmd run jira:execute to continue autonomous Test Case generation.');
 }
 
 /**
  * PHASE 2: Qwen Playwright Implementation -> Execution -> Jira Test Cases & Report
  */
 async function executeFromCopilotCases(issue: JiraIssue) {
-  const statePath = workflowStatePath(issue.key);
-  const state = loadWorkflowState(statePath, issue.key);
+  const owned = resumeActiveWorkflow();
+  if (owned.pointer.story.id !== issue.id || owned.pointer.story.key !== issue.key) {
+    throw new Error(
+      `[Ownership] Refusing to execute ${issue.key}; active execution ${owned.pointer.executionId} owns ${owned.pointer.story.key}.`,
+    );
+  }
+  const statePath = owned.statePath;
+  const state = owned.state;
   const regenerateQwen = process.argv.includes('--regenerate-qwen');
   const rerunPlaywright = process.argv.includes('--rerun-playwright');
   if (regenerateQwen && process.argv.includes('--skip-qwen')) {
@@ -913,21 +1260,88 @@ async function executeFromCopilotCases(issue: JiraIssue) {
 async function performExecution(issue: JiraIssue, state: WorkflowState, statePath: string) {
   const skipTestCaseCreation = process.argv.includes('--skip-test-case-creation');
   const rawDescription = extractTextFromADF(issue.fields.description);
-  const urlMatch = rawDescription.match(/https?:\/\/[^\s)]+/);
-  const targetUrl = urlMatch ? urlMatch[0] : '';
   const moduleName = issue.key.toLowerCase();
 
   const artifactDir = path.join('artifacts', moduleName);
+  const requirementsArtifact = fs.existsSync(path.join(artifactDir, 'jira-requirements.md'))
+    ? fs.readFileSync(path.join(artifactDir, 'jira-requirements.md'), 'utf8')
+    : '';
+  const targetUrl = resolveDiscoveryTargetUrl({
+    descriptionText: rawDescription,
+    descriptionAdf: issue.fields.description,
+    requirementsArtifact,
+    storyMetadata: issue.fields,
+  });
   const testCasesFile = path.join(artifactDir, 'test-cases', 'test-cases.md');
+  const coverageMatrixFile = path.join(artifactDir, 'test-cases', 'coverage-matrix.md');
+
+  const currentGeneration = state.data.testCaseGeneration as {
+    executionId?: string; testCasesHash?: string; coverageHash?: string;
+  } | undefined;
+  const currentGenerationIsValid = currentGeneration?.executionId === state.executionId &&
+    fs.existsSync(testCasesFile) && fs.existsSync(coverageMatrixFile) &&
+    currentGeneration.testCasesHash === sha256File(testCasesFile) &&
+    currentGeneration.coverageHash === sha256File(coverageMatrixFile);
+  if (!currentGenerationIsValid) {
+    if (state.stages.TEST_CASES.status === 'completed') {
+      console.log('[STATE] Test Case artifacts are absent, stale, or belong to another execution; regenerating.');
+      invalidateWorkflowFrom(state, statePath, 'TEST_CASES');
+    }
+    await runWorkflowStage(state, statePath, 'TEST_CASES', async () => {
+      const generated = await generateTestCaseArtifacts({
+        issueKey: issue.key,
+        executionId: state.executionId,
+        artifactDirectory: artifactDir,
+      });
+      const generatedCases = fs.readFileSync(testCasesFile, 'utf-8');
+      const parsed = parseTestCases(generatedCases, issue.key, `artifacts/${moduleName}/test-cases/test-cases.md`);
+      initializeTestCaseLifecycle(state, moduleName, parsed);
+      validateTestCaseDefinitions(state);
+      state.data.testCasesHash = sha256(generatedCases);
+      state.data.testCaseGeneration = {
+        executionId: state.executionId,
+        generatedAt: new Date().toISOString(),
+        model: process.env.QA_FACTORY_QA_MODEL || 'qwen3.6:35b-a3b-coding-mtp-q4_K_M',
+        testCasesHash: state.data.testCasesHash,
+        coverageHash: sha256File(coverageMatrixFile),
+        testCaseCount: generated.testCaseCount,
+        caseIds: generated.caseIds,
+        scenarioCount: generated.scenarioCount,
+        forensicEvidence: generated.forensicPath,
+        artifacts: {
+          testCases: `artifacts/${moduleName}/test-cases/test-cases.md`,
+          coverageMatrix: `artifacts/${moduleName}/test-cases/coverage-matrix.md`,
+          validationReport: `artifacts/${moduleName}/reviews/test-case-validation.md`,
+        },
+      };
+      state.data.testCaseTraceability = {
+        version: 1,
+        executionId: state.executionId,
+        updatedAt: new Date().toISOString(),
+        mappings: parsed.map((testCase) => ({
+          testCaseId: testCase.id,
+          sourceReferences: testCase.requirementMapping || [testCase.sourceReference],
+          testCaseFile: testCase.sourceFile,
+          jiraIssueKey: null,
+          generatedSpec: null,
+          playwrightResult: null,
+        })),
+      };
+      fs.mkdirSync(path.join(artifactDir, 'test-plans'), { recursive: true });
+      fs.writeFileSync(path.join(artifactDir, 'test-plans', 'traceability.json'), JSON.stringify(state.data.testCaseTraceability, null, 2) + '\n', 'utf8');
+      saveWorkflowState(statePath, state);
+      console.log(`[TEST CASE GENERATION] Generated ${generated.testCaseCount} cases and ${generated.scenarioCount} scenarios for ${issue.key}.`);
+      return parsed;
+    });
+  }
 
   if (!fs.existsSync(testCasesFile)) {
     console.error(`❌ Missing ${testCasesFile}.`);
-    console.error(`Copilot (Senior QA) must generate test-cases.md first using artifacts/${moduleName}/COPILOT-QA-BRIEF.md.`);
-    process.exit(1);
+    throw new Error(`[TEST CASE GENERATION] Required generated artifact is still missing: ${testCasesFile}`);
   }
   const sourceFile = `artifacts/${moduleName}/test-cases/test-cases.md`;
-  const testCasesContent = fs.readFileSync(testCasesFile, 'utf-8');
-  const testCasesHash = sha256(testCasesContent);
+  let testCasesContent = fs.readFileSync(testCasesFile, 'utf-8');
+  let testCasesHash = sha256(testCasesContent);
   if (
     typeof state.data.testCasesHash === 'string' &&
     state.data.testCasesHash !== testCasesHash
@@ -937,26 +1351,243 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
   }
   const testCaseStage = await runWorkflowStage(state, statePath, 'TEST_CASES', async () => {
     const parsedTestCases = parseTestCases(testCasesContent, issue.key, sourceFile);
+    initializeTestCaseLifecycle(state, moduleName, parsedTestCases);
+    validateTestCaseDefinitions(state);
     state.data.testCasesHash = testCasesHash;
     saveWorkflowState(statePath, state);
     return parsedTestCases;
   });
-  const testCases = testCaseStage.skipped
+  let testCases = testCaseStage.skipped
     ? parseTestCases(testCasesContent, issue.key, sourceFile)
     : testCaseStage.value;
   if (!testCases) {
     throw new Error('[STATE] Test Case stage completed without parsed cases.');
   }
+  const generatedTestCases = testCases;
+
+  if (process.argv.includes('--stop-after-test-cases')) {
+    console.log('[STATE] TEST_CASES completed; stopping at the requested stage boundary before Jira synchronization.');
+    return;
+  }
+
+  const preApprovalTestCases = await searchExistingTestCases(issue, generatedTestCases, state.executionId);
+  if (process.argv.includes('--skip-test-case-creation') && preApprovalTestCases.length === 0) {
+    throw new Error(`[Jira] Cannot skip Test Case creation for ${issue.key}: no execution-owned Test Cases exist.`);
+  }
+  const preApprovalSync = await runWorkflowStage(state, statePath, 'JIRA_TEST_CASE_SYNC', async () => {
+    const results = await synchronizeTestCases(
+      issue.key,
+      generatedTestCases,
+      preApprovalTestCases,
+      (testCase) => createTestCaseTicket(issue.key, testCase, { classification: 'PENDING' }, state.executionId),
+      undefined,
+      (result) => {
+        associateTestCaseIssues(state, [result]);
+        saveWorkflowState(statePath, state);
+      },
+    );
+    state.data.caseSyncResults = results;
+    associateTestCaseIssues(state, results);
+    saveWorkflowState(statePath, state);
+    return results;
+  });
+  if (!preApprovalSync.skipped) {
+    console.log(`[Jira] Synchronized ${state.data.caseSyncResults instanceof Array ? state.data.caseSyncResults.length : 0} Test Cases before QA Approval.`);
+  }
+
+  if (!fs.existsSync(coverageMatrixFile)) {
+    throw new Error(`[QA Approval Gate] Coverage matrix is required: ${coverageMatrixFile}`);
+  }
+  let coverageMatrix = fs.readFileSync(coverageMatrixFile, 'utf-8');
+  const coverageHash = sha256(coverageMatrix);
+  if (state.data.qaApprovalCoverageHash !== coverageHash) {
+    invalidateWorkflowFrom(state, statePath, 'QA_APPROVAL_GATE');
+    state.data.qaApprovalCoverageHash = coverageHash;
+    saveWorkflowState(statePath, state);
+  }
+  const qaApprovalReportFile = path.join(artifactDir, 'reviews', 'qa-approval-gate-report.md');
+  const qaRevisionTaskFile = path.join(artifactDir, 'tasks', 'qa-approval-revision.md');
+  const qaRevisionSummaryFile = path.join(artifactDir, 'reviews', 'qa-approval-qwen-summary.md');
+  const originalCaseMapping = new Map(testCases.map((testCase) => [
+    testCase.id,
+    (testCase.requirementMapping || [testCase.sourceReference]).join('|'),
+  ]));
+  const approvalStage = await runWorkflowStage(state, statePath, 'QA_APPROVAL_GATE', async () => {
+    const savedApproval = state.data.qaApprovalGate as { iterations?: QaApprovalIteration[] } | undefined;
+    const iterations: QaApprovalIteration[] = Array.isArray(savedApproval?.iterations)
+      ? [...savedApproval.iterations]
+      : [];
+    let iteration = Math.max(0, ...iterations.map((record) => record.iteration)) + 1;
+    while (true) {
+      testCasesContent = fs.readFileSync(testCasesFile, 'utf-8');
+      testCasesHash = sha256(testCasesContent);
+      const findings = validateQaApproval(testCasesContent, coverageMatrix, issue.key, sourceFile);
+      let revisedCases: TestCaseDefinition[] = [];
+      try {
+        revisedCases = parseTestCases(testCasesContent, issue.key, sourceFile);
+      } catch {
+        // The validator already returns a parse finding and Qwen receives it for correction.
+      }
+      const revisedIds = new Set(revisedCases.map(({ id }) => id));
+      const changedIds = [...new Set([
+        ...[...originalCaseMapping.keys()].filter((id) => !revisedIds.has(id)),
+        ...[...revisedIds].filter((id) => !originalCaseMapping.has(id)),
+      ])];
+      const changedMappings = revisedCases
+        .filter((testCase) => originalCaseMapping.has(testCase.id))
+        .filter((testCase) => (testCase.requirementMapping || [testCase.sourceReference]).join('|') !== originalCaseMapping.get(testCase.id))
+        .map(({ id }) => id);
+      if (changedIds.length || changedMappings.length) {
+        findings.push({
+          category: 'coverage',
+          message: [
+            changedIds.length ? `Test Case IDs changed during revision: ${changedIds.join(', ')}` : '',
+            changedMappings.length ? `Requirement mappings changed during revision: ${changedMappings.join(', ')}` : '',
+          ].filter(Boolean).join('; '),
+          testCaseIds: [...new Set([...changedIds, ...changedMappings])],
+        });
+      }
+      const record = createQaApprovalIteration(iteration, testCasesContent, findings);
+      iterations.push(record);
+      const result = buildQaApprovalResult(iterations);
+      state.data.qaApprovalGate = result;
+      saveQaApprovalArtifacts(qaApprovalReportFile, result);
+      saveQaApprovalArtifacts('qa-approval-gate-report.md', result);
+      saveWorkflowState(statePath, state);
+      console.log(`[QA APPROVAL] Iteration ${iteration}: ${record.classification}; findings=${findings.length}.`);
+      if (record.classification === 'APPROVED') return result;
+      if (iterations.length >= MAX_QA_APPROVAL_ITERATIONS) {
+        throw new Error(
+          `[QA Approval Gate] Blocked after ${iterations.length}/${MAX_QA_APPROVAL_ITERATIONS} persisted iterations. ` +
+          `Unresolved findings: ${findings.map((finding) => `${finding.category}: ${finding.message}`).join(' | ')}`,
+        );
+      }
+
+      const task = [
+        `# QA Test Case Rework for ${issue.key}`,
+        '',
+        'Revise the approved test case Markdown document only. This is QA authoring/review, not Playwright code generation.',
+        `- Output the complete revised test case file to \`${testCasesFile.replace(/\\/g, '/')}\` using the required ===FILE:...=== protocol.`,
+        `- If coverage-matrix mapping is a finding, also update the complete matrix at \`${coverageMatrixFile.replace(/\\/g, '/')}\` and output it with a separate file block.`,
+        '- Preserve every existing TC identifier and requirement mapping.',
+        '- Do not invent requirements, UI behavior, selectors, or scenarios. Use only the Jira requirements, discovery artifacts, current test cases, and coverage matrix in context.',
+        '- Correct every listed finding. Make each case unambiguous with an observable Expected assertion; ensure the coverage matrix maps every scenario and case; include a valid negative/no-op case when supported by the provided requirement/discovery evidence.',
+        '- Keep Markdown headings in the exact `## TC-###: Title` format.',
+        '',
+        '## QA Approval Findings',
+        ...findings.map((finding) => `- [${finding.category}] ${finding.message}`),
+      ].join('\n');
+      fs.mkdirSync(path.dirname(qaRevisionTaskFile), { recursive: true });
+      fs.writeFileSync(qaRevisionTaskFile, task, 'utf-8');
+      const priorHash = record.contentHash;
+      const priorCoverageHash = sha256(coverageMatrix);
+      const contextFiles = [
+        testCasesFile,
+        coverageMatrixFile,
+        path.join(artifactDir, 'jira-requirements.md'),
+        path.join(artifactDir, 'site-map.json'),
+        path.join(artifactDir, 'selectors.json'),
+      ].filter((file) => fs.existsSync(file));
+      const qwenCommand = [
+        'npx.cmd ts-node agent/ask-qwen.ts',
+        '--task', `"${qaRevisionTaskFile}"`,
+        '--context', `"${contextFiles.join(',')}"`,
+        '--summary', `"${qaRevisionSummaryFile}"`,
+      ].join(' ');
+      const revision = runCmd(qwenCommand);
+      if (!revision.ok) {
+        throw new Error(`[QA Approval Gate] Automatic test-case revision failed; code generation is blocked. ${revision.output.slice(-2000)}`);
+      }
+      const revisedContent = fs.readFileSync(testCasesFile, 'utf-8');
+      coverageMatrix = fs.readFileSync(coverageMatrixFile, 'utf-8');
+      if (sha256(revisedContent) === priorHash && sha256(coverageMatrix) === priorCoverageHash) {
+        throw new Error('[QA Approval Gate] Qwen returned without changing the test-case document; code generation is blocked pending a substantive revision.');
+      }
+      iteration += 1;
+    }
+  });
+  const persistedApproval = state.data.qaApprovalGate as ReturnType<typeof buildQaApprovalResult> | undefined;
+  if (!approvalStage.skipped && persistedApproval?.classification !== 'APPROVED') {
+    throw new Error('[QA Approval Gate] Qwen generation is blocked because test cases are not approved.');
+  }
+  if (approvalStage.skipped && persistedApproval?.classification !== 'APPROVED') {
+    throw new Error('[QA Approval Gate] Saved gate state is not APPROVED; refusing Qwen generation.');
+  }
+  testCasesContent = fs.readFileSync(testCasesFile, 'utf-8');
+  coverageMatrix = fs.readFileSync(coverageMatrixFile, 'utf-8');
+  state.data.qaApprovalCoverageHash = sha256(coverageMatrix);
+  testCasesHash = sha256(testCasesContent);
+  testCases = parseTestCases(testCasesContent, issue.key, sourceFile);
+  const approvedTestCases = testCases;
+  state.data.testCasesHash = testCasesHash;
+  const generationAfterApproval = state.data.testCaseGeneration as {
+    testCasesHash?: string; coverageHash?: string;
+  } | undefined;
+  if (generationAfterApproval) {
+    generationAfterApproval.testCasesHash = testCasesHash;
+    generationAfterApproval.coverageHash = sha256(coverageMatrix);
+  }
+  initializeTestCaseLifecycle(state, moduleName, testCases);
+  validateTestCaseDefinitions(state);
   if (state.data.testCasesHash !== testCasesHash) {
     state.data.testCasesHash = testCasesHash;
     saveWorkflowState(statePath, state);
   }
-  const existingTestCases = await searchExistingTestCases(issue, testCases);
+  saveWorkflowState(statePath, state);
+  const existingTestCases = await searchExistingTestCases(issue, testCases, state.executionId);
   if (skipTestCaseCreation && existingTestCases.length === 0) {
     throw new Error(
       `[Jira] Cannot skip Test Case creation for ${issue.key}: no associated Test Case issues were found.`
     );
   }
+  const onTestCaseMapped = (result: { id: string; issueKey: string }) => {
+    associateTestCaseIssues(state, [result]);
+    saveWorkflowState(statePath, state);
+  };
+
+  const caseStage = await runWorkflowStage(state, statePath, 'JIRA_TEST_CASE_SYNC', async () => {
+    let results: Awaited<ReturnType<typeof synchronizeTestCases>>;
+    if (skipTestCaseCreation) {
+      console.log(`[Jira] Skipping Test Case creation; ${existingTestCases.length} associated issues were found.`);
+      results = await synchronizeTestCases(
+        issue.key,
+        testCases,
+        existingTestCases,
+        async (testCase) => {
+          throw new Error(
+            `[Jira] Cannot skip Test Case creation: no existing issue matches ${testCase.id}.`
+          );
+        },
+        undefined,
+        onTestCaseMapped,
+      );
+    } else {
+      results = await synchronizeTestCases(
+        issue.key,
+        testCases,
+        existingTestCases,
+        (testCase) => createTestCaseTicket(issue.key, testCase, {
+          classification: persistedApproval?.classification || 'PENDING',
+          iterations: persistedApproval?.iterations,
+        }, state.executionId),
+        undefined,
+        onTestCaseMapped,
+      );
+    }
+    state.data.caseSyncResults = results;
+    associateTestCaseIssues(state, results);
+    saveWorkflowState(statePath, state);
+    await syncTestCaseLifecycleToJira(issue.key, testCases, existingTestCases, state, statePath);
+    return results;
+  });
+  const caseSyncResults = state.data.caseSyncResults as Awaited<
+    ReturnType<typeof synchronizeTestCases>
+  > | undefined;
+  if (!caseSyncResults) {
+    throw new Error('[STATE] Jira Test Case synchronization has no saved result.');
+  }
+  associateTestCaseIssues(state, caseSyncResults);
+  await syncTestCaseLifecycleToJira(issue.key, testCases, existingTestCases, state, statePath);
 
   console.log(`\n=== [PHASE 2: QWEN IMPLEMENTATION, VALIDATION & RUN] ${issue.key}: ${issue.fields.summary} ===`);
 
@@ -964,12 +1595,15 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
   const specFile = path.join(specDir, `${moduleName}.spec.ts`);
   const taskFile = path.join(artifactDir, 'tasks', 'QA-001.md');
   const summaryFile = path.join(artifactDir, 'reviews', 'qwen-summary.md');
+  const generatedCodeReviewReportFile = path.join(artifactDir, 'reviews', 'generated-code-review-report.md');
+  const boundedGeneration = state.data.generatedSpecStrategy === BOUNDED_SPEC_STRATEGY;
+  const batchManifestPath = path.join('artifacts', 'workflows', state.executionId, 'generated-specs', 'manifest.json');
 
   const compactSelectorsFile = path.join(artifactDir, 'qwen-selectors-compact.json');
   const rawSelectorsPath = path.join(artifactDir, 'selectors.json');
   const validationRetryTaskFile = path.join(artifactDir, 'tasks', 'QA-001-validation-retry.md');
   const skipQwen = process.argv.includes('--skip-qwen');
-  if (state.stages.QWEN_GENERATION.status === 'completed' && !fs.existsSync(specFile)) {
+  if (!boundedGeneration && state.stages.QWEN_GENERATION.status === 'completed' && !fs.existsSync(specFile)) {
     throw new Error(`[STATE] QWEN_GENERATION is marked completed but its spec is missing: ${specFile}`);
   }
 
@@ -1018,12 +1652,168 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
     ].filter((file) => fs.existsSync(file));
   }
 
+  async function reviewGeneratedSpec(): Promise<GeneratedCodeReviewResult> {
+    const currentHistory = state.data.generatedCodeReviewHistory;
+    const history: GeneratedCodeReviewResult[] = Array.isArray(currentHistory)
+      ? currentHistory as GeneratedCodeReviewResult[]
+      : [];
+    const result = await runWorkflowStage(state, statePath, 'GENERATED_CODE_REVIEW', async () => {
+      if (!fs.existsSync(specFile)) {
+        throw new Error(`[Code Review] Generated spec is missing: ${specFile}`);
+      }
+      const source = fs.readFileSync(specFile, 'utf-8');
+      const review = reviewGeneratedCode(source, specFile, history.length + 1);
+      history.push(review);
+      state.data.generatedCodeReviewHistory = history;
+      state.data.generatedCodeReview = review;
+      saveGeneratedCodeReviewReport(generatedCodeReviewReportFile, history);
+      saveGeneratedCodeReviewReport('generated-code-review-report.md', history);
+      saveWorkflowState(statePath, state);
+      return review;
+    }, { force: true });
+    const review = result.value;
+    if (!review) throw new Error('[Code Review] Review stage completed without a decision.');
+    if (review.classification === 'REQUIRES_REWORK') {
+      markWorkflowStage(
+        state,
+        statePath,
+        'GENERATED_CODE_REVIEW',
+        'failed',
+        review.findings.map((finding) => `${finding.category}: ${finding.message}`).join(' | ').slice(0, 3000),
+      );
+    }
+    return review;
+  }
+
   function qwenWroteExpectedSpec(output: string): boolean {
     const expectedPath = path.relative(process.cwd(), specFile).split(path.sep).join('/');
     return output.split(/\r?\n/).some((line) => {
       const written = line.match(/Written:\s*(.+)$/)?.[1].trim().replace(/\\/g, '/');
       return written === expectedPath;
     });
+  }
+
+  function getBatchManifest(): SpecBatchManifest {
+    return loadOrCreateSpecBatchManifest(batchManifestPath, {
+      executionId: state.executionId,
+      issueKey: issue.key,
+      moduleName,
+      testCases: approvedTestCases,
+      testCasesHash,
+    });
+  }
+
+  function batchCaseMarkdown(batch: SpecBatchManifest['batches'][number]): string {
+    const selected = new Set(batch.testCaseIds);
+    const blocks = testCasesContent.split(/(?=^#{2,3}\s+TC-\d+:\s+)/m)
+      .filter((block) => {
+        const id = block.trim().match(/^#{2,3}\s+(TC-\d+):/i)?.[1]?.toUpperCase();
+        return !!id && selected.has(id);
+      });
+    if (blocks.length !== batch.testCaseIds.length) {
+      throw new Error(`[Batch ${batch.batchId}] Could not materialize all approved Test Cases from persisted input.`);
+    }
+    return blocks.join('\n').trim() + '\n';
+  }
+
+  async function generateBoundedSpecs(): Promise<void> {
+    const manifest = getBatchManifest();
+    const coverageErrors = validateBatchCoverage(manifest, approvedTestCases.map((item) => item.id));
+    if (coverageErrors.length) throw new Error(`[Batch manifest] ${coverageErrors.join(' ')}`);
+    manifest.aggregateStatus = 'in_progress';
+    saveSpecBatchManifest(batchManifestPath, manifest);
+    for (const batch of manifest.batches) {
+      const batchPath = path.resolve(batch.specFile);
+      const previousBatchHash = batch.sourceHash;
+      const batchCasesFile = path.join(artifactDir, 'test-cases', `${batch.batchId}.md`);
+      const batchTaskFile = path.join(artifactDir, 'tasks', `QA-001-${batch.batchId}.md`);
+      const batchReviewHistory = state.data.generatedCodeBatchReviews as Record<string, unknown> || {};
+      fs.mkdirSync(path.dirname(batchPath), { recursive: true });
+      fs.writeFileSync(batchCasesFile, batchCaseMarkdown(batch), 'utf8');
+      fs.writeFileSync(batchTaskFile, [
+        `# Task QA-001 ${batch.batchId}: Implement bounded Playwright tests (${issue.key})`,
+        '',
+        `- **Target URL:** ${targetUrl || 'See jira-requirements.md'}`,
+        `- **Approved Test Cases:** ${batchCasesFile}`,
+        `- **Target Output File:** ${batch.specFile}`,
+        `- Implement exactly one active test for each listed case and no other cases.`,
+        `- Every title begins with its single case ID, such as [${batch.testCaseIds[0]}] descriptive title.`,
+        `- Import { test, expect } from ../../fixtures/step-screenshot-fixture.`,
+        `- Use discovered selectors from ${compactSelectorsFile}.`,
+        `- Include meaningful assertions for every test. Do not skip/fixme any approved case.`,
+        `- Output the complete file using ===FILE: ${batch.specFile.replace(/\\/g, '/')}=== ... ===END_FILE===.`,
+      ].join('\n'), 'utf8');
+
+      if (isBatchReusable(batch, fs.existsSync(batchPath), fs.existsSync(batchPath) ? sha256File(batchPath) : undefined)) continue;
+      invalidateSpecBatch(batch, 'Batch output absent, stale, or not fully reviewed and validated.');
+      batch.attempts = 0;
+      saveSpecBatchManifest(batchManifestPath, manifest);
+      try {
+        const maxAttempts = getMaxGeneratedCodeAttempts();
+        let diagnostics: string[] = [];
+        while (batch.attempts < maxAttempts) {
+          batch.attempts += 1;
+          saveSpecBatchManifest(batchManifestPath, manifest);
+          const retryTask = batch.attempts === 1
+            ? batchTaskFile
+            : path.join(artifactDir, 'tasks', `QA-001-${batch.batchId}-retry.md`);
+          if (batch.attempts > 1) {
+            fs.writeFileSync(retryTask, [
+              `# Repair ${batch.batchId} for ${issue.key}`,
+              `Target output: ${batch.specFile}`,
+              'Return the complete spec for this batch only. Do not modify cases outside its manifest membership.',
+              ...batch.testCaseIds.map((id) => `- Approved case: ${id}`),
+              'Diagnostics:', ...diagnostics.map((item) => `- ${item}`),
+              `Use exact file block: ===FILE: ${batch.specFile.replace(/\\/g, '/')}=== ... ===END_FILE===`,
+            ].join('\n'), 'utf8');
+          }
+          const command = `npx.cmd ts-node agent/ask-qwen.ts --task "${retryTask}" --context "${batchCasesFile},${compactSelectorsFile},tests/fixtures/step-screenshot-fixture.ts" --summary "${summaryFile}"`;
+          const qwen = runCmd(command);
+          const wrote = qwen.output.split(/\r?\n/).some((line) =>
+            line.match(/Written:\s*(.+)$/)?.[1].trim().replace(/\\/g, '/') === batch.specFile.replace(/\\/g, '/'));
+          if (!qwen.ok || !wrote || !fs.existsSync(batchPath)) {
+            diagnostics = [qwen.output.slice(-3000) || `Qwen did not write ${batch.specFile}.`];
+            continue;
+          }
+          const source = fs.readFileSync(batchPath, 'utf8');
+          const review = reviewGeneratedCode(source, batch.specFile, batch.attempts);
+        const membershipErrors = validateBatchSpecCaseIds(source, batch.testCaseIds);
+          batch.review = { classification: review.classification, findings: review.findings.map((f) => `${f.category}: ${f.message}`), specHash: review.specHash };
+          batch.sourceHash = review.specHash;
+          const validation = validateGeneratedCode(batch.specFile, process.cwd());
+          batch.validation = { valid: validation.valid, diagnostics: validation.diagnostics, specHash: review.specHash };
+          if (review.classification === 'APPROVED' && validation.valid && membershipErrors.length === 0) {
+            batch.status = 'validated';
+            batch.updatedAt = new Date().toISOString();
+            batchReviewHistory[batch.batchId] = review;
+            state.data.generatedCodeBatchReviews = batchReviewHistory;
+            saveWorkflowState(statePath, state);
+            saveSpecBatchManifest(batchManifestPath, manifest);
+            if (previousBatchHash && previousBatchHash !== batch.sourceHash) {
+              invalidateWorkflowFrom(state, statePath, 'GENERATED_CODE_REVIEW');
+            }
+            break;
+          }
+          diagnostics = [...batch.review.findings, ...validation.diagnostics, ...membershipErrors];
+          saveSpecBatchManifest(batchManifestPath, manifest);
+        }
+        if (batch.status !== 'validated') throw new Error(`Batch exhausted ${batch.attempts}/${maxAttempts} attempts: ${diagnostics.join(' | ')}`);
+      } catch (error) {
+        batch.status = 'failed';
+        batch.error = error instanceof Error ? error.message : String(error);
+        batch.updatedAt = new Date().toISOString();
+        manifest.aggregateStatus = 'failed';
+        saveSpecBatchManifest(batchManifestPath, manifest);
+        throw new Error(`[Batch ${batch.batchId}] ${batch.error}`);
+      }
+    }
+    manifest.aggregateStatus = manifest.batches.every((batch) => batch.status === 'validated') ? 'completed' : 'failed';
+    saveSpecBatchManifest(batchManifestPath, manifest);
+    if (manifest.aggregateStatus !== 'completed') throw new Error('[Batch generation] Aggregate generation incomplete.');
+    state.data.generatedSpecBatchManifest = path.resolve(batchManifestPath);
+    state.data.generatedSpecBatchManifestHash = sha256File(batchManifestPath);
+    state.data.specHashes = Object.fromEntries(manifest.batches.map((batch) => [batch.batchId, batch.sourceHash]));
+    saveWorkflowState(statePath, state);
   }
 
   function createValidationRetryTask(diagnostics: string[]): string {
@@ -1036,7 +1826,7 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
       [
         `# Repair Generated Playwright Spec for ${issue.key}`,
         '',
-        'The previous generated spec failed validation. Correct every listed issue and output the complete expected file.',
+        'The previous generated spec failed code review or structural validation. Correct every listed issue and output the complete expected file.',
         `- **Target output:** ${specFile}`,
         '',
         '## Original approved task',
@@ -1077,7 +1867,18 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
           wroteExpectedSpec: qwenWroteExpectedSpec(qwenRes.output),
         };
       },
-      validate: () => validateGeneratedCode(specFile, process.cwd()),
+      validate: async () => {
+        const review = await reviewGeneratedSpec();
+        if (review.classification !== 'APPROVED') {
+          return {
+            valid: false,
+            diagnostics: review.findings.map((finding) =>
+              `[${finding.category}]${finding.testTitle ? ` ${finding.testTitle}:` : ''} ${finding.message}`,
+            ),
+          };
+        }
+        return validateGeneratedCode(specFile, process.cwd());
+      },
       onFailure: (attempt, diagnostics) => {
         latestDiagnostics = diagnostics;
         saveGeneratedCodeValidation('failed', diagnostics);
@@ -1094,7 +1895,11 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
     console.log(`[VALIDATION] Generated code passed after attempt ${result.attempts}/${maximumAttempts}.`);
   }
 
-  const qwenResult = await runWorkflowStage(state, statePath, 'QWEN_GENERATION', async () => {
+  let qwenResult: Awaited<ReturnType<typeof runWorkflowStage<void>>>;
+  const boundedNeedsWork = boundedGeneration && getBatchManifest().batches.some((batch) =>
+    !isBatchReusable(batch, fs.existsSync(batch.specFile), fs.existsSync(batch.specFile) ? sha256File(batch.specFile) : undefined));
+  try {
+    qwenResult = await runWorkflowStage(state, statePath, 'QWEN_GENERATION', async () => {
     fs.mkdirSync(specDir, { recursive: true });
     fs.mkdirSync(path.dirname(taskFile), { recursive: true });
     fs.mkdirSync(path.dirname(summaryFile), { recursive: true });
@@ -1110,7 +1915,9 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
         `- **Target Output File:** ${specFile}`,
         '',
         '## Strict Output Requirements',
-        `- Implement every TC-XXX defined in \`${testCasesFile}\` inside \`${specFile}\`.`,
+        `- Implement exactly one active Playwright test for each approved Jira Test Case in \`${testCasesFile}\`, inside \`${specFile}\`.`,
+        '- Every test title must begin with its single Jira Test Case ID in brackets, for example `[TC-001] Opens the information dialog`.',
+        '- Never combine multiple Test Case IDs in one test title; never omit an approved Test Case.',
         '- Import `{ test, expect }` from `../../fixtures/step-screenshot-fixture` (relative to the generated spec in `tests/generated/<module>/`).',
         '- Include at least one active `test()` declaration and at least one `expect()` assertion.',
         '- Use real selectors from `qwen-selectors-compact.json` and the project step-screenshot fixture.',
@@ -1149,7 +1956,10 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
       fs.writeFileSync(compactSelectorsFile, JSON.stringify(slim, null, 2), 'utf-8');
     }
 
-    if (skipQwen) {
+    if (boundedGeneration) {
+      if (skipQwen) throw new Error('[Batch generation] --skip-qwen is not supported for a new bounded-strategy execution.');
+      await generateBoundedSpecs();
+    } else if (skipQwen) {
       if (!fs.existsSync(specFile)) {
         throw new Error(`[Pipeline] Cannot skip Qwen: expected generated spec not found at ${specFile}.`);
       }
@@ -1171,18 +1981,88 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
       await generateAndValidateSpec(diagnostics);
     }
 
-    if (!fs.existsSync(specFile)) {
+    if (!boundedGeneration && !fs.existsSync(specFile)) {
       throw new Error(`[Pipeline] Qwen did not create the expected spec ${specFile}.`);
     }
-    state.data.specHash = sha256File(specFile);
+    if (!boundedGeneration) state.data.specHash = sha256File(specFile);
     state.data.testCasesHash = testCasesHash;
     saveWorkflowState(statePath, state);
-  });
+    }, { force: boundedNeedsWork });
+  } catch (error) {
+    const reason = `Qwen generation did not complete: ${error instanceof Error ? error.message : String(error)}`;
+    if (boundedGeneration && fs.existsSync(batchManifestPath)) {
+      const manifest = getBatchManifest();
+      const failedCases = manifest.batches.filter((batch) => batch.status === 'failed').flatMap((batch) => batch.testCaseIds);
+      blockTestCases(state, reason, failedCases.length ? failedCases : undefined);
+    } else {
+      blockTestCases(state, reason);
+    }
+    saveWorkflowState(statePath, state);
+    await syncTestCaseLifecycleToJira(issue.key, testCases, existingTestCases, state, statePath);
+    throw error;
+  }
 
-  if (qwenResult.skipped) {
+  if (qwenResult.skipped && !boundedGeneration) {
     console.log(`[STATE] Reusing completed Qwen output: ${specFile}`);
   }
-  if (fs.existsSync(specFile)) {
+  if (boundedGeneration) {
+    await runWorkflowStage(state, statePath, 'GENERATED_CODE_REVIEW', async () => {
+      const manifest = getBatchManifest();
+      for (const batch of manifest.batches) {
+        if (batch.status !== 'validated' || !fs.existsSync(batch.specFile) || batch.sourceHash !== sha256File(batch.specFile)) {
+          throw new Error(`[Batch ${batch.batchId}] Missing, stale, or unvalidated generated spec.`);
+        }
+        const review = reviewGeneratedCode(fs.readFileSync(batch.specFile, 'utf8'), batch.specFile, batch.attempts);
+        batch.review = { classification: review.classification, findings: review.findings.map((finding) => `${finding.category}: ${finding.message}`), specHash: review.specHash };
+        if (review.classification !== 'APPROVED') throw new Error(`[Batch ${batch.batchId}] Review failed: ${batch.review.findings.join(' | ')}`);
+      }
+      saveSpecBatchManifest(batchManifestPath, manifest);
+      state.data.generatedCodeBatchReviews = Object.fromEntries(manifest.batches.map((batch) => [batch.batchId, batch.review]));
+      const batchReviewReport = [
+        `# Generated Code Batch Review — ${issue.key}`,
+        '',
+        `Execution ID: ${state.executionId}`,
+        `Manifest: ${batchManifestPath}`,
+        '',
+        ...manifest.batches.flatMap((batch) => [
+          `## ${batch.batchId}: ${batch.review?.classification || 'NOT REVIEWED'}`,
+          `- Test Cases: ${batch.testCaseIds.join(', ')}`,
+          `- Spec: ${batch.specFile}`,
+          `- SHA-256: ${batch.sourceHash || 'N/A'}`,
+          ...(batch.review?.findings.length ? batch.review.findings.map((finding) => `- ${finding}`) : ['- No findings.']),
+          '',
+        ]),
+      ].join('\n');
+      const batchReviewPath = path.join(artifactDir, 'reviews', 'generated-code-batch-review-report.md');
+      fs.mkdirSync(path.dirname(batchReviewPath), { recursive: true });
+      fs.writeFileSync(batchReviewPath, batchReviewReport, 'utf8');
+      saveWorkflowState(statePath, state);
+    }, { force: true });
+  }
+  const currentSpecHashForReview = fs.existsSync(specFile) ? sha256File(specFile) : '';
+  const savedCodeReview = state.data.generatedCodeReview as GeneratedCodeReviewResult | undefined;
+  if (!boundedGeneration && (
+    !savedCodeReview ||
+    savedCodeReview.classification !== 'APPROVED' ||
+    savedCodeReview.specHash !== currentSpecHashForReview ||
+    state.stages.GENERATED_CODE_REVIEW.status !== 'completed'
+  )) {
+    const review = await reviewGeneratedSpec();
+    if (review.classification === 'REQUIRES_REWORK') {
+      if (skipQwen) {
+        throw new Error(
+          `[Code Review] REQUIRES_REWORK blocks validation because --skip-qwen prevents repair. ` +
+          review.findings.slice(0, 8).map((finding) => finding.message).join(' | '),
+        );
+      }
+      state.data.generatedCodeAttempts = 0;
+      saveWorkflowState(statePath, state);
+      await generateAndValidateSpec(review.findings.map((finding) =>
+        `[${finding.category}]${finding.testTitle ? ` ${finding.testTitle}:` : ''} ${finding.message}`,
+      ));
+    }
+  }
+  if (!boundedGeneration && fs.existsSync(specFile)) {
     const currentSpecHash = sha256File(specFile);
     if (typeof state.data.specHash === 'string' && state.data.specHash !== currentSpecHash) {
       console.log('[STATE] Generated spec changed; invalidating GENERATED_CODE_VALIDATION and downstream stages.');
@@ -1193,7 +2073,29 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
     saveWorkflowState(statePath, state);
   }
 
-  await runWorkflowStage(state, statePath, 'GENERATED_CODE_VALIDATION', async () => {
+  try {
+    await runWorkflowStage(state, statePath, 'GENERATED_CODE_VALIDATION', async () => {
+    if (boundedGeneration) {
+      const manifest = getBatchManifest();
+      const errors = validateBatchCoverage(manifest, testCases.map((item) => item.id));
+      for (const batch of manifest.batches) {
+        if (!fs.existsSync(batch.specFile) || batch.status !== 'validated' || batch.sourceHash !== sha256File(batch.specFile)) {
+          errors.push(`${batch.batchId} is missing, stale, or not batch-validated.`);
+          continue;
+        }
+        const result = validateGeneratedCode(batch.specFile, process.cwd());
+        batch.validation = { valid: result.valid, diagnostics: result.diagnostics, specHash: sha256File(batch.specFile) };
+        if (!result.valid) errors.push(...result.diagnostics.map((diagnostic) => `${batch.batchId}: ${diagnostic}`));
+        errors.push(...validateBatchSpecCaseIds(fs.readFileSync(batch.specFile, 'utf8'), batch.testCaseIds).map((error) => `${batch.batchId}: ${error}`));
+      }
+      if (errors.length) throw new Error(`[Batch aggregate validation] ${errors.join(' | ')}`);
+      manifest.aggregateStatus = 'completed';
+      saveSpecBatchManifest(batchManifestPath, manifest);
+      state.data.generatedSpecBatchManifestHash = sha256File(batchManifestPath);
+      state.data.generatedCodeValidation = { status: 'passed', diagnostics: [], batchCount: manifest.batches.length, testCaseCount: testCases.length, updatedAt: new Date().toISOString() };
+      saveWorkflowState(statePath, state);
+      return;
+    }
     let validation = validateGeneratedCode(specFile, process.cwd());
     const previousSpecHash = fs.existsSync(specFile) ? sha256File(specFile) : undefined;
     if (!validation.valid) {
@@ -1224,9 +2126,56 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
     state.data.testCasesHash = testCasesHash;
     saveGeneratedCodeValidation('passed', []);
     console.log('[VALIDATION] TypeScript, imports, fixture usage, and test structure passed.');
-  }, { force: true });
+    }, { force: true });
+  } catch (error) {
+    const reason = `Generated Code Validation blocked execution: ${error instanceof Error ? error.message : String(error)}`;
+    if (boundedGeneration && fs.existsSync(batchManifestPath)) {
+      const failedIds = getBatchManifest().batches.filter((batch) => batch.status === 'failed' || batch.validation?.valid === false)
+        .flatMap((batch) => batch.testCaseIds);
+      blockTestCases(state, reason, failedIds.length ? failedIds : undefined);
+    } else {
+      blockTestCases(state, reason);
+    }
+    saveWorkflowState(statePath, state);
+    await syncTestCaseLifecycleToJira(issue.key, testCases, existingTestCases, state, statePath);
+    throw error;
+  }
 
-  const currentBehaviorSpecHash = sha256File(specFile);
+  let automationMapping: ReturnType<typeof mapGeneratedTestFile>;
+  if (boundedGeneration) {
+    const manifest = getBatchManifest();
+    const mapped = manifest.batches.map((batch) => mapGeneratedTestFile(
+      state, batch.specFile, fs.readFileSync(batch.specFile, 'utf8'), batch.testCaseIds,
+    ));
+    automationMapping = {
+      automated: mapped.flatMap((entry) => entry.automated),
+      blocked: mapped.flatMap((entry) => entry.blocked),
+      mappings: mapped.flatMap((entry) => entry.mappings),
+    };
+    const duplicates = automationMapping.mappings.map((entry) => entry.testCaseId).filter((id, index, all) => all.indexOf(id) !== index);
+    const expected = new Set(testCases.map((item) => item.id.toUpperCase()));
+    const actual = new Set(automationMapping.mappings.map((entry) => entry.testCaseId));
+    for (const id of expected) if (!actual.has(id)) automationMapping.blocked.push(id);
+    for (const id of duplicates) automationMapping.blocked.push(`${id} (duplicate across batches)`);
+    state.data.testCaseBatchTraceability = automationMapping.mappings.map((entry) => ({ ...entry, batchId: manifest.batches.find((batch) => batch.specFile === entry.specFile)?.batchId, executionId: state.executionId, specHash: manifest.batches.find((batch) => batch.specFile === entry.specFile)?.sourceHash }));
+  } else {
+    const generatedSpecSource = fs.readFileSync(specFile, 'utf8');
+    automationMapping = mapGeneratedTestFile(state, specFile, generatedSpecSource);
+  }
+  state.data.testCaseAutomationMapping = automationMapping;
+  saveWorkflowState(statePath, state);
+  await syncTestCaseLifecycleToJira(issue.key, testCases, existingTestCases, state, statePath);
+  if (automationMapping.blocked.length > 0) {
+    throw new Error(
+      `[Traceability] Generated code must contain exactly one Jira-linked test per approved case with title prefix [TC-###]. Blocked: ${automationMapping.blocked.join(', ')}.`,
+    );
+  }
+  if (process.argv.includes('--stop-after-code-validation')) {
+    console.log('[Pipeline] Requested stop after GENERATED_CODE_VALIDATION and traceability; BEHAVIOR_VALIDATION and Playwright were not started.');
+    return;
+  }
+
+  const currentBehaviorSpecHash = boundedGeneration ? sha256(JSON.stringify(getBatchManifest().batches.map((batch) => batch.sourceHash))) : sha256File(specFile);
   const currentDiscoveryHash = discoveryFingerprint(artifactDir);
   const savedBehaviorValidation = state.data.behaviorValidation as {
     status?: unknown;
@@ -1246,12 +2195,17 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
   }
 
   await runWorkflowStage(state, statePath, 'BEHAVIOR_VALIDATION', async () => {
-    const result = await validateGeneratedBehavior(
-      specFile,
-      artifactDir,
-      targetUrl,
-      process.cwd(),
-    );
+    const behaviorFiles = boundedGeneration ? getBatchManifest().batches.map((batch) => batch.specFile) : [specFile];
+    const results = [];
+    for (const behaviorFile of behaviorFiles) {
+      results.push(await validateGeneratedBehavior(behaviorFile, artifactDir, targetUrl, process.cwd()));
+    }
+    const result = {
+      valid: results.every((entry) => entry.valid),
+      diagnostics: results.flatMap((entry, index) => entry.diagnostics.map((diagnostic) => `${behaviorFiles[index]}: ${diagnostic}`)),
+      checkedLocators: results.reduce((total, entry) => total + entry.checkedLocators, 0),
+      discoveryHash: results[0]?.discoveryHash || '',
+    };
     state.data.behaviorValidation = {
       status: result.valid ? 'passed' : 'failed',
       diagnostics: result.diagnostics.slice(0, 40).map((diagnostic) => diagnostic.slice(0, 1000)),
@@ -1264,6 +2218,12 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
 
     if (!result.valid) {
       invalidateWorkflowFrom(state, statePath, 'PLAYWRIGHT_EXECUTION');
+      blockTestCases(
+        state,
+        'Behavior Validation blocked Playwright execution; see persisted behaviorValidation diagnostics.',
+      );
+      saveWorkflowState(statePath, state);
+      await syncTestCaseLifecycleToJira(issue.key, testCases, existingTestCases, state, statePath);
       const marker = `[QA-FACTORY-BEHAVIOR-VALIDATION:${issue.key}:${currentBehaviorSpecHash}]`;
       if (!(await hasCommentWithMarker(issue.key, marker))) {
         await addCommentToIssue(
@@ -1296,17 +2256,21 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
     testStatus: string;
     testSummaryOutput: string;
     screenshots: string[];
+    testCaseResultFile?: string;
   }
 
+  const playwrightJsonReportFile = path.resolve(artifactDir, 'playwright-results.json');
+  process.env.QA_FACTORY_PLAYWRIGHT_JSON_REPORT = playwrightJsonReportFile;
   const playwrightStage = await runWorkflowStage(state, statePath, 'PLAYWRIGHT_EXECUTION', async () => {
     const executionStartedAt = Date.now();
     let testStatus = 'PASSED';
     let testSummaryOutput = '';
 
-    if (fs.existsSync(specFile)) {
-      console.log(`[Pipeline] Running Playwright tests in ${specDir}...`);
-      const playwrightTestPath = path.relative(process.cwd(), specFile).split(path.sep).join('/');
-      const result = runCmd(`npx.cmd playwright test "${playwrightTestPath}"`);
+    const executionSpecFiles = boundedGeneration ? getBatchManifest().batches.map((batch) => batch.specFile) : [specFile];
+    if (executionSpecFiles.length > 0 && executionSpecFiles.every((file) => fs.existsSync(file))) {
+      console.log(`[Pipeline] Running Playwright tests in ${executionSpecFiles.length} generated spec file(s)...`);
+      const playwrightTestPaths = executionSpecFiles.map((file) => `"${path.relative(process.cwd(), file).split(path.sep).join('/')}"`).join(' ');
+      const result = runCmd(`npx.cmd playwright test ${playwrightTestPaths}`);
       testStatus = result.ok ? 'PASSED' : 'FAILED';
       testSummaryOutput = result.output;
       console.log(testSummaryOutput);
@@ -1320,7 +2284,12 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
       ...findScreenshots(path.join('artifacts', 'screenshots'), executionStartedAt),
       ...findScreenshots('test-results', executionStartedAt),
     ];
-    const result: PlaywrightResult = { testStatus, testSummaryOutput, screenshots };
+    const result: PlaywrightResult = {
+      testStatus,
+      testSummaryOutput,
+      screenshots,
+      testCaseResultFile: playwrightJsonReportFile,
+    };
     state.data.playwrightResult = result;
     saveWorkflowState(statePath, state);
     return result;
@@ -1330,39 +2299,21 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
     throw new Error('[STATE] Playwright stage has no saved result; refusing to continue Jira synchronization.');
   }
   const { testStatus, testSummaryOutput, screenshots } = playwrightData;
+  const testCasePlaywrightResults = recordPlaywrightLifecycleResults(
+    state,
+    playwrightJsonReportFile,
+    state.executionId,
+  );
+  state.data.testCasePlaywrightResults = testCasePlaywrightResults;
+  saveWorkflowState(statePath, state);
+  await syncTestCaseLifecycleToJira(issue.key, testCases, existingTestCases, state, statePath);
+  await runTestCaseResultSyncStage(
+    issue.key,
+    state,
+    statePath,
+    `${testStatus}; ${testSummaryOutput.slice(-800)}`,
+  );
 
-  const caseStage = await runWorkflowStage(state, statePath, 'JIRA_TEST_CASE_SYNC', async () => {
-    let results: Awaited<ReturnType<typeof synchronizeTestCases>>;
-    if (skipTestCaseCreation) {
-      console.log(`[Jira] Skipping Test Case creation; ${existingTestCases.length} associated issues were found.`);
-      results = await synchronizeTestCases(
-        issue.key,
-        testCases,
-        existingTestCases,
-        async (testCase) => {
-          throw new Error(
-            `[Jira] Cannot skip Test Case creation: no existing issue matches ${testCase.id}.`
-          );
-        },
-      );
-    } else {
-      results = await synchronizeTestCases(
-        issue.key,
-        testCases,
-        existingTestCases,
-        (testCase) => createTestCaseTicket(issue.key, testCase),
-      );
-    }
-    state.data.caseSyncResults = results;
-    saveWorkflowState(statePath, state);
-    return results;
-  });
-  const caseSyncResults = state.data.caseSyncResults as Awaited<
-    ReturnType<typeof synchronizeTestCases>
-  > | undefined;
-  if (!caseSyncResults) {
-    throw new Error('[STATE] Jira Test Case synchronization has no saved result.');
-  }
   const createdCaseKeys = caseSyncResults
     .filter((result) => result.created)
     .map((result) => result.issueKey);
@@ -1395,6 +2346,7 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
     `Status: ${testStatus}`,
     `Target URL: ${targetUrl || 'N/A'}`,
     `Test Cases: created=${createdCaseKeys.length} [${createdCaseKeys.join(', ') || 'none'}]; reused=${reusedCaseKeys.length} [${reusedCaseKeys.join(', ') || 'none'}]`,
+    `Test Case Lifecycle: ${JSON.stringify(testCaseLifecycleCounts(state))}`,
     `Screenshots Attached: ${screenshots.length}`,
     '',
     'Run Output:',
@@ -1425,6 +2377,7 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
       reviewSnapshot,
       JIRA_QA_REVIEW_ISSUE_TYPE,
       jiraReviewClient,
+      state.executionId,
     );
     state.data.qaReviewIssueKey = reviewIssueKey;
     state.data.reviewFingerprint = reviewSnapshot.fingerprint;
@@ -1454,26 +2407,65 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
         remediationIssueKeys[identity] = remediationIssueKey;
         saveWorkflowState(statePath, state);
       },
+      state.executionId,
     );
     saveWorkflowState(statePath, state);
   });
 
-  await executeRemediations({
-    parentKey: issue.key,
-    statePath,
+  try {
+    await executeRemediations({
+      parentKey: issue.key,
+      executionId: state.executionId,
+      statePath,
+      state,
+      client: jiraRemediationClient,
+      runCommand: async (command) => runCmd(command),
+    });
+  } catch (error) {
+    const remediatedResults = recordPlaywrightLifecycleResults(
+      state,
+      playwrightJsonReportFile,
+      state.executionId,
+    );
+    state.data.testCasePlaywrightResults = remediatedResults;
+    saveWorkflowState(statePath, state);
+    await syncTestCaseLifecycleToJira(issue.key, testCases, existingTestCases, state, statePath);
+    await runTestCaseResultSyncStage(
+      issue.key,
+      state,
+      statePath,
+      `${testStatus}; remediation verification failed`,
+    );
+    throw error;
+  }
+  const remediatedResults = recordPlaywrightLifecycleResults(
     state,
-    client: jiraRemediationClient,
-    runCommand: async (command) => runCmd(command),
-  });
+    playwrightJsonReportFile,
+    state.executionId,
+  );
+  state.data.testCasePlaywrightResults = remediatedResults;
+  saveWorkflowState(statePath, state);
+  await syncTestCaseLifecycleToJira(issue.key, testCases, existingTestCases, state, statePath);
+  await runTestCaseResultSyncStage(
+    issue.key,
+    state,
+    statePath,
+    `${testStatus}; remediation verification completed`,
+  );
 
   if (testStatus === 'PASSED') {
     await runWorkflowStage(state, statePath, 'JIRA_DONE_TRANSITION', async () => {
+      if (!allTestCasesPassed(state)) {
+        const lifecycle = getTestCaseLifecycle(state);
+        const unresolved = Object.values(lifecycle?.cases || {})
+          .filter((record) => record.automationStatus !== 'PASSED')
+          .map((record) => `${record.testCaseId}:${record.automationStatus}`);
+        throw new Error(
+          `[Jira] Done blocked; not every Test Case passed: ${unresolved.join(', ') || 'lifecycle data missing'}.`,
+        );
+      }
       const reviewIssueKey = state.data.qaReviewIssueKey;
-      const linkedIssueKeys = [
-        issue.key,
-        ...(typeof reviewIssueKey === 'string' ? [reviewIssueKey] : []),
-      ];
-      const remediationIssues = await searchAllRemediationIssues(issue.key, linkedIssueKeys);
+      const remediationIssues = await searchAllRemediationIssues(issue.key, state.executionId);
       const overrideProvided = process.argv.includes('--override-unresolved-remediations');
       const completionGate = await transitionParentToDone(
         issue.key,
@@ -1508,6 +2500,34 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
     console.error(`[Jira] Tests did not pass; ${issue.key} will remain In Progress.`);
     process.exitCode = 1;
   }
+
+  await runWorkflowStage(state, statePath, 'WORKFLOW_STATE_VALIDATION', async () => {
+    const reviewIssueKey = state.data.qaReviewIssueKey;
+    const remediationIssues = await searchAllRemediationIssues(issue.key, state.executionId);
+    const parentStatus = await jiraRequest(
+      `/issue/${encodeURIComponent(issue.key)}?fields=status`,
+    );
+    const evidence: WorkflowStateValidationEvidence = {
+      parentJiraStatus: parentStatus.fields.status?.name,
+      remediationJiraStatuses: Object.fromEntries(remediationIssues.map((item) => [item.key, item.status])),
+    };
+    const reconciliation = reconcileWorkflowState(state, evidence);
+    const validation = validateWorkflowStateAccuracy(state, evidence);
+    state.data.workflowStateValidation = {
+      ...validation,
+      reconciliation,
+      updatedAt: new Date().toISOString(),
+    };
+    writeWorkflowStateAccuracyReport(issue.key, state, validation, reconciliation);
+    saveWorkflowState(statePath, state);
+    if (!validation.valid) {
+      throw new Error(
+        `[Workflow State Validation] ${validation.findings.length} inconsistency(ies): ` +
+        validation.findings.map((item) => `${item.code}: ${item.message}`).join('; '),
+      );
+    }
+  }, { force: true });
+
   if (
     playwrightStage.skipped ||
     caseStage.skipped ||
@@ -1519,36 +2539,54 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
   console.log(`=== Finished ${issue.key} (${testStatus}) ===\n`);
 }
 
-async function main() {
+async function runPipeline() {
   const mode = process.argv.includes('--execute') ? 'execute' : 'prepare';
   const requestedIssueKey = getIssueKeyArgument();
-  const ticket = requestedIssueKey
-    ? await getTicketByKey(requestedIssueKey)
-    : null;
+  if (mode === 'prepare' && requestedIssueKey) {
+    throw new Error('[Ownership] Preparation selects the next To Do Story from Jira; --issue-key is not accepted at workflow start.');
+  }
+  if (mode === 'execute' && requestedIssueKey) {
+    const active = resumeActiveWorkflow();
+    if (requestedIssueKey.toUpperCase() !== active.pointer.story.key.toUpperCase()) {
+      throw new Error(
+        `[Ownership] --issue-key ${requestedIssueKey} does not match active execution ${active.pointer.executionId} Story ${active.pointer.story.key}.`,
+      );
+    }
+  }
 
   if (mode === 'prepare') {
-    const selectedTicket = ticket || await getTicketByStatus('To Do');
+    const existing = readActiveWorkflow();
+    const selectedTicket = existing
+      ? await getTicketByKey(existing.story.key)
+      : await getTicketByStatus('To Do');
     if (!selectedTicket) {
       console.log('[Jira] No "To Do" tickets found.');
       return;
     }
+    if (existing && selectedTicket.id !== existing.story.id) {
+      throw new Error(
+        `[Ownership] Jira Story ID ${selectedTicket.id} does not match active execution ${existing.executionId} Story ID ${existing.story.id}.`,
+      );
+    }
     await prepareForCopilot(selectedTicket);
   } else {
-    const selectedTicket = ticket || await getTicketByStatus('In Progress');
-    if (!selectedTicket) {
-      console.log('[Jira] No "In Progress" tickets found. Run `npm.cmd run jira:prepare` first.');
-      return;
+    const owned = resumeActiveWorkflow();
+    const selectedTicket = await getTicketByKey(owned.pointer.story.key);
+    if (selectedTicket.id !== owned.pointer.story.id) {
+      throw new Error(
+        `[Ownership] Jira Story ID ${selectedTicket.id} does not match active execution ${owned.pointer.executionId} Story ID ${owned.pointer.story.id}.`,
+      );
     }
     const jiraStatus = selectedTicket.fields.status.name.toLowerCase();
     if (jiraStatus !== 'in progress') {
-      const statePath = workflowStatePath(selectedTicket.key);
+      const statePath = owned.statePath;
       const mayResumeAfterDone =
         jiraStatus === 'done' &&
         fs.existsSync(statePath) &&
         !process.argv.includes('--regenerate-qwen') &&
         !process.argv.includes('--rerun-playwright');
       if (mayResumeAfterDone) {
-        const state = loadWorkflowState(statePath, selectedTicket.key);
+        const state = owned.state;
         const playwrightResult = state.data.playwrightResult as { testStatus?: unknown } | undefined;
         if (
           state.stages.JIRA_TEST_CASE_SYNC.status === 'completed' &&
@@ -1569,6 +2607,28 @@ async function main() {
       }
     }
     await executeFromCopilotCases(selectedTicket);
+    const completed = resumeActiveWorkflow();
+    if (completed.state.stages.WORKFLOW_STATE_VALIDATION.status === 'completed') {
+      completeActiveWorkflow(completed.state.executionId);
+    }
+  }
+}
+
+function toActiveStory(issue: JiraIssue): ActiveJiraStory {
+  return {
+    id: issue.id,
+    key: issue.key,
+    summary: issue.fields.summary,
+    status: issue.fields.status?.name || 'Unknown',
+  };
+}
+
+async function main() {
+  const releaseOwnership = acquireWorkflowOwnershipLock();
+  try {
+    await runPipeline();
+  } finally {
+    releaseOwnership();
   }
 }
 

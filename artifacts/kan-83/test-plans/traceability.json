@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "executionId": "fd821be2-d7b8-4b98-a452-8ae3938f21d9",
+  "updatedAt": "2026-11-28T16:11:23.125Z",
+  "mappings": [
+    {
+      "testCaseId": "TC-001",
+      "sourceReferences": [
+        "Handle Radio Buttons and Checkboxes - Radio Groups"
+      ],
+      "testCaseFile": "artifacts/kan-83/test-cases/test-cases.md",
+      "jiraIssueKey": null,
+      "generatedSpec": null,
+      "playwrightResult": null
+    },
+    {
+      "testCaseId": "TC-002",
+      "sourceReferences": [
+        "Handle Radio Buttons and Checkboxes - Check / Uncheck"
+      ],
+      "testCaseFile": "artifacts/kan-83/test-cases/test-cases.md",
+      "jiraIssueKey": null,
+      "generatedSpec": null,
+      "playwrightResult": null
+    },
+    {
+      "testCaseId": "TC-003",
+      "sourceReferences": [
+        "Handle Radio Buttons and Checkboxes - Disabled Controls"
+      ],
+      "testCaseFile": "artifacts/kan-83/test-cases/test-cases.md",
+      "jiraIssueKey": null,
+      "generatedSpec": null,
+      "playwrightResult": null
+    },
+    {
+      "testCaseId": "TC-004",
+      "sourceReferences": [
+        "Handle Radio Buttons and Checkboxes - Radio Groups"
+      ],
+      "testCaseFile": "artifacts/kan-83/test-cases/test-cases.md",
+      "jiraIssueKey": null,
+      "generatedSpec": null,
+      "playwrightResult": null
+    },
+    {
+      "testCaseId": "TC-005",
+      "sourceReferences": [
+        "Handle Radio Buttons and Checkboxes - Assert State / Accessibility"
+      ],
+      "testCaseFile": "artifacts/kan-83/test-cases/test-cases.md",
+      "jiraIssueKey": null,
+      "generatedSpec": null,
+      "playwrightResult": null
+    },
+    {
+      "testCaseId": "TC-006",
+      "sourceReferences": [
+        "Handle Radio Buttons and Checkboxes - Disabled Controls"
+      ],
+      "testCaseFile": "artifacts/kan-83/test-cases/test-cases.md",
+      "jiraIssueKey": null,
+      "generatedSpec": null,
+      "playwrightResult": null
+    },
+    {
+      "testCaseId": "TC-007",
+      "sourceReferences": [
+        "Primary Goal - Story ownership acquired"
+      ],
+      "testCaseFile": "artifacts/kan-83/test-cases/test-cases.md",
+      "jiraIssueKey": null,
+      "generatedSpec": null,
+      "playwrightResult": null
+    },
+    {
+      "testCaseId": "TC-008",
+      "sourceReferences": [
+        "Primary Goal - Test cases generated"
+      ],
+      "testCaseFile": "artifacts/kan-83/test-cases/test-cases.md",
+      "jiraIssueKey": null,
+      "generatedSpec": null,
+      "playwrightResult": null
+    },
+    {
+      "testCaseId": "TC-009",
+      "sourceReferences": [
+        "Primary Goal - QA Approval completed"
+      ],
+      "testCaseFile": "artifacts/kan-83/test-cases/test-cases.md",
+      "jiraIssueKey": null,
+      "generatedSpec": null,
+      "playwrightResult": null
+    },
+    {
+      "testCaseId": "TC-010",
+      "sourceReferences": [
+        "Primary Goal - Playwright code generated"
+      ],
+      "testCaseFile": "artifacts/kan-83/test-cases/test-cases.md",
+      "jiraIssueKey": null,
+      "generatedSpec": null,
+      "playwrightResult": null
+    },
+    {
+      "testCaseId": "TC-011",
+      "sourceReferences": [
+        "Primary Goal - Validation gates passed"
+      ],
+      "testCaseFile": "artifacts/kan-83/test-cases/test-cases.md",
+      "jiraIssueKey": null,
+      "generatedSpec": null,
+      "playwrightResult": null
+    },
+    {
+      "testCaseId": "TC-012",
+      "sourceReferences": [
+        "Primary Goal - Playwright executed"
+      ],
+      "testCaseFile": "artifacts/kan-83/test-cases/test-cases.md",
+      "jiraIssueKey": null,
+      "generatedSpec": null,
+      "playwrightResult": null
+    },
+    {
+      "testCaseId": "TC-013",
+      "sourceReferences": [
+        "Primary Goal - QA Review synchronized"
+      ],
+      "testCaseFile": "artifacts/kan-83/test-cases/test-cases.md",
+      "jiraIssueKey": null,
+      "generatedSpec": null,
+      "playwrightResult": null
+    },
+    {
+      "testCaseId": "TC-014",
+      "sourceReferences": [
+        "Primary Goal - Jira synchronization completed"
+      ],
+      "testCaseFile": "artifacts/kan-83/test-cases/test-cases.md",
+      "jiraIssueKey": null,
+      "generatedSpec": null,
+      "playwrightResult": null
+    },
+    {
+      "testCaseId": "TC-015",
+      "sourceReferences": [
+        "Primary Goal - Workflow state validated",
+        "Story transitioned to Done"
+      ],
+      "testCaseFile": "artifacts/kan-83/test-cases/test-cases.md",
+      "jiraIssueKey": null,
+      "generatedSpec": null,
+      "playwrightResult": null
+    }
+  ]
+}

@@ -47,10 +47,22 @@ export interface RemediationExecutionRecord {
   resultFile?: string;
   resultFilename?: string;
   lastError?: string;
+  verifiedAt?: string;
+  closedAt?: string;
+  attemptHistory?: Array<{
+    attempt: number;
+    startedAt: string;
+    completedAt?: string;
+    qwenSucceeded?: boolean;
+    playwrightSucceeded?: boolean;
+    outcome?: 'failed' | 'verified';
+    failureReason?: string;
+    resultFile?: string;
+  }>;
 }
 
 export interface RemediationExecutionClient {
-  listIssues(parentKey: string): Promise<RemediationIssue[]>;
+  listIssues(parentKey: string, executionId?: string): Promise<RemediationIssue[]>;
   updateDescription(issueKey: string, description: string): Promise<void>;
   addLabel(issueKey: string, label: string): Promise<void>;
   addComment(issueKey: string, marker: string, comment: string): Promise<void>;
@@ -66,6 +78,7 @@ export interface RemediationCommandResult {
 
 export interface ExecuteRemediationsOptions {
   parentKey: string;
+  executionId?: string;
   rootDirectory?: string;
   statePath: string;
   state: WorkflowState;
@@ -150,9 +163,26 @@ function persistRecord(
   record.totalAttempts = record.totalAttempts ?? record.attempts;
   record.attempts = record.totalAttempts;
   record.currentStatus = record.status;
-  record.lastError = record.lastFailureReason || record.lastError;
+  if (record.status === 'closed' || record.status === 'verified') {
+    record.lastError = undefined;
+  } else if (record.status === 'failed') {
+    record.lastError = record.lastFailureReason || record.lastError;
+  }
   record.updatedAt = new Date().toISOString();
   saveWorkflowState(statePath, state);
+}
+
+function getAttemptHistoryRecord(
+  record: RemediationExecutionRecord,
+  startedAt = new Date().toISOString(),
+): NonNullable<RemediationExecutionRecord['attemptHistory']>[number] {
+  record.attemptHistory ||= [];
+  let attempt = record.attemptHistory.find((entry) => entry.attempt === record.totalAttempts);
+  if (!attempt) {
+    attempt = { attempt: record.totalAttempts, startedAt };
+    record.attemptHistory.push(attempt);
+  }
+  return attempt;
 }
 
 function isCompleted(issue: RemediationIssue): boolean {
@@ -509,6 +539,18 @@ async function finalizeVerifiedIssue(
     throw new Error(`[REMEDIATION] ${issue.key} could not be transitioned to Done.`);
   }
   record.status = 'closed';
+  record.verifiedAt ||= new Date().toISOString();
+  record.closedAt = new Date().toISOString();
+  record.lastFailureReason = undefined;
+  record.lastError = undefined;
+  record.escalationReason = undefined;
+  record.escalatedAt = undefined;
+  record.escalationDisposition = undefined;
+  const latestAttempt = record.attemptHistory?.find((attempt) => attempt.attempt === record.totalAttempts);
+  if (latestAttempt) {
+    latestAttempt.outcome = 'verified';
+    latestAttempt.completedAt = record.closedAt;
+  }
 }
 
 export async function executeRemediations(
@@ -533,7 +575,7 @@ export async function executeRemediations(
     );
     let issues: RemediationIssue[];
     try {
-      issues = sortOldestFirst(await options.client.listIssues(options.parentKey))
+      issues = sortOldestFirst(await options.client.listIssues(options.parentKey, options.executionId || options.state.executionId))
         .filter((issue) => {
           const record = records[issue.key];
           return !isCompleted(issue) ||
@@ -560,7 +602,12 @@ export async function executeRemediations(
     for (const issue of issues) {
       assertIssueKey(issue.key);
       const record = getOrCreateRecord(records, issue);
-      if (record.status === 'closed') continue;
+      if (record.status === 'closed') {
+        record.status = 'verified';
+        record.currentStatus = 'verified';
+        record.closedAt = undefined;
+        persistRecord(options.state, options.statePath, record);
+      }
 
       if (record.status === 'escalated') {
         console.log(`[REMEDIATION] Skipping escalated issue: ${issue.key}`);
@@ -643,6 +690,10 @@ export async function executeRemediations(
           record.lastAttemptAt = attemptStartedAt;
           record.status = 'qwen_running';
           record.lastError = undefined;
+          record.escalationReason = undefined;
+          record.escalatedAt = undefined;
+          record.escalationDisposition = undefined;
+          getAttemptHistoryRecord(record, attemptStartedAt);
           persistRecord(options.state, options.statePath, record);
         } else {
           console.log(`[STATE] Resuming ${issue.key} from Qwen without incrementing its attempt count.`);
@@ -687,6 +738,7 @@ export async function executeRemediations(
         fs.writeFileSync(qwenOutputFile, commandOutput(qwenResult), 'utf-8');
         record.qwenSucceeded = qwenResult.ok && fs.existsSync(qwenSummaryFile);
         record.status = record.qwenSucceeded ? 'generated' : 'qwen_failed';
+        getAttemptHistoryRecord(record).qwenSucceeded = record.qwenSucceeded;
         if (!record.qwenSucceeded) {
           record.lastError = 'Qwen did not complete successfully or produced no execution summary.';
         }
@@ -728,6 +780,10 @@ export async function executeRemediations(
       const resultFile = path.join(attemptDirectory, 'execution-result.md');
       const resultFilename = `remediation-${issue.key}-attempt-${record.totalAttempts}.md`;
       record.playwrightSucceeded = playwrightResult.ok;
+      const attemptEvidence = getAttemptHistoryRecord(record);
+      attemptEvidence.qwenSucceeded = record.qwenSucceeded === true;
+      attemptEvidence.playwrightSucceeded = playwrightResult.ok;
+      attemptEvidence.completedAt = new Date().toISOString();
       writeExecutionReport(
         rootDirectory,
         relativePath(rootDirectory, resultFile),
@@ -740,6 +796,7 @@ export async function executeRemediations(
       );
       record.resultFile = relativePath(rootDirectory, resultFile);
       record.resultFilename = resultFilename;
+      attemptEvidence.resultFile = record.resultFile;
 
       if (!verified) {
         record.status = 'failed';
@@ -747,6 +804,8 @@ export async function executeRemediations(
           !record.qwenSucceeded ? 'Qwen generation failed.' : '',
           !playwrightResult.ok ? 'Playwright verification failed.' : '',
         ].filter(Boolean).join(' ');
+        attemptEvidence.outcome = 'failed';
+        attemptEvidence.failureReason = record.lastFailureReason;
         record.lastError = record.lastFailureReason;
         persistRecord(options.state, options.statePath, record);
         await syncAttemptResult(options.client, issue, record, rootDirectory, false);
@@ -775,6 +834,14 @@ export async function executeRemediations(
 
       record.status = 'verified';
       record.lastError = undefined;
+      record.lastFailureReason = undefined;
+      record.escalationReason = undefined;
+      record.escalatedAt = undefined;
+      record.escalationDisposition = undefined;
+      record.verifiedAt = new Date().toISOString();
+      attemptEvidence.outcome = 'verified';
+      attemptEvidence.failureReason = undefined;
+      attemptEvidence.completedAt = record.verifiedAt;
       persistRecord(options.state, options.statePath, record);
       await finalizeVerifiedIssue(options.client, issue, record, rootDirectory);
       persistRecord(options.state, options.statePath, record);

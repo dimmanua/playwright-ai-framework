@@ -15,7 +15,7 @@ import * as fs from 'fs';
 
   const page = await browser.newPage();
 
-  await page.goto(url, {
+  const response = await page.goto(url, {
     waitUntil: 'networkidle'
   });
 
@@ -144,6 +144,9 @@ import * as fs from 'fs';
   }
 
   const data = {
+    requestedUrl: url,
+    finalUrl: page.url(),
+    httpStatus: response?.status() ?? null,
     title: await page.title(),
 
     buttons: await page.locator('button').allTextContents(),

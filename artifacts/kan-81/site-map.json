@@ -1,0 +1,286 @@
+{
+  "title": "How to Handle Alerts and Dialogs in Selenium and Playwright | QA Playground",
+  "buttons": [
+    "",
+    "",
+    "",
+    "Practice8",
+    "Test Cases16",
+    "Learn",
+    "Open Info Dialog",
+    "💡 Show Hint",
+    "Open Confirm Dialog",
+    "💡 Show Hint",
+    "Open Unsaved Dialog",
+    "💡 Show Hint",
+    "Open Delete Dialog",
+    "💡 Show Hint",
+    "Open Backdrop Dialog",
+    "💡 Show Hint",
+    "Open Keyboard Dialog",
+    "💡 Show Hint",
+    "Open Notification",
+    "💡 Show Hint",
+    "Dismiss",
+    "Dismiss",
+    "Dismiss",
+    "💡 Show Hint",
+    "Selenium",
+    "Playwright",
+    "Cypress",
+    "All 16",
+    "✅ Positive",
+    "❌ Negative",
+    "⚠️ Edge",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "Playwright",
+    "Selenium",
+    "Cypress",
+    "Copy",
+    "Playwright",
+    "Selenium",
+    "Cypress",
+    "Copy",
+    "Playwright",
+    "Selenium",
+    "Cypress",
+    "Copy",
+    "Playwright",
+    "Selenium",
+    "Cypress",
+    "Copy",
+    "Playwright",
+    "Selenium",
+    "Cypress",
+    "Copy",
+    "Playwright",
+    "Selenium",
+    "Cypress",
+    "Copy",
+    "Playwright",
+    "Selenium",
+    "Cypress",
+    "Copy",
+    "How do I wait for a dialog to appear before interacting with it?>",
+    "How do I handle a dialog button that has no data-testid?>",
+    "What is the difference between clicking the backdrop vs the dialog box?>",
+    "What is the difference between a native browser alert and a CSS modal dialog?>",
+    ""
+  ],
+  "headings": [
+    "Alerts & Dialogs Automation Practice"
+  ],
+  "selectControls": [],
+  "dropdownControls": [],
+  "comboboxControls": [],
+  "inputs": [],
+  "links": [
+    {
+      "text": "Skip to content",
+      "href": "https://qaplayground.com/practice/alerts-dialogs#main-content"
+    },
+    {
+      "text": "QA Playground",
+      "href": "https://qaplayground.com/"
+    },
+    {
+      "text": "Home",
+      "href": "https://qaplayground.com/"
+    },
+    {
+      "text": "Practice",
+      "href": "https://qaplayground.com/practice"
+    },
+    {
+      "text": "Demo Apps",
+      "href": "https://qaplayground.com/demo"
+    },
+    {
+      "text": "Challenges",
+      "href": "https://qaplayground.com/challenges"
+    },
+    {
+      "text": "Blogs",
+      "href": "https://qaplayground.com/blog"
+    },
+    {
+      "text": "Log in / Sign up",
+      "href": "https://qaplayground.com/auth/sign-in"
+    },
+    {
+      "text": "Home",
+      "href": "https://qaplayground.com/"
+    },
+    {
+      "text": "Practice",
+      "href": "https://qaplayground.com/practice"
+    },
+    {
+      "text": "Demo Apps",
+      "href": "https://qaplayground.com/demo"
+    },
+    {
+      "text": "Challenges",
+      "href": "https://qaplayground.com/challenges"
+    },
+    {
+      "text": "Blogs",
+      "href": "https://qaplayground.com/blog"
+    },
+    {
+      "text": "Log in / Sign up",
+      "href": "https://qaplayground.com/auth/sign-in"
+    },
+    {
+      "text": "Home",
+      "href": "https://qaplayground.com/"
+    },
+    {
+      "text": "Practice",
+      "href": "https://qaplayground.com/practice"
+    },
+    {
+      "text": "☑️Radio & CheckboxToggle radio buttons and checkboxes across different states›",
+      "href": "https://qaplayground.com/practice/radio-checkbox"
+    },
+    {
+      "text": "Overview",
+      "href": "https://qaplayground.com/practice/alerts-dialogs#learn-overview"
+    },
+    {
+      "text": "1 · Open & Verify",
+      "href": "https://qaplayground.com/practice/alerts-dialogs#learn-open-verify"
+    },
+    {
+      "text": "2 · Close via Button",
+      "href": "https://qaplayground.com/practice/alerts-dialogs#learn-close-button"
+    },
+    {
+      "text": "3 · Confirm Action",
+      "href": "https://qaplayground.com/practice/alerts-dialogs#learn-confirm"
+    },
+    {
+      "text": "4 · Aria-Label Targeting",
+      "href": "https://qaplayground.com/practice/alerts-dialogs#learn-aria-label"
+    },
+    {
+      "text": "5 · Backdrop Click",
+      "href": "https://qaplayground.com/practice/alerts-dialogs#learn-backdrop"
+    },
+    {
+      "text": "6 · Escape Key",
+      "href": "https://qaplayground.com/practice/alerts-dialogs#learn-escape"
+    },
+    {
+      "text": "7 · Scoped Locators",
+      "href": "https://qaplayground.com/practice/alerts-dialogs#learn-scoped"
+    },
+    {
+      "text": "Method Summary",
+      "href": "https://qaplayground.com/practice/alerts-dialogs#learn-methods"
+    },
+    {
+      "text": "FAQ",
+      "href": "https://qaplayground.com/practice/alerts-dialogs#learn-faq"
+    },
+    {
+      "text": "QA Playground",
+      "href": "https://qaplayground.com/"
+    },
+    {
+      "text": "",
+      "href": "https://youtube.com/"
+    },
+    {
+      "text": "",
+      "href": "https://github.com/kundalik-dev"
+    },
+    {
+      "text": "",
+      "href": "https://x.com/"
+    },
+    {
+      "text": "",
+      "href": "https://t.me/"
+    },
+    {
+      "text": "Practice Elements",
+      "href": "https://qaplayground.com/practice"
+    },
+    {
+      "text": "AI Mock Interviews",
+      "href": "https://qaplayground.com/interview-practice"
+    },
+    {
+      "text": "Job Hub & CRM",
+      "href": "https://qaplayground.com/job-crm"
+    },
+    {
+      "text": "Bank Demo",
+      "href": "https://qaplayground.com/demo/bank"
+    },
+    {
+      "text": "Dashboard",
+      "href": "https://qaplayground.com/dashboard"
+    },
+    {
+      "text": "QA Tools",
+      "href": "https://qaplayground.com/qa-tools"
+    },
+    {
+      "text": "Blog & Tutorials",
+      "href": "https://qaplayground.com/blog"
+    },
+    {
+      "text": "Resources",
+      "href": "https://qaplayground.com/resources"
+    },
+    {
+      "text": "Interview Questions",
+      "href": "https://qaplayground.com/interview-questions"
+    },
+    {
+      "text": "Automation Framework",
+      "href": "https://github.com/kundalik5545/QA_PlayGround_Automation_Framework"
+    },
+    {
+      "text": "About Us",
+      "href": "https://qaplayground.com/about-us"
+    },
+    {
+      "text": "Contact",
+      "href": "https://qaplayground.com/contact-us"
+    },
+    {
+      "text": "Report an Issue",
+      "href": "https://github.com/kundalik-dev/qaplayground-support/issues"
+    },
+    {
+      "text": "Privacy Policy",
+      "href": "https://qaplayground.com/privacy-policy"
+    },
+    {
+      "text": "Login",
+      "href": "https://qaplayground.com/auth/sign-in"
+    },
+    {
+      "text": "Kundalik Jadhav",
+      "href": "https://github.com/kundalik-dev"
+    }
+  ]
+}

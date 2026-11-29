@@ -23,6 +23,7 @@ async function main() {
   let qaReviewIssues = 0;
   let remediationIssues = 0;
   let jiraTransitions = 0;
+  let stateValidations = 0;
 
   const stages = async () => {
     await runWorkflowStage(state, statePath, 'PREPARATION', async () => undefined);
@@ -61,6 +62,9 @@ async function main() {
     await runWorkflowStage(state, statePath, 'JIRA_DONE_TRANSITION', async () => {
       jiraTransitions += 1;
     });
+    await runWorkflowStage(state, statePath, 'WORKFLOW_STATE_VALIDATION', async () => {
+      stateValidations += 1;
+    });
   };
 
   await runWorkflowStage(state, statePath, 'PREPARATION', async () => undefined);
@@ -87,6 +91,7 @@ async function main() {
   assert.strictEqual(qaReviewIssues, 1, 'completed QA Review synchronization must not repeat');
   assert.strictEqual(remediationIssues, 1, 'completed remediation synchronization must not repeat');
   assert.strictEqual(jiraTransitions, 1, 'completed Jira transition must not repeat');
+  assert.strictEqual(stateValidations, 1, 'completed workflow-state validation must not repeat on resume');
   assert.ok(fs.existsSync(path.join(tempDir, 'generated.spec.ts')));
 
   state.data.testCasesHash = 'test-cases-hash';
@@ -149,7 +154,7 @@ async function main() {
     }),
   );
   const migrated = loadWorkflowState(statePath, 'KAN-1');
-  assert.strictEqual(migrated.version, 6);
+  assert.strictEqual(migrated.version, 10);
   assert.strictEqual(migrated.stages.QA_REVIEW.status, 'pending');
   assert.strictEqual(migrated.stages.GENERATED_CODE_VALIDATION.status, 'pending');
   assert.strictEqual(migrated.stages.BEHAVIOR_VALIDATION.status, 'pending');
@@ -177,7 +182,7 @@ async function main() {
     }),
   );
   const migratedVersion2 = loadWorkflowState(statePath, 'KAN-1');
-  assert.strictEqual(migratedVersion2.version, 6);
+  assert.strictEqual(migratedVersion2.version, 10);
   assert.strictEqual(migratedVersion2.stages.QA_REVIEW.status, 'completed');
   assert.strictEqual(migratedVersion2.stages.REMEDIATION_EXECUTION.status, 'pending');
 
@@ -203,7 +208,7 @@ async function main() {
     }),
   );
   const migratedVersion3 = loadWorkflowState(statePath, 'KAN-1');
-  assert.strictEqual(migratedVersion3.version, 6);
+  assert.strictEqual(migratedVersion3.version, 10);
   assert.strictEqual(migratedVersion3.stages.REMEDIATION_EXECUTION.status, 'completed');
   assert.strictEqual(migratedVersion3.stages.REMEDIATION_ESCALATED.status, 'pending');
 
@@ -226,7 +231,7 @@ async function main() {
     }),
   );
   const migratedVersion4 = loadWorkflowState(statePath, 'KAN-1');
-  assert.strictEqual(migratedVersion4.version, 6);
+  assert.strictEqual(migratedVersion4.version, 10);
   assert.strictEqual(migratedVersion4.stages.GENERATED_CODE_VALIDATION.status, 'pending');
   assert.strictEqual(migratedVersion4.stages.BEHAVIOR_VALIDATION.status, 'pending');
 
@@ -262,7 +267,7 @@ async function main() {
     }),
   );
   const migratedVersion5 = loadWorkflowState(statePath, 'KAN-1');
-  assert.strictEqual(migratedVersion5.version, 6);
+  assert.strictEqual(migratedVersion5.version, 10);
   assert.strictEqual(migratedVersion5.stages.GENERATED_CODE_VALIDATION.status, 'completed');
   assert.strictEqual(migratedVersion5.stages.BEHAVIOR_VALIDATION.status, 'pending');
 

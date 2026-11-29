@@ -4,6 +4,8 @@ export interface TestCaseDefinition {
   description: string;
   sourceReference: string;
   sourceFile: string;
+  module?: string;
+  requirementMapping?: string[];
 }
 
 export interface ExistingTestCaseIssue {
@@ -58,6 +60,11 @@ export function parseTestCases(
       description: lines.slice(1).join('\n').trim(),
       sourceReference: `${parentKey.toUpperCase()}#${id}`,
       sourceFile: sourceFile.replace(/\\/g, '/'),
+      module: parentKey.toLowerCase(),
+      requirementMapping: extractRequirementMapping(
+        lines.slice(1).join('\n'),
+        `${parentKey.toUpperCase()}#${id}`,
+      ),
     });
   }
 
@@ -67,21 +74,60 @@ export function parseTestCases(
   return cases;
 }
 
+function extractRequirementMapping(description: string, sourceReference: string): string[] {
+  const mappings = new Set<string>();
+  for (const line of description.split(/\r?\n/)) {
+    const match = line.match(/^\s*(?:[-*]\s*)?(?:requirement(?: mapping)?|requirements|maps to|source)\s*:\s*(.+)$/i);
+    if (!match) continue;
+    const values = match[1]
+      .split(/[;,]/)
+      .map((value) => value.trim().replace(/[.)]+$/, ''))
+      .filter(Boolean);
+    const isSourceLine = /^\s*(?:[-*]\s*)?source\s*:/i.test(line);
+    for (const value of (isSourceLine ? values.slice(0, 1) : values)) mappings.add(value);
+  }
+  if (mappings.size === 0) mappings.add(sourceReference);
+  return [...mappings];
+}
+
 export function buildTestCaseMetadata(
   parentKey: string,
   testCase: TestCaseDefinition,
+  lifecycle: {
+    automationStatus?: string;
+    generatedTestFile?: string;
+    generatedTestTitle?: string;
+    playwrightResult?: string;
+    qaApprovalStatus?: string;
+    qaApprovalIteration?: number;
+    executionId?: string;
+  } = {},
 ): { description: string; labels: string[] } {
   const metadata = [
     'QA Factory Metadata',
     `Parent Jira: ${parentKey.toUpperCase()}`,
     `Test Case ID: ${testCase.id}`,
+    `Module: ${testCase.module || parentKey.toLowerCase()}`,
+    `Requirement mapping: ${(testCase.requirementMapping || [testCase.sourceReference]).join(', ')}`,
     `Source reference: ${testCase.sourceReference}`,
     `Source file: ${testCase.sourceFile}`,
+    `Automation status: ${lifecycle.automationStatus || 'DRAFT'}`,
+    `QA approval: ${lifecycle.qaApprovalStatus || 'PENDING'}`,
+    `QA approval iteration: ${lifecycle.qaApprovalIteration ?? 'Not approved'}`,
+    `Generated test file: ${lifecycle.generatedTestFile || 'Not generated'}`,
+    `Generated test title: ${lifecycle.generatedTestTitle || 'Not generated'}`,
+    `Playwright result: ${lifecycle.playwrightResult || 'Not run'}`,
   ].join('\n');
 
   return {
     description: `${testCase.description}\n\n${metadata}`.trim(),
-    labels: ['qa-factory', parentMetadataLabel(parentKey), caseMetadataLabel(testCase.id)],
+    labels: [
+      'qa-factory',
+      parentMetadataLabel(parentKey),
+      caseMetadataLabel(testCase.id),
+      ...(lifecycle.executionId ? [`qa-factory-execution-${lifecycle.executionId.toLowerCase()}`] : []),
+      `qa-approval-${(lifecycle.qaApprovalStatus || 'pending').toLowerCase()}`,
+    ],
   };
 }
 
@@ -169,6 +215,7 @@ export async function synchronizeTestCases(
   existingIssues: ExistingTestCaseIssue[],
   createIssue: (testCase: TestCaseDefinition) => Promise<ExistingTestCaseIssue>,
   log: (message: string) => void = console.log,
+  onMapped?: (result: TestCaseSyncResult) => void,
 ): Promise<TestCaseSyncResult[]> {
   const results: TestCaseSyncResult[] = [];
 
@@ -187,7 +234,9 @@ export async function synchronizeTestCases(
         log(`[DEDUP] Found ${matches.length} equivalent issues; preserving them and reusing ${selected.key}.`);
       }
       log(`[DEDUP] Reusing existing issue: ${selected.key}`);
-      results.push({ id: testCase.id, issueKey: selected.key, created: false });
+      const result = { id: testCase.id, issueKey: selected.key, created: false };
+      results.push(result);
+      onMapped?.(result);
       continue;
     }
 
@@ -195,7 +244,9 @@ export async function synchronizeTestCases(
     const created = await createIssue(testCase);
     existingIssues.push(created);
     log(`[DEDUP] Created new issue: ${created.key}`);
-    results.push({ id: testCase.id, issueKey: created.key, created: true });
+    const result = { id: testCase.id, issueKey: created.key, created: true };
+    results.push(result);
+    onMapped?.(result);
   }
 
   return results;

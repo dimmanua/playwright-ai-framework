@@ -1,0 +1,114 @@
+{
+  "version": 6,
+  "issueKey": "KAN-81",
+  "executionId": "1c9b6733-72fe-435e-89e7-6612344f6a3c",
+  "createdAt": "2026-11-28T09:26:58.804Z",
+  "updatedAt": "2026-11-28T09:58:18.769Z",
+  "stages": {
+    "PREPARATION": {
+      "status": "completed",
+      "startedAt": "2026-11-28T09:26:58.806Z",
+      "completedAt": "2026-11-28T09:27:19.811Z",
+      "updatedAt": "2026-11-28T09:27:19.811Z"
+    },
+    "TEST_CASES": {
+      "status": "completed",
+      "startedAt": "2026-11-28T09:52:31.040Z",
+      "completedAt": "2026-11-28T09:52:31.043Z",
+      "updatedAt": "2026-11-28T09:52:31.043Z"
+    },
+    "QWEN_GENERATION": {
+      "status": "completed",
+      "startedAt": "2026-11-28T09:53:17.305Z",
+      "completedAt": "2026-11-28T09:58:10.206Z",
+      "updatedAt": "2026-11-28T09:58:10.206Z"
+    },
+    "GENERATED_CODE_VALIDATION": {
+      "status": "completed",
+      "startedAt": "2026-11-28T09:58:10.208Z",
+      "completedAt": "2026-11-28T09:58:11.161Z",
+      "updatedAt": "2026-11-28T09:58:11.161Z"
+    },
+    "BEHAVIOR_VALIDATION": {
+      "status": "failed",
+      "startedAt": "2026-11-28T09:58:11.165Z",
+      "updatedAt": "2026-11-28T09:58:18.769Z",
+      "error": "[BEHAVIOR] Generated behavior validation failed. No Playwright tests were run. tests/generated/kan-81/kan-81.spec.ts:184:23: arguments to locator() are not statically resolvable: page.locator(`#${ariaLabelledBy}`) | tests/generated/kan-81/kan-81.spec.ts:16:22: locator matched no discovered or live control: page.getByRole('dialog', { name: 'Session Notice' }) | tests/generated/kan-81/kan-81.spec.ts:57:22: locator matched no discovered or live control: page.getByRole('dialog', { name: 'Unsaved Changes' }) | tests/generated/kan-81/kan-81.spec.ts:74:22: locator matched no discovered or live control: page.getByRole('dialog', { name: 'Confirm Action' }) | tests/generated/kan-81/kan-81.spec.ts:96:22: locator matched no discovered or live control: page.getByRole('dialog', { name: 'Delete Account' }) | tests/generated/kan-81/kan-81.spec.ts:111:22: locator matched no discovered or live control: page.getByRole('dialog', { name: 'Backdrop Dialog' }) | tests/generated/kan-81/kan-81.spec.ts:137:22: locator matched no discovered or live control: page.getByRole('dialog', { name: 'Keyboard Dialog' }) | tests/generated/kan-81/kan-81.spec.ts:158:22: locator matched no discovered or live control: page.getByRole('dialog', { name: 'Notification' })"
+    },
+    "PLAYWRIGHT_EXECUTION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T09:58:17.769Z"
+    },
+    "JIRA_TEST_CASE_SYNC": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T09:58:17.769Z"
+    },
+    "JIRA_SCREENSHOT_SYNC": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T09:58:17.769Z"
+    },
+    "JIRA_COMMENT_SYNC": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T09:58:17.769Z"
+    },
+    "QA_REVIEW": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T09:58:17.769Z"
+    },
+    "REMEDIATION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T09:58:17.769Z"
+    },
+    "REMEDIATION_EXECUTION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T09:58:17.769Z"
+    },
+    "REMEDIATION_VERIFICATION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T09:58:17.769Z"
+    },
+    "REMEDIATION_ESCALATED": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T09:58:17.769Z"
+    },
+    "JIRA_DONE_TRANSITION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T09:58:17.769Z"
+    }
+  },
+  "data": {
+    "testCasesHash": "8d214487ad2d6232a7e42c129bfb7272c1412917c937a665157a80fb8ce665a5",
+    "generatedCodeAttempts": 1,
+    "generatedCodeValidation": {
+      "status": "passed",
+      "attempts": 1,
+      "diagnostics": [],
+      "specHash": "a39000b9692f58ff15838668ac5dd00ecfb77301b0a1c2fa793556544b5a5910",
+      "updatedAt": "2026-11-28T09:58:11.160Z"
+    },
+    "specHash": "a39000b9692f58ff15838668ac5dd00ecfb77301b0a1c2fa793556544b5a5910",
+    "behaviorValidation": {
+      "status": "failed",
+      "diagnostics": [
+        "tests/generated/kan-81/kan-81.spec.ts:184:23: arguments to locator() are not statically resolvable: page.locator(`#${ariaLabelledBy}`)",
+        "tests/generated/kan-81/kan-81.spec.ts:16:22: locator matched no discovered or live control: page.getByRole('dialog', { name: 'Session Notice' })",
+        "tests/generated/kan-81/kan-81.spec.ts:57:22: locator matched no discovered or live control: page.getByRole('dialog', { name: 'Unsaved Changes' })",
+        "tests/generated/kan-81/kan-81.spec.ts:74:22: locator matched no discovered or live control: page.getByRole('dialog', { name: 'Confirm Action' })",
+        "tests/generated/kan-81/kan-81.spec.ts:96:22: locator matched no discovered or live control: page.getByRole('dialog', { name: 'Delete Account' })",
+        "tests/generated/kan-81/kan-81.spec.ts:111:22: locator matched no discovered or live control: page.getByRole('dialog', { name: 'Backdrop Dialog' })",
+        "tests/generated/kan-81/kan-81.spec.ts:137:22: locator matched no discovered or live control: page.getByRole('dialog', { name: 'Keyboard Dialog' })",
+        "tests/generated/kan-81/kan-81.spec.ts:158:22: locator matched no discovered or live control: page.getByRole('dialog', { name: 'Notification' })",
+        "tests/generated/kan-81/kan-81.spec.ts:218:22: locator matched no discovered or live control: page.locator('[data-notif-id=\"notif-2\"]').locator('..').locator('..').getByRole('dialog')",
+        "tests/generated/kan-81/kan-81.spec.ts:64:20: locator matched no discovered or live control: page.locator('#unsaved-result')",
+        "tests/generated/kan-81/kan-81.spec.ts:86:20: locator matched no discovered or live control: page.locator('#confirm-result')",
+        "tests/generated/kan-81/kan-81.spec.ts:101:20: locator matched no discovered or live control: page.locator('#delete-result')",
+        "tests/generated/kan-81/kan-81.spec.ts:148:20: locator matched no discovered or live control: page.locator('#keyboard-result')",
+        "tests/generated/kan-81/kan-81.spec.ts:245:32: locator matched no discovered or live control: page.locator('#scenario-result')"
+      ],
+      "checkedLocators": 14,
+      "specHash": "a39000b9692f58ff15838668ac5dd00ecfb77301b0a1c2fa793556544b5a5910",
+      "discoveryHash": "955a6d7d40e4fcc8c4732c94725529f311ff98fafb02ee0ee8389faf99aeb16d",
+      "updatedAt": "2026-11-28T09:58:17.768Z"
+    }
+  }
+}

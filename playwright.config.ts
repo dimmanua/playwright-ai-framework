@@ -7,7 +7,12 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
   workers: process.env.CI ? 1 : undefined,
-  reporter: 'html',
+  reporter: process.env.QA_FACTORY_PLAYWRIGHT_JSON_REPORT
+    ? [
+        ['html'],
+        ['json', { outputFile: process.env.QA_FACTORY_PLAYWRIGHT_JSON_REPORT }],
+      ]
+    : 'html',
   use: {
     baseURL: 'https://qaplayground.com',
     screenshot: 'only-on-failure',

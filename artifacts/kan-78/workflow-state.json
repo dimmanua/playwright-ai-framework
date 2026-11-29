@@ -1,9 +1,9 @@
 {
-  "version": 6,
+  "version": 10,
   "issueKey": "KAN-78",
   "executionId": "e9145d30-251f-44bc-809a-5d7c651453a4",
   "createdAt": "2026-11-28T08:41:44.640Z",
-  "updatedAt": "2026-11-28T08:54:06.668Z",
+  "updatedAt": "2026-11-28T11:08:39.150Z",
   "stages": {
     "PREPARATION": {
       "status": "completed",
@@ -15,9 +15,21 @@
       "updatedAt": "2026-11-28T08:49:39.637Z",
       "completedAt": "2026-11-28T08:49:39.637Z"
     },
+    "QA_APPROVAL_GATE": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T11:06:08.815Z"
+    },
+    "JIRA_TEST_CASE_SYNC": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T08:41:44.640Z"
+    },
     "QWEN_GENERATION": {
       "status": "pending",
       "updatedAt": "2026-11-28T08:41:44.640Z"
+    },
+    "GENERATED_CODE_REVIEW": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T11:06:08.815Z"
     },
     "GENERATED_CODE_VALIDATION": {
       "status": "pending",
@@ -33,9 +45,9 @@
       "updatedAt": "2026-11-28T08:49:40.113Z",
       "error": "Initial controlled Playwright assertion failed: expected 80, received 20."
     },
-    "JIRA_TEST_CASE_SYNC": {
+    "JIRA_TEST_CASE_RESULT_SYNC": {
       "status": "pending",
-      "updatedAt": "2026-11-28T08:41:44.640Z"
+      "updatedAt": "2026-11-28T11:06:08.815Z"
     },
     "JIRA_SCREENSHOT_SYNC": {
       "status": "pending",
@@ -75,6 +87,11 @@
     "JIRA_DONE_TRANSITION": {
       "status": "pending",
       "updatedAt": "2026-11-28T08:41:44.640Z"
+    },
+    "WORKFLOW_STATE_VALIDATION": {
+      "status": "failed",
+      "updatedAt": "2026-11-28T11:08:39.149Z",
+      "error": "Jira 404 /issue/KAN-78?fields=status: {\"errorMessages\":[\"Issue does not exist or you do not have permission to see it.\"],\"errors\":{}}"
     }
   },
   "data": {
@@ -112,6 +129,30 @@
         "resultFilename": "remediation-KAN-80-attempt-3.md",
         "lastFailureReason": "Playwright verification failed."
       }
+    },
+    "workflowStateValidation": {
+      "valid": false,
+      "findings": [
+        {
+          "code": "LIVE_JIRA_EVIDENCE_UNAVAILABLE",
+          "issueKey": "KAN-78",
+          "message": "Jira 404 /issue/KAN-78?fields=status: {\"errorMessages\":[\"Issue does not exist or you do not have permission to see it.\"],\"errors\":{}}"
+        }
+      ],
+      "checkedAt": "2026-11-28T11:08:39.149Z",
+      "evidence": {},
+      "reconciliation": {
+        "actions": [],
+        "detected": [
+          {
+            "code": "LIVE_JIRA_EVIDENCE_UNAVAILABLE",
+            "issueKey": "KAN-78",
+            "message": "Jira 404 /issue/KAN-78?fields=status: {\"errorMessages\":[\"Issue does not exist or you do not have permission to see it.\"],\"errors\":{}}"
+          }
+        ],
+        "reconciledAt": "2026-11-28T11:08:39.149Z"
+      },
+      "updatedAt": "2026-11-28T11:08:39.149Z"
     }
   }
 }

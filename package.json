@@ -9,7 +9,8 @@
                     "jira:run":  "npx.cmd ts-node agent/jira-pipeline.ts",
                     "jira:watch":  "npx.cmd ts-node agent/jira-pipeline.ts --watch",
                     "jira:prepare":  "npx.cmd ts-node agent/jira-pipeline.ts --prepare",
-                    "jira:execute":  "npx.cmd ts-node agent/jira-pipeline.ts --execute"
+                    "jira:execute":  "npx.cmd ts-node agent/jira-pipeline.ts --execute",
+                    "jira:retire":  "npx.cmd ts-node agent/retire-workflow.ts"
                 },
     "keywords":  [
 

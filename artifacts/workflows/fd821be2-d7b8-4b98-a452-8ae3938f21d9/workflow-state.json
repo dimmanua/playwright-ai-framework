@@ -1,0 +1,648 @@
+{
+  "version": 10,
+  "issueKey": "KAN-83",
+  "executionId": "fd821be2-d7b8-4b98-a452-8ae3938f21d9",
+  "createdAt": "2026-11-28T15:30:17.031Z",
+  "updatedAt": "2026-11-28T17:10:13.348Z",
+  "stages": {
+    "PREPARATION": {
+      "status": "completed",
+      "startedAt": "2026-11-28T15:48:27.011Z",
+      "completedAt": "2026-11-28T15:48:38.534Z",
+      "updatedAt": "2026-11-28T15:48:38.534Z"
+    },
+    "TEST_CASES": {
+      "status": "completed",
+      "startedAt": "2026-11-28T16:08:31.921Z",
+      "completedAt": "2026-11-28T16:11:23.130Z",
+      "updatedAt": "2026-11-28T16:11:23.130Z"
+    },
+    "JIRA_TEST_CASE_SYNC": {
+      "status": "completed",
+      "startedAt": "2026-11-28T16:15:32.364Z",
+      "completedAt": "2026-11-28T16:15:53.319Z",
+      "updatedAt": "2026-11-28T16:15:53.319Z"
+    },
+    "QA_APPROVAL_GATE": {
+      "status": "completed",
+      "startedAt": "2026-11-28T16:15:53.322Z",
+      "completedAt": "2026-11-28T16:17:41.481Z",
+      "updatedAt": "2026-11-28T16:17:41.481Z"
+    },
+    "QWEN_GENERATION": {
+      "status": "failed",
+      "startedAt": "2026-11-28T16:17:49.847Z",
+      "updatedAt": "2026-11-28T16:33:28.956Z",
+      "error": "[VALIDATION] Generated Playwright code failed validation after 3/3 Qwen attempts. No Playwright tests were run. Qwen invocation failed: 🟢 [QWEN-35B | PLAYWRIGHT ENGINEER] Starting task: artifacts\\kan-83\\tasks\\QA-001-validation-retry.md\n🔌 Model: qwen3.6:35b-a3b-coding-mtp-q4_K_M (Ollama local)\n\n📐 Prompt budget: ~5342/20768 input tokens; context: 13351 chars.\n\nnpm notice run playwright-ai-framework@1.0.0 npx\nnpm notice run ^\"ts-node^\" agent/ask-qwen.ts --task artifacts\\kan-83\\tasks\\QA-001-validation-retry.md --context artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts --summary artifacts\\kan-83\\reviews\\qwen-summary.md\n❌ Failed to communicate with Ollama. Ensure Ollama is running on localhost:11434.\nQwen reached the configured output token limit before completing the file.\n\nCommand failed: npx.cmd ts-node agent/ask-qwen.ts --task \"artifacts\\kan-83\\tasks\\QA-001-validation-retry.md\" --context \"artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts\" --summary \"artifacts\\kan-83\\reviews\\qwen-summary.md\"\nnpm notice run playwright-ai-framework@1.0.0 npx\nnpm notice run ^\"ts-node^\" agent/ask-qwen.ts --task artifacts\\kan-83\\tasks\\QA-001-validation-retry.md --context artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts --summary artifacts\\kan-83\\reviews\\qwen-summary.md\n❌ Failed to communicate with Ollama. Ensure Ollama is running on localhost:11434.\nQwen reached the configured output token limit before completing the file."
+    },
+    "GENERATED_CODE_REVIEW": {
+      "status": "failed",
+      "updatedAt": "2026-11-28T16:20:35.855Z",
+      "startedAt": "2026-11-28T16:20:35.817Z",
+      "error": "assertions: Test contains no expect assertion. | assertions: Test contains no expect assertion. | assertions: Test contains no expect assertion. | assertions: Test contains no expect assertion. | assertions: Test contains no expect assertion. | assertions: Test contains no expect assertion. | assertions: Test contains no expect assertion. | assertions: Test contains no expect assertion. | assertions: Test contains no expect assertion. | anti_patterns: Do not skip or mark an approved Test Case as fixme."
+    },
+    "GENERATED_CODE_VALIDATION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T16:15:53.320Z"
+    },
+    "BEHAVIOR_VALIDATION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T16:15:53.320Z"
+    },
+    "PLAYWRIGHT_EXECUTION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T16:15:53.320Z"
+    },
+    "JIRA_TEST_CASE_RESULT_SYNC": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T16:15:53.320Z"
+    },
+    "JIRA_SCREENSHOT_SYNC": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T16:15:53.320Z"
+    },
+    "JIRA_COMMENT_SYNC": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T16:15:53.320Z"
+    },
+    "QA_REVIEW": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T16:15:53.320Z"
+    },
+    "REMEDIATION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T16:15:53.320Z"
+    },
+    "REMEDIATION_EXECUTION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T16:15:53.320Z"
+    },
+    "REMEDIATION_VERIFICATION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T16:15:53.320Z"
+    },
+    "REMEDIATION_ESCALATED": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T16:15:53.320Z"
+    },
+    "JIRA_DONE_TRANSITION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T16:15:53.320Z"
+    },
+    "WORKFLOW_STATE_VALIDATION": {
+      "status": "pending",
+      "updatedAt": "2026-11-28T16:15:53.320Z"
+    }
+  },
+  "data": {
+    "activeJiraStory": {
+      "id": "10092",
+      "key": "KAN-83",
+      "summary": "[validation] E2E Autonomous Workflow Validation",
+      "status": "In Progress"
+    },
+    "testCaseLifecycle": {
+      "version": 1,
+      "module": "kan-83",
+      "updatedAt": "2026-11-28T16:33:28.973Z",
+      "cases": {
+        "TC-001": {
+          "testCaseId": "TC-001",
+          "title": "Positive - Select radio button in 'plan' group",
+          "module": "kan-83",
+          "requirementMapping": [
+            "Handle Radio Buttons and Checkboxes - Radio Groups"
+          ],
+          "automationStatus": "BLOCKED",
+          "updatedAt": "2026-11-28T16:33:28.973Z",
+          "jiraIssueKey": "KAN-84",
+          "jiraMetadataHash": "d7a9fa6a4bf7568cd4ba25917e568f0c6a485be65fcecfbc2f67ff4e91136cc8",
+          "blockedReason": "Qwen generation did not complete: [VALIDATION] Generated Playwright code failed validation after 3/3 Qwen attempts. No Playwright tests were run. Qwen invocation failed: 🟢 [QWEN-35B | PLAYWRIGHT ENGINEER] Starting task: artifacts\\kan-83\\tasks\\QA-001-validation-retry.md\n🔌 Model: qwen3.6:35b-a3b-coding-mtp-q4_K_M (Ollama local)\n\n📐 Prompt budget: ~5342/20768 input tokens; context: 13351 chars.\n\nnpm notice run playwright-ai-framework@1.0.0 npx\nnpm notice run ^\"ts-node^\" agent/ask-qwen.ts --task artifacts\\kan-83\\tasks\\QA-001-validation-retry.md --context artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts --summary artifacts\\kan-83\\reviews\\qwen-summary.md\n❌ Failed to communicate with Ollama. Ensure Ollama is running on localhost:11434.\nQwen reached the configured output token limit before completing the file.\n\nCommand failed: npx.cmd ts-node agent/ask-qwen.ts --task \"artifacts\\kan-83\\tasks\\QA-001-validation-retry.md\" --context \"artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts\" --summary \"artifacts\\kan-83\\reviews\\qwen-summary.md\"\nnpm notice run playwright-ai-framework@1.0.0 npx\nnpm notice run ^\"ts-node^\" agent/ask-qwen.ts --task artifacts\\kan-83\\tasks\\QA-001-validation-retry.md --context artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts --summary artifacts\\kan-83\\reviews\\qwen-summary.md\n❌ Failed to communicate with Ollama. Ensure Ollama is running on localhost:11434.\nQwen reached the configured output token limit before completing the file."
+        },
+        "TC-002": {
+          "testCaseId": "TC-002",
+          "title": "Positive - Select multiple checkboxes in 'skills' group",
+          "module": "kan-83",
+          "requirementMapping": [
+            "Handle Radio Buttons and Checkboxes - Check / Uncheck"
+          ],
+          "automationStatus": "BLOCKED",
+          "updatedAt": "2026-11-28T16:33:28.973Z",
+          "jiraIssueKey": "KAN-85",
+          "jiraMetadataHash": "68af1d7f1ed26c898709fb1b45b7151607f02c119c9446245285c344f1cb29c3",
+          "blockedReason": "Qwen generation did not complete: [VALIDATION] Generated Playwright code failed validation after 3/3 Qwen attempts. No Playwright tests were run. Qwen invocation failed: 🟢 [QWEN-35B | PLAYWRIGHT ENGINEER] Starting task: artifacts\\kan-83\\tasks\\QA-001-validation-retry.md\n🔌 Model: qwen3.6:35b-a3b-coding-mtp-q4_K_M (Ollama local)\n\n📐 Prompt budget: ~5342/20768 input tokens; context: 13351 chars.\n\nnpm notice run playwright-ai-framework@1.0.0 npx\nnpm notice run ^\"ts-node^\" agent/ask-qwen.ts --task artifacts\\kan-83\\tasks\\QA-001-validation-retry.md --context artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts --summary artifacts\\kan-83\\reviews\\qwen-summary.md\n❌ Failed to communicate with Ollama. Ensure Ollama is running on localhost:11434.\nQwen reached the configured output token limit before completing the file.\n\nCommand failed: npx.cmd ts-node agent/ask-qwen.ts --task \"artifacts\\kan-83\\tasks\\QA-001-validation-retry.md\" --context \"artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts\" --summary \"artifacts\\kan-83\\reviews\\qwen-summary.md\"\nnpm notice run playwright-ai-framework@1.0.0 npx\nnpm notice run ^\"ts-node^\" agent/ask-qwen.ts --task artifacts\\kan-83\\tasks\\QA-001-validation-retry.md --context artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts --summary artifacts\\kan-83\\reviews\\qwen-summary.md\n❌ Failed to communicate with Ollama. Ensure Ollama is running on localhost:11434.\nQwen reached the configured output token limit before completing the file."
+        },
+        "TC-003": {
+          "testCaseId": "TC-003",
+          "title": "Negative - Attempt to interact with disabled checkbox",
+          "module": "kan-83",
+          "requirementMapping": [
+            "Handle Radio Buttons and Checkboxes - Disabled Controls"
+          ],
+          "automationStatus": "BLOCKED",
+          "updatedAt": "2026-11-28T16:33:28.973Z",
+          "jiraIssueKey": "KAN-86",
+          "jiraMetadataHash": "e089d1f30162a74163611b2bbb9c4bd5511d09d6283f4eb96a50cab249cf423e",
+          "blockedReason": "Qwen generation did not complete: [VALIDATION] Generated Playwright code failed validation after 3/3 Qwen attempts. No Playwright tests were run. Qwen invocation failed: 🟢 [QWEN-35B | PLAYWRIGHT ENGINEER] Starting task: artifacts\\kan-83\\tasks\\QA-001-validation-retry.md\n🔌 Model: qwen3.6:35b-a3b-coding-mtp-q4_K_M (Ollama local)\n\n📐 Prompt budget: ~5342/20768 input tokens; context: 13351 chars.\n\nnpm notice run playwright-ai-framework@1.0.0 npx\nnpm notice run ^\"ts-node^\" agent/ask-qwen.ts --task artifacts\\kan-83\\tasks\\QA-001-validation-retry.md --context artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts --summary artifacts\\kan-83\\reviews\\qwen-summary.md\n❌ Failed to communicate with Ollama. Ensure Ollama is running on localhost:11434.\nQwen reached the configured output token limit before completing the file.\n\nCommand failed: npx.cmd ts-node agent/ask-qwen.ts --task \"artifacts\\kan-83\\tasks\\QA-001-validation-retry.md\" --context \"artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts\" --summary \"artifacts\\kan-83\\reviews\\qwen-summary.md\"\nnpm notice run playwright-ai-framework@1.0.0 npx\nnpm notice run ^\"ts-node^\" agent/ask-qwen.ts --task artifacts\\kan-83\\tasks\\QA-001-validation-retry.md --context artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts --summary artifacts\\kan-83\\reviews\\qwen-summary.md\n❌ Failed to communicate with Ollama. Ensure Ollama is running on localhost:11434.\nQwen reached the configured output token limit before completing the file."
+        },
+        "TC-004": {
+          "testCaseId": "TC-004",
+          "title": "Boundary - Assert radio group mutual exclusivity",
+          "module": "kan-83",
+          "requirementMapping": [
+            "Handle Radio Buttons and Checkboxes - Radio Groups"
+          ],
+          "automationStatus": "BLOCKED",
+          "updatedAt": "2026-11-28T16:33:28.973Z",
+          "jiraIssueKey": "KAN-87",
+          "jiraMetadataHash": "44db2a2f55474d5f369a98e8d5f96cde2c17f4c6343a7d87669d73d426c242dc",
+          "blockedReason": "Qwen generation did not complete: [VALIDATION] Generated Playwright code failed validation after 3/3 Qwen attempts. No Playwright tests were run. Qwen invocation failed: 🟢 [QWEN-35B | PLAYWRIGHT ENGINEER] Starting task: artifacts\\kan-83\\tasks\\QA-001-validation-retry.md\n🔌 Model: qwen3.6:35b-a3b-coding-mtp-q4_K_M (Ollama local)\n\n📐 Prompt budget: ~5342/20768 input tokens; context: 13351 chars.\n\nnpm notice run playwright-ai-framework@1.0.0 npx\nnpm notice run ^\"ts-node^\" agent/ask-qwen.ts --task artifacts\\kan-83\\tasks\\QA-001-validation-retry.md --context artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts --summary artifacts\\kan-83\\reviews\\qwen-summary.md\n❌ Failed to communicate with Ollama. Ensure Ollama is running on localhost:11434.\nQwen reached the configured output token limit before completing the file.\n\nCommand failed: npx.cmd ts-node agent/ask-qwen.ts --task \"artifacts\\kan-83\\tasks\\QA-001-validation-retry.md\" --context \"artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts\" --summary \"artifacts\\kan-83\\reviews\\qwen-summary.md\"\nnpm notice run playwright-ai-framework@1.0.0 npx\nnpm notice run ^\"ts-node^\" agent/ask-qwen.ts --task artifacts\\kan-83\\tasks\\QA-001-validation-retry.md --context artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts --summary artifacts\\kan-83\\reviews\\qwen-summary.md\n❌ Failed to communicate with Ollama. Ensure Ollama is running on localhost:11434.\nQwen reached the configured output token limit before completing the file."
+        },
+        "TC-005": {
+          "testCaseId": "TC-005",
+          "title": "Accessibility - Verify label association for 'accept_terms'",
+          "module": "kan-83",
+          "requirementMapping": [
+            "Handle Radio Buttons and Checkboxes - Assert State / Accessibility"
+          ],
+          "automationStatus": "BLOCKED",
+          "updatedAt": "2026-11-28T16:33:28.973Z",
+          "jiraIssueKey": "KAN-88",
+          "jiraMetadataHash": "9d918511d6b5a48c0d6e61b84bb31d34da56655c9260e338f96a90f98f086f9c",
+          "blockedReason": "Qwen generation did not complete: [VALIDATION] Generated Playwright code failed validation after 3/3 Qwen attempts. No Playwright tests were run. Qwen invocation failed: 🟢 [QWEN-35B | PLAYWRIGHT ENGINEER] Starting task: artifacts\\kan-83\\tasks\\QA-001-validation-retry.md\n🔌 Model: qwen3.6:35b-a3b-coding-mtp-q4_K_M (Ollama local)\n\n📐 Prompt budget: ~5342/20768 input tokens; context: 13351 chars.\n\nnpm notice run playwright-ai-framework@1.0.0 npx\nnpm notice run ^\"ts-node^\" agent/ask-qwen.ts --task artifacts\\kan-83\\tasks\\QA-001-validation-retry.md --context artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts --summary artifacts\\kan-83\\reviews\\qwen-summary.md\n❌ Failed to communicate with Ollama. Ensure Ollama is running on localhost:11434.\nQwen reached the configured output token limit before completing the file.\n\nCommand failed: npx.cmd ts-node agent/ask-qwen.ts --task \"artifacts\\kan-83\\tasks\\QA-001-validation-retry.md\" --context \"artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts\" --summary \"artifacts\\kan-83\\reviews\\qwen-summary.md\"\nnpm notice run playwright-ai-framework@1.0.0 npx\nnpm notice run ^\"ts-node^\" agent/ask-qwen.ts --task artifacts\\kan-83\\tasks\\QA-001-validation-retry.md --context artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts --summary artifacts\\kan-83\\reviews\\qwen-summary.md\n❌ Failed to communicate with Ollama. Ensure Ollama is running on localhost:11434.\nQwen reached the configured output token limit before completing the file."
+        },
+        "TC-006": {
+          "testCaseId": "TC-006",
+          "title": "Negative - Attempt to select disabled radio group",
+          "module": "kan-83",
+          "requirementMapping": [
+            "Handle Radio Buttons and Checkboxes - Disabled Controls"
+          ],
+          "automationStatus": "BLOCKED",
+          "updatedAt": "2026-11-28T16:33:28.973Z",
+          "jiraIssueKey": "KAN-89",
+          "jiraMetadataHash": "848b57885007f2b4fe7e63691f627dafee21d40e29dde8061b665b3aac868851",
+          "blockedReason": "Qwen generation did not complete: [VALIDATION] Generated Playwright code failed validation after 3/3 Qwen attempts. No Playwright tests were run. Qwen invocation failed: 🟢 [QWEN-35B | PLAYWRIGHT ENGINEER] Starting task: artifacts\\kan-83\\tasks\\QA-001-validation-retry.md\n🔌 Model: qwen3.6:35b-a3b-coding-mtp-q4_K_M (Ollama local)\n\n📐 Prompt budget: ~5342/20768 input tokens; context: 13351 chars.\n\nnpm notice run playwright-ai-framework@1.0.0 npx\nnpm notice run ^\"ts-node^\" agent/ask-qwen.ts --task artifacts\\kan-83\\tasks\\QA-001-validation-retry.md --context artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts --summary artifacts\\kan-83\\reviews\\qwen-summary.md\n❌ Failed to communicate with Ollama. Ensure Ollama is running on localhost:11434.\nQwen reached the configured output token limit before completing the file.\n\nCommand failed: npx.cmd ts-node agent/ask-qwen.ts --task \"artifacts\\kan-83\\tasks\\QA-001-validation-retry.md\" --context \"artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts\" --summary \"artifacts\\kan-83\\reviews\\qwen-summary.md\"\nnpm notice run playwright-ai-framework@1.0.0 npx\nnpm notice run ^\"ts-node^\" agent/ask-qwen.ts --task artifacts\\kan-83\\tasks\\QA-001-validation-retry.md --context artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts --summary artifacts\\kan-83\\reviews\\qwen-summary.md\n❌ Failed to communicate with Ollama. Ensure Ollama is running on localhost:11434.\nQwen reached the configured output token limit before completing the file."
+        },
+        "TC-007": {
+          "testCaseId": "TC-007",
+          "title": "Validate Story ownership acquired",
+          "module": "kan-83",
+          "requirementMapping": [
+            "Primary Goal - Story ownership acquired"
+          ],
+          "automationStatus": "BLOCKED",
+          "updatedAt": "2026-11-28T16:33:28.973Z",
+          "jiraIssueKey": "KAN-90",
+          "jiraMetadataHash": "da140ec6dccdc37430974253bf3424c7f871dcc04b318ad624b95720dff9f765",
+          "blockedReason": "Qwen generation did not complete: [VALIDATION] Generated Playwright code failed validation after 3/3 Qwen attempts. No Playwright tests were run. Qwen invocation failed: 🟢 [QWEN-35B | PLAYWRIGHT ENGINEER] Starting task: artifacts\\kan-83\\tasks\\QA-001-validation-retry.md\n🔌 Model: qwen3.6:35b-a3b-coding-mtp-q4_K_M (Ollama local)\n\n📐 Prompt budget: ~5342/20768 input tokens; context: 13351 chars.\n\nnpm notice run playwright-ai-framework@1.0.0 npx\nnpm notice run ^\"ts-node^\" agent/ask-qwen.ts --task artifacts\\kan-83\\tasks\\QA-001-validation-retry.md --context artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts --summary artifacts\\kan-83\\reviews\\qwen-summary.md\n❌ Failed to communicate with Ollama. Ensure Ollama is running on localhost:11434.\nQwen reached the configured output token limit before completing the file.\n\nCommand failed: npx.cmd ts-node agent/ask-qwen.ts --task \"artifacts\\kan-83\\tasks\\QA-001-validation-retry.md\" --context \"artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts\" --summary \"artifacts\\kan-83\\reviews\\qwen-summary.md\"\nnpm notice run playwright-ai-framework@1.0.0 npx\nnpm notice run ^\"ts-node^\" agent/ask-qwen.ts --task artifacts\\kan-83\\tasks\\QA-001-validation-retry.md --context artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts --summary artifacts\\kan-83\\reviews\\qwen-summary.md\n❌ Failed to communicate with Ollama. Ensure Ollama is running on localhost:11434.\nQwen reached the configured output token limit before completing the file."
+        },
+        "TC-008": {
+          "testCaseId": "TC-008",
+          "title": "Validate Test cases generated and attached",
+          "module": "kan-83",
+          "requirementMapping": [
+            "Primary Goal - Test cases generated"
+          ],
+          "automationStatus": "BLOCKED",
+          "updatedAt": "2026-11-28T16:33:28.973Z",
+          "jiraIssueKey": "KAN-91",
+          "jiraMetadataHash": "dbd970d81710c00ab84a60be8a41cfecc879d5e3bd69881dd58cf7af29becd09",
+          "blockedReason": "Qwen generation did not complete: [VALIDATION] Generated Playwright code failed validation after 3/3 Qwen attempts. No Playwright tests were run. Qwen invocation failed: 🟢 [QWEN-35B | PLAYWRIGHT ENGINEER] Starting task: artifacts\\kan-83\\tasks\\QA-001-validation-retry.md\n🔌 Model: qwen3.6:35b-a3b-coding-mtp-q4_K_M (Ollama local)\n\n📐 Prompt budget: ~5342/20768 input tokens; context: 13351 chars.\n\nnpm notice run playwright-ai-framework@1.0.0 npx\nnpm notice run ^\"ts-node^\" agent/ask-qwen.ts --task artifacts\\kan-83\\tasks\\QA-001-validation-retry.md --context artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts --summary artifacts\\kan-83\\reviews\\qwen-summary.md\n❌ Failed to communicate with Ollama. Ensure Ollama is running on localhost:11434.\nQwen reached the configured output token limit before completing the file.\n\nCommand failed: npx.cmd ts-node agent/ask-qwen.ts --task \"artifacts\\kan-83\\tasks\\QA-001-validation-retry.md\" --context \"artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts\" --summary \"artifacts\\kan-83\\reviews\\qwen-summary.md\"\nnpm notice run playwright-ai-framework@1.0.0 npx\nnpm notice run ^\"ts-node^\" agent/ask-qwen.ts --task artifacts\\kan-83\\tasks\\QA-001-validation-retry.md --context artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts --summary artifacts\\kan-83\\reviews\\qwen-summary.md\n❌ Failed to communicate with Ollama. Ensure Ollama is running on localhost:11434.\nQwen reached the configured output token limit before completing the file."
+        },
+        "TC-009": {
+          "testCaseId": "TC-009",
+          "title": "Validate QA Approval completed",
+          "module": "kan-83",
+          "requirementMapping": [
+            "Primary Goal - QA Approval completed"
+          ],
+          "automationStatus": "BLOCKED",
+          "updatedAt": "2026-11-28T16:33:28.973Z",
+          "jiraIssueKey": "KAN-92",
+          "jiraMetadataHash": "145fb7ca718f921b53493354cfc8e678d178f5794d16b88ecef2fe229126ff91",
+          "blockedReason": "Qwen generation did not complete: [VALIDATION] Generated Playwright code failed validation after 3/3 Qwen attempts. No Playwright tests were run. Qwen invocation failed: 🟢 [QWEN-35B | PLAYWRIGHT ENGINEER] Starting task: artifacts\\kan-83\\tasks\\QA-001-validation-retry.md\n🔌 Model: qwen3.6:35b-a3b-coding-mtp-q4_K_M (Ollama local)\n\n📐 Prompt budget: ~5342/20768 input tokens; context: 13351 chars.\n\nnpm notice run playwright-ai-framework@1.0.0 npx\nnpm notice run ^\"ts-node^\" agent/ask-qwen.ts --task artifacts\\kan-83\\tasks\\QA-001-validation-retry.md --context artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts --summary artifacts\\kan-83\\reviews\\qwen-summary.md\n❌ Failed to communicate with Ollama. Ensure Ollama is running on localhost:11434.\nQwen reached the configured output token limit before completing the file.\n\nCommand failed: npx.cmd ts-node agent/ask-qwen.ts --task \"artifacts\\kan-83\\tasks\\QA-001-validation-retry.md\" --context \"artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts\" --summary \"artifacts\\kan-83\\reviews\\qwen-summary.md\"\nnpm notice run playwright-ai-framework@1.0.0 npx\nnpm notice run ^\"ts-node^\" agent/ask-qwen.ts --task artifacts\\kan-83\\tasks\\QA-001-validation-retry.md --context artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts --summary artifacts\\kan-83\\reviews\\qwen-summary.md\n❌ Failed to communicate with Ollama. Ensure Ollama is running on localhost:11434.\nQwen reached the configured output token limit before completing the file."
+        },
+        "TC-010": {
+          "testCaseId": "TC-010",
+          "title": "Validate Playwright code generated and linked",
+          "module": "kan-83",
+          "requirementMapping": [
+            "Primary Goal - Playwright code generated"
+          ],
+          "automationStatus": "BLOCKED",
+          "updatedAt": "2026-11-28T16:33:28.973Z",
+          "jiraIssueKey": "KAN-93",
+          "jiraMetadataHash": "21369173fe947828fd7ac7bb02e9083a803e332547a1df36a380b40d31a53aaa",
+          "blockedReason": "Qwen generation did not complete: [VALIDATION] Generated Playwright code failed validation after 3/3 Qwen attempts. No Playwright tests were run. Qwen invocation failed: 🟢 [QWEN-35B | PLAYWRIGHT ENGINEER] Starting task: artifacts\\kan-83\\tasks\\QA-001-validation-retry.md\n🔌 Model: qwen3.6:35b-a3b-coding-mtp-q4_K_M (Ollama local)\n\n📐 Prompt budget: ~5342/20768 input tokens; context: 13351 chars.\n\nnpm notice run playwright-ai-framework@1.0.0 npx\nnpm notice run ^\"ts-node^\" agent/ask-qwen.ts --task artifacts\\kan-83\\tasks\\QA-001-validation-retry.md --context artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts --summary artifacts\\kan-83\\reviews\\qwen-summary.md\n❌ Failed to communicate with Ollama. Ensure Ollama is running on localhost:11434.\nQwen reached the configured output token limit before completing the file.\n\nCommand failed: npx.cmd ts-node agent/ask-qwen.ts --task \"artifacts\\kan-83\\tasks\\QA-001-validation-retry.md\" --context \"artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts\" --summary \"artifacts\\kan-83\\reviews\\qwen-summary.md\"\nnpm notice run playwright-ai-framework@1.0.0 npx\nnpm notice run ^\"ts-node^\" agent/ask-qwen.ts --task artifacts\\kan-83\\tasks\\QA-001-validation-retry.md --context artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts --summary artifacts\\kan-83\\reviews\\qwen-summary.md\n❌ Failed to communicate with Ollama. Ensure Ollama is running on localhost:11434.\nQwen reached the configured output token limit before completing the file."
+        },
+        "TC-011": {
+          "testCaseId": "TC-011",
+          "title": "Validate Validation gates passed",
+          "module": "kan-83",
+          "requirementMapping": [
+            "Primary Goal - Validation gates passed"
+          ],
+          "automationStatus": "BLOCKED",
+          "updatedAt": "2026-11-28T16:33:28.973Z",
+          "jiraIssueKey": "KAN-94",
+          "jiraMetadataHash": "45a3c013b29fa8e4763b3d951c6cd261f0a2fe03aa4ce9a1fe559f120ffeb520",
+          "blockedReason": "Qwen generation did not complete: [VALIDATION] Generated Playwright code failed validation after 3/3 Qwen attempts. No Playwright tests were run. Qwen invocation failed: 🟢 [QWEN-35B | PLAYWRIGHT ENGINEER] Starting task: artifacts\\kan-83\\tasks\\QA-001-validation-retry.md\n🔌 Model: qwen3.6:35b-a3b-coding-mtp-q4_K_M (Ollama local)\n\n📐 Prompt budget: ~5342/20768 input tokens; context: 13351 chars.\n\nnpm notice run playwright-ai-framework@1.0.0 npx\nnpm notice run ^\"ts-node^\" agent/ask-qwen.ts --task artifacts\\kan-83\\tasks\\QA-001-validation-retry.md --context artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts --summary artifacts\\kan-83\\reviews\\qwen-summary.md\n❌ Failed to communicate with Ollama. Ensure Ollama is running on localhost:11434.\nQwen reached the configured output token limit before completing the file.\n\nCommand failed: npx.cmd ts-node agent/ask-qwen.ts --task \"artifacts\\kan-83\\tasks\\QA-001-validation-retry.md\" --context \"artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts\" --summary \"artifacts\\kan-83\\reviews\\qwen-summary.md\"\nnpm notice run playwright-ai-framework@1.0.0 npx\nnpm notice run ^\"ts-node^\" agent/ask-qwen.ts --task artifacts\\kan-83\\tasks\\QA-001-validation-retry.md --context artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts --summary artifacts\\kan-83\\reviews\\qwen-summary.md\n❌ Failed to communicate with Ollama. Ensure Ollama is running on localhost:11434.\nQwen reached the configured output token limit before completing the file."
+        },
+        "TC-012": {
+          "testCaseId": "TC-012",
+          "title": "Validate Playwright executed successfully",
+          "module": "kan-83",
+          "requirementMapping": [
+            "Primary Goal - Playwright executed"
+          ],
+          "automationStatus": "BLOCKED",
+          "updatedAt": "2026-11-28T16:33:28.973Z",
+          "jiraIssueKey": "KAN-95",
+          "jiraMetadataHash": "15471d8d17704a942838d22cdb13182617c4045333eb8764e2b79683d5636b04",
+          "blockedReason": "Qwen generation did not complete: [VALIDATION] Generated Playwright code failed validation after 3/3 Qwen attempts. No Playwright tests were run. Qwen invocation failed: 🟢 [QWEN-35B | PLAYWRIGHT ENGINEER] Starting task: artifacts\\kan-83\\tasks\\QA-001-validation-retry.md\n🔌 Model: qwen3.6:35b-a3b-coding-mtp-q4_K_M (Ollama local)\n\n📐 Prompt budget: ~5342/20768 input tokens; context: 13351 chars.\n\nnpm notice run playwright-ai-framework@1.0.0 npx\nnpm notice run ^\"ts-node^\" agent/ask-qwen.ts --task artifacts\\kan-83\\tasks\\QA-001-validation-retry.md --context artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts --summary artifacts\\kan-83\\reviews\\qwen-summary.md\n❌ Failed to communicate with Ollama. Ensure Ollama is running on localhost:11434.\nQwen reached the configured output token limit before completing the file.\n\nCommand failed: npx.cmd ts-node agent/ask-qwen.ts --task \"artifacts\\kan-83\\tasks\\QA-001-validation-retry.md\" --context \"artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts\" --summary \"artifacts\\kan-83\\reviews\\qwen-summary.md\"\nnpm notice run playwright-ai-framework@1.0.0 npx\nnpm notice run ^\"ts-node^\" agent/ask-qwen.ts --task artifacts\\kan-83\\tasks\\QA-001-validation-retry.md --context artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts --summary artifacts\\kan-83\\reviews\\qwen-summary.md\n❌ Failed to communicate with Ollama. Ensure Ollama is running on localhost:11434.\nQwen reached the configured output token limit before completing the file."
+        },
+        "TC-013": {
+          "testCaseId": "TC-013",
+          "title": "Validate QA Review synchronized",
+          "module": "kan-83",
+          "requirementMapping": [
+            "Primary Goal - QA Review synchronized"
+          ],
+          "automationStatus": "BLOCKED",
+          "updatedAt": "2026-11-28T16:33:28.973Z",
+          "jiraIssueKey": "KAN-96",
+          "jiraMetadataHash": "0f4ea3ecd36c040e0a3448eee68b9128881d2617322ed0bdd01a2c5f621dc8c7",
+          "blockedReason": "Qwen generation did not complete: [VALIDATION] Generated Playwright code failed validation after 3/3 Qwen attempts. No Playwright tests were run. Qwen invocation failed: 🟢 [QWEN-35B | PLAYWRIGHT ENGINEER] Starting task: artifacts\\kan-83\\tasks\\QA-001-validation-retry.md\n🔌 Model: qwen3.6:35b-a3b-coding-mtp-q4_K_M (Ollama local)\n\n📐 Prompt budget: ~5342/20768 input tokens; context: 13351 chars.\n\nnpm notice run playwright-ai-framework@1.0.0 npx\nnpm notice run ^\"ts-node^\" agent/ask-qwen.ts --task artifacts\\kan-83\\tasks\\QA-001-validation-retry.md --context artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts --summary artifacts\\kan-83\\reviews\\qwen-summary.md\n❌ Failed to communicate with Ollama. Ensure Ollama is running on localhost:11434.\nQwen reached the configured output token limit before completing the file.\n\nCommand failed: npx.cmd ts-node agent/ask-qwen.ts --task \"artifacts\\kan-83\\tasks\\QA-001-validation-retry.md\" --context \"artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts\" --summary \"artifacts\\kan-83\\reviews\\qwen-summary.md\"\nnpm notice run playwright-ai-framework@1.0.0 npx\nnpm notice run ^\"ts-node^\" agent/ask-qwen.ts --task artifacts\\kan-83\\tasks\\QA-001-validation-retry.md --context artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts --summary artifacts\\kan-83\\reviews\\qwen-summary.md\n❌ Failed to communicate with Ollama. Ensure Ollama is running on localhost:11434.\nQwen reached the configured output token limit before completing the file."
+        },
+        "TC-014": {
+          "testCaseId": "TC-014",
+          "title": "Validate Jira synchronization completed",
+          "module": "kan-83",
+          "requirementMapping": [
+            "Primary Goal - Jira synchronization completed"
+          ],
+          "automationStatus": "BLOCKED",
+          "updatedAt": "2026-11-28T16:33:28.973Z",
+          "jiraIssueKey": "KAN-97",
+          "jiraMetadataHash": "d2f3943605d745c5fc99c23e44be524488f5645a67263e5f52c4b5f796e4e45f",
+          "blockedReason": "Qwen generation did not complete: [VALIDATION] Generated Playwright code failed validation after 3/3 Qwen attempts. No Playwright tests were run. Qwen invocation failed: 🟢 [QWEN-35B | PLAYWRIGHT ENGINEER] Starting task: artifacts\\kan-83\\tasks\\QA-001-validation-retry.md\n🔌 Model: qwen3.6:35b-a3b-coding-mtp-q4_K_M (Ollama local)\n\n📐 Prompt budget: ~5342/20768 input tokens; context: 13351 chars.\n\nnpm notice run playwright-ai-framework@1.0.0 npx\nnpm notice run ^\"ts-node^\" agent/ask-qwen.ts --task artifacts\\kan-83\\tasks\\QA-001-validation-retry.md --context artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts --summary artifacts\\kan-83\\reviews\\qwen-summary.md\n❌ Failed to communicate with Ollama. Ensure Ollama is running on localhost:11434.\nQwen reached the configured output token limit before completing the file.\n\nCommand failed: npx.cmd ts-node agent/ask-qwen.ts --task \"artifacts\\kan-83\\tasks\\QA-001-validation-retry.md\" --context \"artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts\" --summary \"artifacts\\kan-83\\reviews\\qwen-summary.md\"\nnpm notice run playwright-ai-framework@1.0.0 npx\nnpm notice run ^\"ts-node^\" agent/ask-qwen.ts --task artifacts\\kan-83\\tasks\\QA-001-validation-retry.md --context artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts --summary artifacts\\kan-83\\reviews\\qwen-summary.md\n❌ Failed to communicate with Ollama. Ensure Ollama is running on localhost:11434.\nQwen reached the configured output token limit before completing the file."
+        },
+        "TC-015": {
+          "testCaseId": "TC-015",
+          "title": "Validate Workflow state validated and Story transitioned to Done",
+          "module": "kan-83",
+          "requirementMapping": [
+            "Primary Goal - Workflow state validated",
+            "Story transitioned to Done"
+          ],
+          "automationStatus": "BLOCKED",
+          "updatedAt": "2026-11-28T16:33:28.973Z",
+          "jiraIssueKey": "KAN-98",
+          "jiraMetadataHash": "49d6bd48399d863741ca34210309588f83c9207a75d8f5d1929430f2e238a338",
+          "blockedReason": "Qwen generation did not complete: [VALIDATION] Generated Playwright code failed validation after 3/3 Qwen attempts. No Playwright tests were run. Qwen invocation failed: 🟢 [QWEN-35B | PLAYWRIGHT ENGINEER] Starting task: artifacts\\kan-83\\tasks\\QA-001-validation-retry.md\n🔌 Model: qwen3.6:35b-a3b-coding-mtp-q4_K_M (Ollama local)\n\n📐 Prompt budget: ~5342/20768 input tokens; context: 13351 chars.\n\nnpm notice run playwright-ai-framework@1.0.0 npx\nnpm notice run ^\"ts-node^\" agent/ask-qwen.ts --task artifacts\\kan-83\\tasks\\QA-001-validation-retry.md --context artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts --summary artifacts\\kan-83\\reviews\\qwen-summary.md\n❌ Failed to communicate with Ollama. Ensure Ollama is running on localhost:11434.\nQwen reached the configured output token limit before completing the file.\n\nCommand failed: npx.cmd ts-node agent/ask-qwen.ts --task \"artifacts\\kan-83\\tasks\\QA-001-validation-retry.md\" --context \"artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts\" --summary \"artifacts\\kan-83\\reviews\\qwen-summary.md\"\nnpm notice run playwright-ai-framework@1.0.0 npx\nnpm notice run ^\"ts-node^\" agent/ask-qwen.ts --task artifacts\\kan-83\\tasks\\QA-001-validation-retry.md --context artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts --summary artifacts\\kan-83\\reviews\\qwen-summary.md\n❌ Failed to communicate with Ollama. Ensure Ollama is running on localhost:11434.\nQwen reached the configured output token limit before completing the file."
+        }
+      }
+    },
+    "testCasesHash": "68dd380d1193d44b78a3345c572f5bb766669138f6fa66fea4a9a1b73a2b5f31",
+    "testCaseGeneration": {
+      "executionId": "fd821be2-d7b8-4b98-a452-8ae3938f21d9",
+      "generatedAt": "2026-11-28T16:11:23.123Z",
+      "model": "qwen3.6:35b-a3b-coding-mtp-q4_K_M",
+      "testCasesHash": "68dd380d1193d44b78a3345c572f5bb766669138f6fa66fea4a9a1b73a2b5f31",
+      "coverageHash": "f372795422152dd4ac75c9fb199461a84faa567e1c23faa7afb52781099dfba3",
+      "testCaseCount": 15,
+      "caseIds": [
+        "TC-001",
+        "TC-002",
+        "TC-003",
+        "TC-004",
+        "TC-005",
+        "TC-006",
+        "TC-007",
+        "TC-008",
+        "TC-009",
+        "TC-010",
+        "TC-011",
+        "TC-012",
+        "TC-013",
+        "TC-014",
+        "TC-015"
+      ],
+      "scenarioCount": 13,
+      "forensicEvidence": "C:\\Users\\dimman\\playwright-ai-framework\\artifacts\\workflows\\fd821be2-d7b8-4b98-a452-8ae3938f21d9\\forensics\\test-case-generation\\generation-1795882111924-17c86148-4543-4520-885a-b77a96c8fdd4.json",
+      "artifacts": {
+        "testCases": "artifacts/kan-83/test-cases/test-cases.md",
+        "coverageMatrix": "artifacts/kan-83/test-cases/coverage-matrix.md",
+        "validationReport": "artifacts/kan-83/reviews/test-case-validation.md"
+      }
+    },
+    "testCaseTraceability": {
+      "version": 1,
+      "updatedAt": "2026-11-28T16:17:41.761Z",
+      "mappings": [
+        {
+          "testCaseId": "TC-001",
+          "jiraIssueKey": "KAN-84"
+        },
+        {
+          "testCaseId": "TC-002",
+          "jiraIssueKey": "KAN-85"
+        },
+        {
+          "testCaseId": "TC-003",
+          "jiraIssueKey": "KAN-86"
+        },
+        {
+          "testCaseId": "TC-004",
+          "jiraIssueKey": "KAN-87"
+        },
+        {
+          "testCaseId": "TC-005",
+          "jiraIssueKey": "KAN-88"
+        },
+        {
+          "testCaseId": "TC-006",
+          "jiraIssueKey": "KAN-89"
+        },
+        {
+          "testCaseId": "TC-007",
+          "jiraIssueKey": "KAN-90"
+        },
+        {
+          "testCaseId": "TC-008",
+          "jiraIssueKey": "KAN-91"
+        },
+        {
+          "testCaseId": "TC-009",
+          "jiraIssueKey": "KAN-92"
+        },
+        {
+          "testCaseId": "TC-010",
+          "jiraIssueKey": "KAN-93"
+        },
+        {
+          "testCaseId": "TC-011",
+          "jiraIssueKey": "KAN-94"
+        },
+        {
+          "testCaseId": "TC-012",
+          "jiraIssueKey": "KAN-95"
+        },
+        {
+          "testCaseId": "TC-013",
+          "jiraIssueKey": "KAN-96"
+        },
+        {
+          "testCaseId": "TC-014",
+          "jiraIssueKey": "KAN-97"
+        },
+        {
+          "testCaseId": "TC-015",
+          "jiraIssueKey": "KAN-98"
+        }
+      ]
+    },
+    "caseSyncResults": [
+      {
+        "id": "TC-001",
+        "issueKey": "KAN-84",
+        "created": true
+      },
+      {
+        "id": "TC-002",
+        "issueKey": "KAN-85",
+        "created": true
+      },
+      {
+        "id": "TC-003",
+        "issueKey": "KAN-86",
+        "created": true
+      },
+      {
+        "id": "TC-004",
+        "issueKey": "KAN-87",
+        "created": true
+      },
+      {
+        "id": "TC-005",
+        "issueKey": "KAN-88",
+        "created": true
+      },
+      {
+        "id": "TC-006",
+        "issueKey": "KAN-89",
+        "created": true
+      },
+      {
+        "id": "TC-007",
+        "issueKey": "KAN-90",
+        "created": true
+      },
+      {
+        "id": "TC-008",
+        "issueKey": "KAN-91",
+        "created": true
+      },
+      {
+        "id": "TC-009",
+        "issueKey": "KAN-92",
+        "created": true
+      },
+      {
+        "id": "TC-010",
+        "issueKey": "KAN-93",
+        "created": true
+      },
+      {
+        "id": "TC-011",
+        "issueKey": "KAN-94",
+        "created": true
+      },
+      {
+        "id": "TC-012",
+        "issueKey": "KAN-95",
+        "created": true
+      },
+      {
+        "id": "TC-013",
+        "issueKey": "KAN-96",
+        "created": true
+      },
+      {
+        "id": "TC-014",
+        "issueKey": "KAN-97",
+        "created": true
+      },
+      {
+        "id": "TC-015",
+        "issueKey": "KAN-98",
+        "created": true
+      }
+    ],
+    "qaApprovalCoverageHash": "f372795422152dd4ac75c9fb199461a84faa567e1c23faa7afb52781099dfba3",
+    "qaApprovalGate": {
+      "classification": "APPROVED",
+      "iterations": [
+        {
+          "iteration": 1,
+          "classification": "REQUIRES_REWORK",
+          "contentHash": "7c0d1d969fef799adbd89c5206ade95c688073929fc0ba0b0b6ab326ceb95d54",
+          "findings": [
+            {
+              "category": "ambiguity",
+              "message": "TC-005 contains vague language; state the concrete user action and observable result.",
+              "testCaseIds": [
+                "TC-005"
+              ]
+            }
+          ],
+          "updatedAt": "2026-11-28T16:15:53.325Z"
+        },
+        {
+          "iteration": 2,
+          "classification": "APPROVED",
+          "contentHash": "68dd380d1193d44b78a3345c572f5bb766669138f6fa66fea4a9a1b73a2b5f31",
+          "findings": [],
+          "updatedAt": "2026-11-28T16:17:41.471Z"
+        }
+      ],
+      "contentHash": "68dd380d1193d44b78a3345c572f5bb766669138f6fa66fea4a9a1b73a2b5f31",
+      "findings": [],
+      "approvedAt": "2026-11-28T16:17:41.471Z"
+    },
+    "generatedCodeAttempts": 3,
+    "generatedCodeValidation": {
+      "status": "failed",
+      "attempts": 3,
+      "diagnostics": [
+        "Qwen invocation failed: 🟢 [QWEN-35B | PLAYWRIGHT ENGINEER] Starting task: artifacts\\kan-83\\tasks\\QA-001-validation-retry.md\n🔌 Model: qwen3.6:35b-a3b-coding-mtp-q4_K_M (Ollama local)\n\n📐 Prompt budget: ~5342/20768 input tokens; context: 13351 chars.\n\nnpm notice run playwright-ai-framework@1.0.0 npx\nnpm notice run ^\"ts-node^\" agent/ask-qwen.ts --task artifacts\\kan-83\\tasks\\QA-001-validation-retry.md --context artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts --summary artifacts\\kan-83\\reviews\\qwen-summary.md\n❌ Failed to communicate with Ollama. Ensure Ollama is running on localhost:11434.\nQwen reached the configured output token limit before completing the file.\n\nCommand failed: npx.cmd ts-node agent/ask-qwen.ts --task \"artifacts\\kan-83\\tasks\\QA-001-validation-retry.md\" --context \"artifacts\\kan-83\\test-cases\\test-cases.md,artifacts\\kan-83\\qwen-selectors-compact.json,tests\\fixtures\\step-screenshot-fixture.ts\""
+      ],
+      "specHash": "be1f50694f1490c684fa575c5e382e9a1b73199c5be40fda49c879ebf9649591",
+      "updatedAt": "2026-11-28T16:33:28.938Z"
+    },
+    "generatedCodeReviewHistory": [
+      {
+        "classification": "REQUIRES_REWORK",
+        "specFile": "tests/generated/kan-83/kan-83.spec.ts",
+        "specHash": "be1f50694f1490c684fa575c5e382e9a1b73199c5be40fda49c879ebf9649591",
+        "iteration": 1,
+        "findings": [
+          {
+            "category": "assertions",
+            "message": "Test contains no expect assertion.",
+            "testTitle": "[TC-007] Validate Story ownership acquired"
+          },
+          {
+            "category": "assertions",
+            "message": "Test contains no expect assertion.",
+            "testTitle": "[TC-008] Validate Test cases generated and attached"
+          },
+          {
+            "category": "assertions",
+            "message": "Test contains no expect assertion.",
+            "testTitle": "[TC-009] Validate QA Approval completed"
+          },
+          {
+            "category": "assertions",
+            "message": "Test contains no expect assertion.",
+            "testTitle": "[TC-010] Validate Playwright code generated and linked"
+          },
+          {
+            "category": "assertions",
+            "message": "Test contains no expect assertion.",
+            "testTitle": "[TC-011] Validate Validation gates passed"
+          },
+          {
+            "category": "assertions",
+            "message": "Test contains no expect assertion.",
+            "testTitle": "[TC-012] Validate Playwright executed successfully"
+          },
+          {
+            "category": "assertions",
+            "message": "Test contains no expect assertion.",
+            "testTitle": "[TC-013] Validate QA Review synchronized"
+          },
+          {
+            "category": "assertions",
+            "message": "Test contains no expect assertion.",
+            "testTitle": "[TC-014] Validate Jira synchronization completed"
+          },
+          {
+            "category": "assertions",
+            "message": "Test contains no expect assertion.",
+            "testTitle": "[TC-015] Validate Workflow state validated and Story transitioned to Done"
+          },
+          {
+            "category": "anti_patterns",
+            "message": "Do not skip or mark an approved Test Case as fixme."
+          }
+        ],
+        "reviewedAt": "2026-11-28T16:20:35.851Z"
+      }
+    ],
+    "generatedCodeReview": {
+      "classification": "REQUIRES_REWORK",
+      "specFile": "tests/generated/kan-83/kan-83.spec.ts",
+      "specHash": "be1f50694f1490c684fa575c5e382e9a1b73199c5be40fda49c879ebf9649591",
+      "iteration": 1,
+      "findings": [
+        {
+          "category": "assertions",
+          "message": "Test contains no expect assertion.",
+          "testTitle": "[TC-007] Validate Story ownership acquired"
+        },
+        {
+          "category": "assertions",
+          "message": "Test contains no expect assertion.",
+          "testTitle": "[TC-008] Validate Test cases generated and attached"
+        },
+        {
+          "category": "assertions",
+          "message": "Test contains no expect assertion.",
+          "testTitle": "[TC-009] Validate QA Approval completed"
+        },
+        {
+          "category": "assertions",
+          "message": "Test contains no expect assertion.",
+          "testTitle": "[TC-010] Validate Playwright code generated and linked"
+        },
+        {
+          "category": "assertions",
+          "message": "Test contains no expect assertion.",
+          "testTitle": "[TC-011] Validate Validation gates passed"
+        },
+        {
+          "category": "assertions",
+          "message": "Test contains no expect assertion.",
+          "testTitle": "[TC-012] Validate Playwright executed successfully"
+        },
+        {
+          "category": "assertions",
+          "message": "Test contains no expect assertion.",
+          "testTitle": "[TC-013] Validate QA Review synchronized"
+        },
+        {
+          "category": "assertions",
+          "message": "Test contains no expect assertion.",
+          "testTitle": "[TC-014] Validate Jira synchronization completed"
+        },
+        {
+          "category": "assertions",
+          "message": "Test contains no expect assertion.",
+          "testTitle": "[TC-015] Validate Workflow state validated and Story transitioned to Done"
+        },
+        {
+          "category": "anti_patterns",
+          "message": "Do not skip or mark an approved Test Case as fixme."
+        }
+      ],
+      "reviewedAt": "2026-11-28T16:20:35.851Z"
+    }
+  },
+  "outcome": "RETIRED",
+  "retiredAt": "2026-11-28T17:10:13.348Z",
+  "retirementReason": "Legacy single-spec execution superseded by bounded-v1 architecture.",
+  "retirementClassification": "ARCHITECTURE_SUPERSEDED",
+  "retirementEvidence": "kan-83-architecture-supersession-evidence.md"
+}

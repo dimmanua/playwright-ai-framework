@@ -167,6 +167,15 @@ async function main() {
   assert.ok(reviewPayload?.description.includes('weak assertion'));
   assert.ok(reviewPayload?.description.includes('Findings count: 3'));
 
+  const nextExecutionReview = await synchronizeQaReviewIssue('KAN-1', snapshot, 'Task', jira, 'next-execution');
+  const nextExecutionRemediations = await synchronizeRemediationIssues(
+    'KAN-1', nextExecutionReview, snapshot.findings, 'Task', jira, undefined, 'next-execution',
+  );
+  assert.notStrictEqual(nextExecutionReview, reviewIssueKey, 'a later execution must not reuse an earlier QA Review');
+  assert.ok(nextExecutionRemediations.every((item, index) => item.issueKey !== firstRemediations[index].issueKey),
+    'a later execution must create its own Remediation issues');
+  assert.strictEqual(jira.issues.size, 8);
+
   fs.rmSync(temporaryDirectory, { recursive: true, force: true });
   console.log('Jira review synchronization tests passed: parsing, deduplication, attachments, and links.');
 }

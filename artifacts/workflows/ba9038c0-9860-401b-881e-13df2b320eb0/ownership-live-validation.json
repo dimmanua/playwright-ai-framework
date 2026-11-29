@@ -1,0 +1,19 @@
+{
+  "issueKey": "KAN-82",
+  "summary": "[QA Factory Validation] Fresh Jira Workflow Ownership Story",
+  "status": "In Progress",
+  "checkedAt": "2026-11-28T11:39:55.902Z",
+  "decision": "PASS",
+  "checks": {
+    "jiraReadSucceeded": true,
+    "selectedIssueIsStory": true,
+    "jiraStatus": "In Progress",
+    "executionStatePathIsExecutionScoped": true,
+    "preparationStageCompleted": true,
+    "resumePreservedExecutionId": true,
+    "historicalReferencesAbsent": true,
+    "workflowStatePath": "artifacts\\workflows\\ba9038c0-9860-401b-881e-13df2b320eb0\\workflow-state.json",
+    "executionId": "ba9038c0-9860-401b-881e-13df2b320eb0",
+    "historicalReferences": []
+  }
+}

@@ -355,12 +355,16 @@ function labelsForParent(parentKey: string): string[] {
   return ['qa-factory', parentMetadataLabel(parentKey)];
 }
 
-function reviewLabel(parentKey: string): string {
-  return `qa-factory-review-${parentKey.toLowerCase()}`;
+function executionLabel(executionId: string): string {
+  return `qa-factory-execution-${executionId.toLowerCase()}`;
 }
 
-function remediationLabel(parentKey: string, finding: ReviewFinding): string {
-  return `qa-factory-remediation-${hash(`${parentKey.toUpperCase()}:${remediationIdentity(finding)}`).slice(0, 20)}`;
+function reviewLabel(parentKey: string, executionId: string): string {
+  return `qa-factory-review-${parentKey.toLowerCase()}-${executionId.toLowerCase()}`;
+}
+
+function remediationLabel(parentKey: string, finding: ReviewFinding, executionId: string): string {
+  return `qa-factory-remediation-${hash(`${parentKey.toUpperCase()}:${executionId}:${remediationIdentity(finding)}`).slice(0, 20)}`;
 }
 
 function buildReviewDescription(
@@ -459,9 +463,10 @@ export async function synchronizeQaReviewIssue(
   snapshot: ReviewSnapshot,
   issueType: string,
   client: JiraReviewClient,
+  executionId = 'local',
 ): Promise<string> {
-  const stableLabel = reviewLabel(parentKey);
-  const labels = [...labelsForParent(parentKey), 'qa-review', stableLabel];
+  const stableLabel = reviewLabel(parentKey, executionId);
+  const labels = [...labelsForParent(parentKey), 'qa-review', executionLabel(executionId), stableLabel];
   const issueKey = await upsertIssue(
     client,
     {
@@ -498,12 +503,13 @@ export async function synchronizeRemediationIssues(
   issueType: string,
   client: JiraReviewClient,
   onSynced?: (identity: string, issueKey: string) => void,
+  executionId = 'local',
 ): Promise<SyncedRemediation[]> {
   const synced: SyncedRemediation[] = [];
   for (const finding of findings) {
     const identity = remediationIdentity(finding);
-    const stableLabel = remediationLabel(parentKey, finding);
-    const labels = [...labelsForParent(parentKey), 'qa-remediation', stableLabel];
+    const stableLabel = remediationLabel(parentKey, finding, executionId);
+    const labels = [...labelsForParent(parentKey), 'qa-remediation', executionLabel(executionId), stableLabel];
     const summaryTitle = `${finding.id ? `${finding.id} - ` : ''}${finding.title}`;
     const summary = `Remediation - ${summaryTitle}`.slice(0, 250);
     const existing = await client.findIssueByLabel(issueType, stableLabel);

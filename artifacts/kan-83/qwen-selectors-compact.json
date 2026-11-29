@@ -1,0 +1,248 @@
+[
+  {
+    "tag": "nav",
+    "selector": "#nav",
+    "id": "nav",
+    "role": "navigation",
+    "label": "",
+    "ariaLabel": "Main navigation",
+    "text": "QA PlaygroundHomePracticeDemo AppsChallengesBlogsLog in / Si"
+  },
+  {
+    "tag": "ul",
+    "selector": "ul:nth-of-type(1)",
+    "role": "list",
+    "label": "",
+    "text": "HomePracticeDemo AppsChallengesBlogs"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "ariaLabel": "Switch to dark mode"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(2)",
+    "label": "",
+    "ariaLabel": "Open menu"
+  },
+  {
+    "tag": "div",
+    "selector": "#nav-mobile",
+    "id": "nav-mobile",
+    "role": "dialog",
+    "label": "",
+    "ariaLabel": "Mobile navigation",
+    "text": "HomePracticeDemo AppsChallengesBlogsLog in / Sign upSwitch t"
+  },
+  {
+    "tag": "ul",
+    "selector": "ul:nth-of-type(1)",
+    "role": "list",
+    "label": "",
+    "text": "HomePracticeDemo AppsChallengesBlogs"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "ariaLabel": "Switch to dark mode"
+  },
+  {
+    "tag": "div",
+    "selector": "div:nth-of-type(1)",
+    "role": "tablist",
+    "label": "",
+    "ariaLabel": "Practice page tabs",
+    "text": "Practice8Test Cases14Learn"
+  },
+  {
+    "tag": "button",
+    "selector": "#practice-tab-practice",
+    "id": "practice-tab-practice",
+    "role": "tab",
+    "label": "",
+    "text": "Practice8"
+  },
+  {
+    "tag": "button",
+    "selector": "#practice-tab-testcases",
+    "id": "practice-tab-testcases",
+    "role": "tab",
+    "label": "",
+    "text": "Test Cases14"
+  },
+  {
+    "tag": "button",
+    "selector": "#practice-tab-learn",
+    "id": "practice-tab-learn",
+    "role": "tab",
+    "label": "",
+    "text": "Learn"
+  },
+  {
+    "tag": "div",
+    "selector": "#practice-panel-practice",
+    "id": "practice-panel-practice",
+    "role": "tabpanel",
+    "label": "",
+    "text": "Interactive ScenariosS01Scenario 1: Basic Checkbox Check / U"
+  },
+  {
+    "tag": "input",
+    "selector": "#chk-accept-terms",
+    "id": "chk-accept-terms",
+    "name": "accept_terms",
+    "label": "I accept the terms and conditions"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "text": "💡 Show Hint"
+  },
+  {
+    "tag": "div",
+    "selector": "div:nth-of-type(1)",
+    "role": "radiogroup",
+    "label": "",
+    "ariaLabel": "Subscription plan",
+    "text": "StarterProBusiness"
+  },
+  {
+    "tag": "input",
+    "selector": "#radio-plan-starter",
+    "id": "radio-plan-starter",
+    "name": "plan",
+    "label": "Starter"
+  },
+  {
+    "tag": "input",
+    "selector": "#radio-plan-pro",
+    "id": "radio-plan-pro",
+    "name": "plan",
+    "label": "Pro"
+  },
+  {
+    "tag": "input",
+    "selector": "#radio-plan-business",
+    "id": "radio-plan-business",
+    "name": "plan",
+    "label": "Business"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "text": "💡 Show Hint"
+  },
+  {
+    "tag": "input",
+    "selector": "#skill-playwright",
+    "id": "skill-playwright",
+    "name": "skills",
+    "label": "Playwright"
+  },
+  {
+    "tag": "input",
+    "selector": "#skill-selenium",
+    "id": "skill-selenium",
+    "name": "skills",
+    "label": "Selenium"
+  },
+  {
+    "tag": "input",
+    "selector": "#skill-cypress",
+    "id": "skill-cypress",
+    "name": "skills",
+    "label": "Cypress"
+  },
+  {
+    "tag": "input",
+    "selector": "#skill-webdriverio",
+    "id": "skill-webdriverio",
+    "name": "skills",
+    "label": "WebdriverIO"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "text": "💡 Show Hint"
+  },
+  {
+    "tag": "input",
+    "selector": "#chk-newsletter",
+    "id": "chk-newsletter",
+    "name": "newsletter",
+    "label": "Subscribe to newsletter (pre-checked)"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "text": "💡 Show Hint"
+  },
+  {
+    "tag": "input",
+    "selector": "#chk-disabled",
+    "id": "chk-disabled",
+    "name": "disabled_pref",
+    "label": "Disabled checkbox"
+  },
+  {
+    "tag": "input",
+    "selector": "#radio-disabled",
+    "id": "radio-disabled",
+    "name": "disabled_radio_group",
+    "label": "Disabled radio"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "text": "Assert disabled state"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "text": "💡 Show Hint"
+  },
+  {
+    "tag": "input",
+    "selector": "#notif_email_marketing",
+    "id": "notif_email_marketing",
+    "name": "notif_email_marketing",
+    "label": ""
+  },
+  {
+    "tag": "input",
+    "selector": "#notif_sms_alerts",
+    "id": "notif_sms_alerts",
+    "name": "notif_sms_alerts",
+    "label": ""
+  },
+  {
+    "tag": "input",
+    "selector": "#notif_push_weekly",
+    "id": "notif_push_weekly",
+    "name": "notif_push_weekly",
+    "label": ""
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "text": "💡 Show Hint"
+  },
+  {
+    "tag": "div",
+    "selector": "div:nth-of-type(1)",
+    "role": "radiogroup",
+    "label": "",
+    "ariaLabel": "Select a plan",
+    "text": "StarterFreePro$12 / moEnterprise$49 / mo"
+  }
+]

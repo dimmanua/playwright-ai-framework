@@ -1,29 +1,28 @@
 {
-  "title": "How to Handle Dropdowns in Selenium and Playwright | QA Playground | QA Playground",
+  "requestedUrl": "https://qaplayground.com/practice/input-fields",
+  "finalUrl": "https://qaplayground.com/practice/input-fields",
+  "httpStatus": 200,
+  "title": "Input Field Automation Practice | QA Playground | QA Playground",
   "buttons": [
     "",
     "",
     "",
     "Practice6",
-    "Test Cases14",
+    "Test Cases12",
     "Learn",
+    "Submit",
     "💡 Show Hint",
     "💡 Show Hint",
-    "Select Last",
+    "Read Value",
+    "💡 Show Hint",
+    "Clear",
     "💡 Show Hint",
     "💡 Show Hint",
-    "Choose priority",
-    "💡 Show Hint",
-    "PuneMH",
-    "MumbaiMH",
-    "BengaluruKA",
-    "DelhiDL",
-    "HyderabadTS",
     "💡 Show Hint",
     "Selenium",
     "Playwright",
     "Cypress",
-    "All 14",
+    "All 12",
     "✅ Positive",
     "❌ Negative",
     "⚠️ Edge",
@@ -39,8 +38,6 @@
     "",
     "",
     "",
-    "",
-    "",
     "Playwright",
     "Selenium",
     "Cypress",
@@ -65,192 +62,53 @@
     "Selenium",
     "Cypress",
     "Copy",
-    "Should I use visible text or value for native selects?>",
-    "Why does the custom dropdown use role=listbox and role=option?>",
-    "How do I test a searchable dropdown reliably?>",
+    "Why does Playwright's fill() erase my existing text?>",
+    "How do I read what is currently in an input?>",
+    "What is the difference between disabled and readonly?>",
     ""
   ],
-  "selectControls": [
-    {
-      "id": "fruitSelect",
-      "name": "fruit",
-      "ariaLabel": null,
-      "multiple": false,
-      "required": false,
-      "disabled": false,
-      "options": [
-        {
-          "text": "Select Fruit",
-          "value": "",
-          "selected": true,
-          "disabled": false
-        },
-        {
-          "text": "Apple",
-          "value": "apple",
-          "selected": false,
-          "disabled": false
-        },
-        {
-          "text": "Banana",
-          "value": "banana",
-          "selected": false,
-          "disabled": false
-        },
-        {
-          "text": "Orange",
-          "value": "orange",
-          "selected": false,
-          "disabled": false
-        }
-      ]
-    },
-    {
-      "id": "countrySelect",
-      "name": "country",
-      "ariaLabel": null,
-      "multiple": false,
-      "required": false,
-      "disabled": false,
-      "options": [
-        {
-          "text": "Select Country",
-          "value": "",
-          "selected": true,
-          "disabled": false
-        },
-        {
-          "text": "Argentina",
-          "value": "argentina",
-          "selected": false,
-          "disabled": false
-        },
-        {
-          "text": "India",
-          "value": "india",
-          "selected": false,
-          "disabled": false
-        },
-        {
-          "text": "Japan",
-          "value": "japan",
-          "selected": false,
-          "disabled": false
-        },
-        {
-          "text": "United States",
-          "value": "united-states",
-          "selected": false,
-          "disabled": false
-        }
-      ]
-    },
-    {
-      "id": "languageSelect",
-      "name": "language",
-      "ariaLabel": null,
-      "multiple": false,
-      "required": false,
-      "disabled": false,
-      "options": [
-        {
-          "text": "Python",
-          "value": "python",
-          "selected": true,
-          "disabled": false
-        },
-        {
-          "text": "Java",
-          "value": "java",
-          "selected": false,
-          "disabled": false
-        },
-        {
-          "text": "JavaScript",
-          "value": "javascript",
-          "selected": false,
-          "disabled": false
-        },
-        {
-          "text": "TypeScript",
-          "value": "typescript",
-          "selected": false,
-          "disabled": false
-        }
-      ]
-    },
-    {
-      "id": "heroSelect",
-      "name": "heroes",
-      "ariaLabel": null,
-      "multiple": true,
-      "required": false,
-      "disabled": false,
-      "options": [
-        {
-          "text": "Ant-Man",
-          "value": "ant-man",
-          "selected": false,
-          "disabled": false
-        },
-        {
-          "text": "Aquaman",
-          "value": "aquaman",
-          "selected": false,
-          "disabled": false
-        },
-        {
-          "text": "The Avengers",
-          "value": "the-avengers",
-          "selected": false,
-          "disabled": false
-        },
-        {
-          "text": "Batman",
-          "value": "batman",
-          "selected": false,
-          "disabled": false
-        }
-      ]
-    }
+  "headings": [
+    "Input Field Automation Practice"
   ],
-  "dropdownControls": [
-    {
-      "selector": "#priorityDropdownTrigger",
-      "text": "Choose priority",
-      "options": [
-        "Low Prioritypriority-low",
-        "Medium Prioritypriority-medium",
-        "High Prioritypriority-high"
-      ]
-    }
-  ],
-  "comboboxControls": [
-    {
-      "id": "citySearch",
-      "name": "city_search_dynamic_2026",
-      "ariaLabel": "City",
-      "placeholder": "Search city",
-      "options": [
-        "PuneMH",
-        "MumbaiMH",
-        "BengaluruKA",
-        "DelhiDL",
-        "HyderabadTS"
-      ]
-    }
-  ],
+  "selectControls": [],
+  "dropdownControls": [],
+  "comboboxControls": [],
   "inputs": [
     {
       "type": "text",
-      "name": "city_search_dynamic_2026",
-      "placeholder": "Search city"
+      "name": "",
+      "placeholder": "Enter a movie name…"
+    },
+    {
+      "type": "text",
+      "name": "",
+      "placeholder": ""
+    },
+    {
+      "type": "text",
+      "name": "",
+      "placeholder": ""
+    },
+    {
+      "type": "text",
+      "name": "",
+      "placeholder": ""
+    },
+    {
+      "type": "text",
+      "name": "",
+      "placeholder": ""
+    },
+    {
+      "type": "text",
+      "name": "",
+      "placeholder": ""
     }
   ],
   "links": [
     {
       "text": "Skip to content",
-      "href": "https://qaplayground.com/practice/dropdowns#main-content"
+      "href": "https://qaplayground.com/practice/input-fields#main-content"
     },
     {
       "text": "QA Playground",
@@ -313,44 +171,44 @@
       "href": "https://qaplayground.com/practice"
     },
     {
-      "text": "DTData TableRead, filter, sort, and assert row data›",
-      "href": "https://qaplayground.com/practice/data-table"
+      "text": "🖱️ButtonsClick, double-click, right-click, and disabled states›",
+      "href": "https://qaplayground.com/practice/buttons"
     },
     {
       "text": "Overview",
-      "href": "https://qaplayground.com/practice/dropdowns#learn-overview"
+      "href": "https://qaplayground.com/practice/input-fields#learn-overview"
     },
     {
-      "text": "1. Visible Text",
-      "href": "https://qaplayground.com/practice/dropdowns#learn-visible-text"
+      "text": "1 · Typing Text",
+      "href": "https://qaplayground.com/practice/input-fields#learn-type"
     },
     {
-      "text": "2. Value Attribute",
-      "href": "https://qaplayground.com/practice/dropdowns#learn-value"
+      "text": "2 · Append & Tab",
+      "href": "https://qaplayground.com/practice/input-fields#learn-append"
     },
     {
-      "text": "3. Read Options",
-      "href": "https://qaplayground.com/practice/dropdowns#learn-options"
+      "text": "3 · Read Value",
+      "href": "https://qaplayground.com/practice/input-fields#learn-read"
     },
     {
-      "text": "4. Multi-Select",
-      "href": "https://qaplayground.com/practice/dropdowns#learn-multi"
+      "text": "4 · Clear Field",
+      "href": "https://qaplayground.com/practice/input-fields#learn-clear"
     },
     {
-      "text": "5. Custom Listbox",
-      "href": "https://qaplayground.com/practice/dropdowns#learn-custom"
+      "text": "5 · Disabled State",
+      "href": "https://qaplayground.com/practice/input-fields#learn-disabled"
     },
     {
-      "text": "6. Searchable Combobox",
-      "href": "https://qaplayground.com/practice/dropdowns#learn-searchable"
+      "text": "6 · Readonly State",
+      "href": "https://qaplayground.com/practice/input-fields#learn-readonly"
     },
     {
       "text": "Method Summary",
-      "href": "https://qaplayground.com/practice/dropdowns#learn-methods"
+      "href": "https://qaplayground.com/practice/input-fields#learn-methods"
     },
     {
       "text": "FAQ",
-      "href": "https://qaplayground.com/practice/dropdowns#learn-faq"
+      "href": "https://qaplayground.com/practice/input-fields#learn-faq"
     },
     {
       "text": "QA Playground",

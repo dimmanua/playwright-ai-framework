@@ -5,3 +5,8 @@ playwright/.cache/
 artifacts/screenshots/
 .env
 *.log
+/*report.md
+*report*
+bounded-spec-generation-design.md
+kan-83-architecture-supersession-evidence.md
+legacy-execution-retirement-assessment.md

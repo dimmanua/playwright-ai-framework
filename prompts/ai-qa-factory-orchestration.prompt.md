@@ -67,34 +67,21 @@ Expected repository outputs include:
 - `artifacts/<key-lowercase>/jira-requirements.md`
 - `artifacts/<key-lowercase>/site-map.json`
 - `artifacts/<key-lowercase>/selectors.json`
-- `artifacts/<key-lowercase>/COPILOT-QA-BRIEF.md`
+- `artifacts/<key-lowercase>/DISCOVERY-REPORT.md`
 - `agent/output/site-map.json`, `agent/output/selectors.json`, and `agent/output/site.png`
 
 The analyzers may write shared `agent/output/` files. Confirm those files were generated for this ticket and are not stale before using them.
 
-## Stage 2 — Design and approve test cases
+## Stage 2 — Autonomous Test Case generation
 
-Read the ticket requirements and the local discovery artifacts. Create or update:
+`jira:execute` owns this stage. It uses the active workflow execution, Jira Story requirements, and local discovery artifacts to generate and validate:
 
-- `artifacts/<key-lowercase>/test-plans/test-strategy.md`
-- `artifacts/<key-lowercase>/test-plans/test-plan.md`
 - `artifacts/<key-lowercase>/test-cases/test-cases.md`
 - `artifacts/<key-lowercase>/test-cases/coverage-matrix.md`
+- `artifacts/<key-lowercase>/test-plans/traceability.json`
 - `artifacts/<key-lowercase>/reviews/test-case-validation.md`
 
-Use headings of the form `## TC-001: <Title>` so the current Jira parser can identify cases. Do not invent requirements or assert behavior unsupported by the requirements/discovery evidence.
-
-Before generation, verify:
-
-- Every case has meaningful actions and observable expected behavior.
-- Positive, negative, boundary, and usability coverage is included where applicable.
-- Every case maps to a requirement and a relevant control.
-- Disabled controls are never interacted with; readonly controls are checked for readonly behavior.
-- Locators prefer `getByRole()`, `getByLabel()`, `getByPlaceholder()`, `getByTestId()`, then CSS as a last resort.
-- No fixed sleeps or action-only tests are proposed.
-
-If requirements or discovery evidence is insufficient, mark the affected case BLOCKED or ask for clarification; do not fabricate a selector or expected result.
-
+The generated artifacts are persisted with the active execution ID. The pipeline creates execution-owned Jira Test Case issues before QA Approval. Do not request Copilot or a user to author these files. If requirements or discovery evidence is insufficient, generation must fail with a stage-level reason instead of inventing behavior.
 ## Stage 3 — Prepare the Qwen task
 
 The current Jira pipeline writes `artifacts/<key-lowercase>/tasks/QA-001.md` and `qwen-selectors-compact.json` as part of `jira:execute`. Do not claim that those files exist until checked.

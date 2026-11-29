@@ -1,0 +1,370 @@
+{
+  "requestedUrl": "https://qaplayground.com/practice/radio-checkbox",
+  "finalUrl": "https://qaplayground.com/practice/radio-checkbox",
+  "httpStatus": 200,
+  "title": "How to Handle Radio Buttons and Checkboxes in Selenium and Playwright | QA Playground",
+  "buttons": [
+    "",
+    "",
+    "",
+    "Practice8",
+    "Test Cases14",
+    "Learn",
+    "💡 Show Hint",
+    "💡 Show Hint",
+    "💡 Show Hint",
+    "💡 Show Hint",
+    "Assert disabled state",
+    "💡 Show Hint",
+    "💡 Show Hint",
+    "💡 Show Hint",
+    "💡 Show Hint",
+    "Selenium",
+    "Playwright",
+    "Cypress",
+    "All 14",
+    "✅ Positive",
+    "❌ Negative",
+    "⚠️ Edge",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "Playwright",
+    "Selenium",
+    "Cypress",
+    "Copy",
+    "Playwright",
+    "Selenium",
+    "Cypress",
+    "Copy",
+    "Playwright",
+    "Selenium",
+    "Cypress",
+    "Copy",
+    "Playwright",
+    "Selenium",
+    "Cypress",
+    "Copy",
+    "Why use check() instead of click() for checkboxes?>",
+    "How do I assert that exactly one radio in a group is selected?>",
+    "What is the difference between isChecked() and isSelected() in Selenium?>",
+    "How do I locate a checkbox that has no label or data-testid?>",
+    ""
+  ],
+  "headings": [
+    "How to Handle Radio Buttons and Checkboxes in Selenium and Playwright"
+  ],
+  "selectControls": [],
+  "dropdownControls": [],
+  "comboboxControls": [],
+  "inputs": [
+    {
+      "type": "checkbox",
+      "name": "accept_terms",
+      "placeholder": ""
+    },
+    {
+      "type": "radio",
+      "name": "plan",
+      "placeholder": ""
+    },
+    {
+      "type": "radio",
+      "name": "plan",
+      "placeholder": ""
+    },
+    {
+      "type": "radio",
+      "name": "plan",
+      "placeholder": ""
+    },
+    {
+      "type": "checkbox",
+      "name": "skills",
+      "placeholder": ""
+    },
+    {
+      "type": "checkbox",
+      "name": "skills",
+      "placeholder": ""
+    },
+    {
+      "type": "checkbox",
+      "name": "skills",
+      "placeholder": ""
+    },
+    {
+      "type": "checkbox",
+      "name": "skills",
+      "placeholder": ""
+    },
+    {
+      "type": "checkbox",
+      "name": "newsletter",
+      "placeholder": ""
+    },
+    {
+      "type": "checkbox",
+      "name": "disabled_pref",
+      "placeholder": ""
+    },
+    {
+      "type": "radio",
+      "name": "disabled_radio_group",
+      "placeholder": ""
+    },
+    {
+      "type": "checkbox",
+      "name": "notif_email_marketing",
+      "placeholder": ""
+    },
+    {
+      "type": "checkbox",
+      "name": "notif_sms_alerts",
+      "placeholder": ""
+    },
+    {
+      "type": "checkbox",
+      "name": "notif_push_weekly",
+      "placeholder": ""
+    },
+    {
+      "type": "radio",
+      "name": "plan-card-radio",
+      "placeholder": ""
+    },
+    {
+      "type": "radio",
+      "name": "plan-card-radio",
+      "placeholder": ""
+    },
+    {
+      "type": "radio",
+      "name": "plan-card-radio",
+      "placeholder": ""
+    },
+    {
+      "type": "checkbox",
+      "name": "perm_read_users",
+      "placeholder": ""
+    },
+    {
+      "type": "checkbox",
+      "name": "perm_write_users",
+      "placeholder": ""
+    },
+    {
+      "type": "checkbox",
+      "name": "perm_read_reports",
+      "placeholder": ""
+    },
+    {
+      "type": "checkbox",
+      "name": "perm_write_reports",
+      "placeholder": ""
+    },
+    {
+      "type": "checkbox",
+      "name": "perm_read_billing",
+      "placeholder": ""
+    },
+    {
+      "type": "checkbox",
+      "name": "perm_delete_all",
+      "placeholder": ""
+    }
+  ],
+  "links": [
+    {
+      "text": "Skip to content",
+      "href": "https://qaplayground.com/practice/radio-checkbox#main-content"
+    },
+    {
+      "text": "QA Playground",
+      "href": "https://qaplayground.com/"
+    },
+    {
+      "text": "Home",
+      "href": "https://qaplayground.com/"
+    },
+    {
+      "text": "Practice",
+      "href": "https://qaplayground.com/practice"
+    },
+    {
+      "text": "Demo Apps",
+      "href": "https://qaplayground.com/demo"
+    },
+    {
+      "text": "Challenges",
+      "href": "https://qaplayground.com/challenges"
+    },
+    {
+      "text": "Blogs",
+      "href": "https://qaplayground.com/blog"
+    },
+    {
+      "text": "Log in / Sign up",
+      "href": "https://qaplayground.com/auth/sign-in"
+    },
+    {
+      "text": "Home",
+      "href": "https://qaplayground.com/"
+    },
+    {
+      "text": "Practice",
+      "href": "https://qaplayground.com/practice"
+    },
+    {
+      "text": "Demo Apps",
+      "href": "https://qaplayground.com/demo"
+    },
+    {
+      "text": "Challenges",
+      "href": "https://qaplayground.com/challenges"
+    },
+    {
+      "text": "Blogs",
+      "href": "https://qaplayground.com/blog"
+    },
+    {
+      "text": "Log in / Sign up",
+      "href": "https://qaplayground.com/auth/sign-in"
+    },
+    {
+      "text": "Home",
+      "href": "https://qaplayground.com/"
+    },
+    {
+      "text": "Practice",
+      "href": "https://qaplayground.com/practice"
+    },
+    {
+      "text": "📅Date PickerOpen calendars, select dates, and handle date ranges›",
+      "href": "https://qaplayground.com/practice/date-picker"
+    },
+    {
+      "text": "Overview",
+      "href": "https://qaplayground.com/practice/radio-checkbox#learn-overview"
+    },
+    {
+      "text": "1 · Check / Uncheck",
+      "href": "https://qaplayground.com/practice/radio-checkbox#learn-checkbox"
+    },
+    {
+      "text": "2 · Radio Groups",
+      "href": "https://qaplayground.com/practice/radio-checkbox#learn-radio"
+    },
+    {
+      "text": "3 · Assert State",
+      "href": "https://qaplayground.com/practice/radio-checkbox#learn-assert"
+    },
+    {
+      "text": "4 · Disabled Controls",
+      "href": "https://qaplayground.com/practice/radio-checkbox#learn-disabled"
+    },
+    {
+      "text": "Method Summary",
+      "href": "https://qaplayground.com/practice/radio-checkbox#learn-methods"
+    },
+    {
+      "text": "FAQ",
+      "href": "https://qaplayground.com/practice/radio-checkbox#learn-faq"
+    },
+    {
+      "text": "QA Playground",
+      "href": "https://qaplayground.com/"
+    },
+    {
+      "text": "",
+      "href": "https://youtube.com/"
+    },
+    {
+      "text": "",
+      "href": "https://github.com/kundalik-dev"
+    },
+    {
+      "text": "",
+      "href": "https://x.com/"
+    },
+    {
+      "text": "",
+      "href": "https://t.me/"
+    },
+    {
+      "text": "Practice Elements",
+      "href": "https://qaplayground.com/practice"
+    },
+    {
+      "text": "AI Mock Interviews",
+      "href": "https://qaplayground.com/interview-practice"
+    },
+    {
+      "text": "Job Hub & CRM",
+      "href": "https://qaplayground.com/job-crm"
+    },
+    {
+      "text": "Bank Demo",
+      "href": "https://qaplayground.com/demo/bank"
+    },
+    {
+      "text": "Dashboard",
+      "href": "https://qaplayground.com/dashboard"
+    },
+    {
+      "text": "QA Tools",
+      "href": "https://qaplayground.com/qa-tools"
+    },
+    {
+      "text": "Blog & Tutorials",
+      "href": "https://qaplayground.com/blog"
+    },
+    {
+      "text": "Resources",
+      "href": "https://qaplayground.com/resources"
+    },
+    {
+      "text": "Interview Questions",
+      "href": "https://qaplayground.com/interview-questions"
+    },
+    {
+      "text": "Automation Framework",
+      "href": "https://github.com/kundalik5545/QA_PlayGround_Automation_Framework"
+    },
+    {
+      "text": "About Us",
+      "href": "https://qaplayground.com/about-us"
+    },
+    {
+      "text": "Contact",
+      "href": "https://qaplayground.com/contact-us"
+    },
+    {
+      "text": "Report an Issue",
+      "href": "https://github.com/kundalik-dev/qaplayground-support/issues"
+    },
+    {
+      "text": "Privacy Policy",
+      "href": "https://qaplayground.com/privacy-policy"
+    },
+    {
+      "text": "Login",
+      "href": "https://qaplayground.com/auth/sign-in"
+    },
+    {
+      "text": "Kundalik Jadhav",
+      "href": "https://github.com/kundalik-dev"
+    }
+  ]
+}

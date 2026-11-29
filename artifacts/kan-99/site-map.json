@@ -1,0 +1,298 @@
+{
+  "requestedUrl": "https://qaplayground.com/practice/input-fields",
+  "finalUrl": "https://qaplayground.com/practice/input-fields",
+  "httpStatus": 200,
+  "title": "Input Field Automation Practice | QA Playground | QA Playground",
+  "buttons": [
+    "",
+    "",
+    "",
+    "Practice6",
+    "Test Cases12",
+    "Learn",
+    "Submit",
+    "💡 Show Hint",
+    "💡 Show Hint",
+    "Read Value",
+    "💡 Show Hint",
+    "Clear",
+    "💡 Show Hint",
+    "💡 Show Hint",
+    "💡 Show Hint",
+    "Selenium",
+    "Playwright",
+    "Cypress",
+    "All 12",
+    "✅ Positive",
+    "❌ Negative",
+    "⚠️ Edge",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "Playwright",
+    "Selenium",
+    "Cypress",
+    "Copy",
+    "Playwright",
+    "Selenium",
+    "Cypress",
+    "Copy",
+    "Playwright",
+    "Selenium",
+    "Cypress",
+    "Copy",
+    "Playwright",
+    "Selenium",
+    "Cypress",
+    "Copy",
+    "Playwright",
+    "Selenium",
+    "Cypress",
+    "Copy",
+    "Playwright",
+    "Selenium",
+    "Cypress",
+    "Copy",
+    "Why does Playwright's fill() erase my existing text?>",
+    "How do I read what is currently in an input?>",
+    "What is the difference between disabled and readonly?>",
+    ""
+  ],
+  "headings": [
+    "Input Field Automation Practice"
+  ],
+  "selectControls": [],
+  "dropdownControls": [],
+  "comboboxControls": [],
+  "inputs": [
+    {
+      "type": "text",
+      "name": "",
+      "placeholder": "Enter a movie name…"
+    },
+    {
+      "type": "text",
+      "name": "",
+      "placeholder": ""
+    },
+    {
+      "type": "text",
+      "name": "",
+      "placeholder": ""
+    },
+    {
+      "type": "text",
+      "name": "",
+      "placeholder": ""
+    },
+    {
+      "type": "text",
+      "name": "",
+      "placeholder": ""
+    },
+    {
+      "type": "text",
+      "name": "",
+      "placeholder": ""
+    }
+  ],
+  "links": [
+    {
+      "text": "Skip to content",
+      "href": "https://qaplayground.com/practice/input-fields#main-content"
+    },
+    {
+      "text": "QA Playground",
+      "href": "https://qaplayground.com/"
+    },
+    {
+      "text": "Home",
+      "href": "https://qaplayground.com/"
+    },
+    {
+      "text": "Practice",
+      "href": "https://qaplayground.com/practice"
+    },
+    {
+      "text": "Demo Apps",
+      "href": "https://qaplayground.com/demo"
+    },
+    {
+      "text": "Challenges",
+      "href": "https://qaplayground.com/challenges"
+    },
+    {
+      "text": "Blogs",
+      "href": "https://qaplayground.com/blog"
+    },
+    {
+      "text": "Log in / Sign up",
+      "href": "https://qaplayground.com/auth/sign-in"
+    },
+    {
+      "text": "Home",
+      "href": "https://qaplayground.com/"
+    },
+    {
+      "text": "Practice",
+      "href": "https://qaplayground.com/practice"
+    },
+    {
+      "text": "Demo Apps",
+      "href": "https://qaplayground.com/demo"
+    },
+    {
+      "text": "Challenges",
+      "href": "https://qaplayground.com/challenges"
+    },
+    {
+      "text": "Blogs",
+      "href": "https://qaplayground.com/blog"
+    },
+    {
+      "text": "Log in / Sign up",
+      "href": "https://qaplayground.com/auth/sign-in"
+    },
+    {
+      "text": "Home",
+      "href": "https://qaplayground.com/"
+    },
+    {
+      "text": "Practice",
+      "href": "https://qaplayground.com/practice"
+    },
+    {
+      "text": "🖱️ButtonsClick, double-click, right-click, and disabled states›",
+      "href": "https://qaplayground.com/practice/buttons"
+    },
+    {
+      "text": "Overview",
+      "href": "https://qaplayground.com/practice/input-fields#learn-overview"
+    },
+    {
+      "text": "1 · Typing Text",
+      "href": "https://qaplayground.com/practice/input-fields#learn-type"
+    },
+    {
+      "text": "2 · Append & Tab",
+      "href": "https://qaplayground.com/practice/input-fields#learn-append"
+    },
+    {
+      "text": "3 · Read Value",
+      "href": "https://qaplayground.com/practice/input-fields#learn-read"
+    },
+    {
+      "text": "4 · Clear Field",
+      "href": "https://qaplayground.com/practice/input-fields#learn-clear"
+    },
+    {
+      "text": "5 · Disabled State",
+      "href": "https://qaplayground.com/practice/input-fields#learn-disabled"
+    },
+    {
+      "text": "6 · Readonly State",
+      "href": "https://qaplayground.com/practice/input-fields#learn-readonly"
+    },
+    {
+      "text": "Method Summary",
+      "href": "https://qaplayground.com/practice/input-fields#learn-methods"
+    },
+    {
+      "text": "FAQ",
+      "href": "https://qaplayground.com/practice/input-fields#learn-faq"
+    },
+    {
+      "text": "QA Playground",
+      "href": "https://qaplayground.com/"
+    },
+    {
+      "text": "",
+      "href": "https://youtube.com/"
+    },
+    {
+      "text": "",
+      "href": "https://github.com/kundalik-dev"
+    },
+    {
+      "text": "",
+      "href": "https://x.com/"
+    },
+    {
+      "text": "",
+      "href": "https://t.me/"
+    },
+    {
+      "text": "Practice Elements",
+      "href": "https://qaplayground.com/practice"
+    },
+    {
+      "text": "AI Mock Interviews",
+      "href": "https://qaplayground.com/interview-practice"
+    },
+    {
+      "text": "Job Hub & CRM",
+      "href": "https://qaplayground.com/job-crm"
+    },
+    {
+      "text": "Bank Demo",
+      "href": "https://qaplayground.com/demo/bank"
+    },
+    {
+      "text": "Dashboard",
+      "href": "https://qaplayground.com/dashboard"
+    },
+    {
+      "text": "QA Tools",
+      "href": "https://qaplayground.com/qa-tools"
+    },
+    {
+      "text": "Blog & Tutorials",
+      "href": "https://qaplayground.com/blog"
+    },
+    {
+      "text": "Resources",
+      "href": "https://qaplayground.com/resources"
+    },
+    {
+      "text": "Interview Questions",
+      "href": "https://qaplayground.com/interview-questions"
+    },
+    {
+      "text": "Automation Framework",
+      "href": "https://github.com/kundalik5545/QA_PlayGround_Automation_Framework"
+    },
+    {
+      "text": "About Us",
+      "href": "https://qaplayground.com/about-us"
+    },
+    {
+      "text": "Contact",
+      "href": "https://qaplayground.com/contact-us"
+    },
+    {
+      "text": "Report an Issue",
+      "href": "https://github.com/kundalik-dev/qaplayground-support/issues"
+    },
+    {
+      "text": "Privacy Policy",
+      "href": "https://qaplayground.com/privacy-policy"
+    },
+    {
+      "text": "Login",
+      "href": "https://qaplayground.com/auth/sign-in"
+    },
+    {
+      "text": "Kundalik Jadhav",
+      "href": "https://github.com/kundalik-dev"
+    }
+  ]
+}
