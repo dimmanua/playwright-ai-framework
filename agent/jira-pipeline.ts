@@ -62,13 +62,13 @@ import {
   associateTestCaseIssues,
   blockTestCases,
   getTestCaseLifecycle,
-  getTestCaseTraceability,
   initializeTestCaseLifecycle,
   mapGeneratedTestFile,
   recordPlaywrightLifecycleResults,
   TestCaseLifecycleRecord,
   validateTestCaseDefinitions,
 } from './test-case-lifecycle';
+import { persistTestCaseTraceabilityProjections } from './test-case-traceability';
 import {
   reconcileWorkflowState,
   validateWorkflowStateAccuracy,
@@ -94,6 +94,14 @@ import {
   validateBatchCoverage,
   validateBatchSpecCaseIds,
 } from './bounded-spec-generation';
+import {
+  hashTestCaseSourceArtifacts,
+  initializeTestCaseArtifactState,
+  recordTestCaseArtifactCandidate,
+  reconcileTestCaseArtifactState,
+  TestCaseArtifactHashes,
+  TestCaseCandidateStatus,
+} from './test-case-artifact-state';
 
 dotenv.config();
 
@@ -456,50 +464,6 @@ async function syncTestCaseLifecycleToJira(
 ): Promise<void> {
   const lifecycle = getTestCaseLifecycle(state);
   if (!lifecycle) return;
-  const traceability = getTestCaseTraceability(state);
-  const batchTraceability = state.data.testCaseBatchTraceability as Array<{ testCaseId: string; batchId?: string; specHash?: string }> | undefined;
-  state.data.testCaseTraceability = {
-    version: 1,
-    updatedAt: new Date().toISOString(),
-    mappings: traceability,
-  };
-  const traceabilityMatrix = [
-    '# Test Case Traceability Matrix',
-    '',
-    '| Test Case | Jira Issue | Batch | Spec File | Test Title | Playwright | Execution ID | Spec Hash |',
-    '|---|---|---|---|---|---|---|---|',
-    ...traceability.map((mapping) =>
-      `| ${mapping.testCaseId} | ${mapping.jiraIssueKey || 'Pending'} | ${batchTraceability?.find((entry) => entry.testCaseId === mapping.testCaseId)?.batchId || 'N/A'} | ${mapping.specFile || 'Pending'} | ${
-        (mapping.testTitle || 'Pending').replace(/\|/g, '\\|')
-      } | ${mapping.playwrightStatus || 'Not run'} | ${mapping.executionId || 'N/A'} | ${batchTraceability?.find((entry) => entry.testCaseId === mapping.testCaseId)?.specHash || 'N/A'} |`,
-    ),
-    '',
-  ].join('\n');
-  const issueArtifactDir = path.join('artifacts', parentKey.toLowerCase());
-  fs.mkdirSync(path.join(issueArtifactDir, 'reviews'), { recursive: true });
-  fs.writeFileSync(path.join(issueArtifactDir, 'test-cases', 'traceability-matrix.md'), traceabilityMatrix, 'utf-8');
-  const mappedCount = traceability.filter((mapping) => mapping.jiraIssueKey && mapping.specFile && mapping.testTitle).length;
-  const passedCount = traceability.filter((mapping) => mapping.playwrightStatus === 'PASSED').length;
-  fs.writeFileSync('test-case-traceability-report.md', [
-    '# Test Case Driven Automation Traceability Report',
-    '',
-    `**Issue:** ${parentKey.toUpperCase()}`,
-    `**Generated:** ${new Date().toISOString()}`,
-    `**Traceable cases:** ${mappedCount}/${traceability.length}`,
-    `**Playwright passed:** ${passedCount}/${traceability.length}`,
-    '',
-    '## Jira Test Case → Spec File → Test Title',
-    '',
-    ...traceability.map((mapping) => [
-      `### ${mapping.testCaseId}${mapping.jiraIssueKey ? ` (${mapping.jiraIssueKey})` : ''}`,
-      `- Spec file: ${mapping.specFile || 'Pending generation'}`,
-      `- Test title: ${mapping.testTitle || 'Pending generation'}`,
-      `- Playwright result: ${mapping.playwrightStatus || 'Not run'}`,
-      `- Execution ID: ${mapping.executionId || 'N/A'}`,
-      '',
-    ]).flat(),
-    `**Current mapping completeness:** ${mappedCount === traceability.length ? 'COMPLETE' : 'PENDING'}`,
-  ].join('\n'), 'utf-8');
   const qaApproval = state.data.qaApprovalGate as {
     classification?: string;
     iterations?: Array<{ iteration: number }>;
@@ -539,6 +503,7 @@ async function syncTestCaseLifecycleToJira(
     lifecycle.updatedAt = record.updatedAt;
     saveWorkflowState(statePath, state);
   });
+  persistTestCaseTraceabilityProjections(state, statePath, { parentKey });
 }
 
 function testCaseLifecycleCounts(state: WorkflowState): Record<string, number> {
@@ -1275,13 +1240,20 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
   const testCasesFile = path.join(artifactDir, 'test-cases', 'test-cases.md');
   const coverageMatrixFile = path.join(artifactDir, 'test-cases', 'coverage-matrix.md');
 
-  const currentGeneration = state.data.testCaseGeneration as {
-    executionId?: string; testCasesHash?: string; coverageHash?: string;
-  } | undefined;
-  const currentGenerationIsValid = currentGeneration?.executionId === state.executionId &&
-    fs.existsSync(testCasesFile) && fs.existsSync(coverageMatrixFile) &&
-    currentGeneration.testCasesHash === sha256File(testCasesFile) &&
-    currentGeneration.coverageHash === sha256File(coverageMatrixFile);
+  const hadArtifactState = Boolean(state.data.testCaseArtifactState);
+  const currentHashes: TestCaseArtifactHashes | undefined =
+    fs.existsSync(testCasesFile) && fs.existsSync(coverageMatrixFile)
+      ? { testCasesHash: sha256File(testCasesFile), coverageHash: sha256File(coverageMatrixFile) }
+      : undefined;
+  const sourceHashes = hashTestCaseSourceArtifacts(artifactDir);
+  const currentGenerationIsValid = currentHashes !== undefined &&
+    reconcileTestCaseArtifactState(state, currentHashes, sourceHashes);
+  if (
+    currentGenerationIsValid &&
+    (!hadArtifactState || state.data.testCasesHash !== currentHashes.testCasesHash)
+  ) {
+    saveWorkflowState(statePath, state);
+  }
   if (!currentGenerationIsValid) {
     if (state.stages.TEST_CASES.status === 'completed') {
       console.log('[STATE] Test Case artifacts are absent, stale, or belong to another execution; regenerating.');
@@ -1297,13 +1269,17 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
       const parsed = parseTestCases(generatedCases, issue.key, `artifacts/${moduleName}/test-cases/test-cases.md`);
       initializeTestCaseLifecycle(state, moduleName, parsed);
       validateTestCaseDefinitions(state);
-      state.data.testCasesHash = sha256(generatedCases);
+      const generatedHashes = {
+        testCasesHash: sha256(generatedCases),
+        coverageHash: sha256File(coverageMatrixFile),
+      };
+      state.data.testCasesHash = generatedHashes.testCasesHash;
       state.data.testCaseGeneration = {
         executionId: state.executionId,
         generatedAt: new Date().toISOString(),
         model: process.env.QA_FACTORY_QA_MODEL || 'qwen3.6:35b-a3b-coding-mtp-q4_K_M',
-        testCasesHash: state.data.testCasesHash,
-        coverageHash: sha256File(coverageMatrixFile),
+        testCasesHash: generatedHashes.testCasesHash,
+        coverageHash: generatedHashes.coverageHash,
         testCaseCount: generated.testCaseCount,
         caseIds: generated.caseIds,
         scenarioCount: generated.scenarioCount,
@@ -1314,22 +1290,8 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
           validationReport: `artifacts/${moduleName}/reviews/test-case-validation.md`,
         },
       };
-      state.data.testCaseTraceability = {
-        version: 1,
-        executionId: state.executionId,
-        updatedAt: new Date().toISOString(),
-        mappings: parsed.map((testCase) => ({
-          testCaseId: testCase.id,
-          sourceReferences: testCase.requirementMapping || [testCase.sourceReference],
-          testCaseFile: testCase.sourceFile,
-          jiraIssueKey: null,
-          generatedSpec: null,
-          playwrightResult: null,
-        })),
-      };
-      fs.mkdirSync(path.join(artifactDir, 'test-plans'), { recursive: true });
-      fs.writeFileSync(path.join(artifactDir, 'test-plans', 'traceability.json'), JSON.stringify(state.data.testCaseTraceability, null, 2) + '\n', 'utf8');
-      saveWorkflowState(statePath, state);
+      initializeTestCaseArtifactState(state, hashTestCaseSourceArtifacts(artifactDir));
+      persistTestCaseTraceabilityProjections(state, statePath, { parentKey: issue.key });
       console.log(`[TEST CASE GENERATION] Generated ${generated.testCaseCount} cases and ${generated.scenarioCount} scenarios for ${issue.key}.`);
       return parsed;
     });
@@ -1394,6 +1356,7 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
   if (!preApprovalSync.skipped) {
     console.log(`[Jira] Synchronized ${state.data.caseSyncResults instanceof Array ? state.data.caseSyncResults.length : 0} Test Cases before QA Approval.`);
   }
+  persistTestCaseTraceabilityProjections(state, statePath, { parentKey: issue.key });
 
   if (!fs.existsSync(coverageMatrixFile)) {
     throw new Error(`[QA Approval Gate] Coverage matrix is required: ${coverageMatrixFile}`);
@@ -1451,6 +1414,13 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
       iterations.push(record);
       const result = buildQaApprovalResult(iterations);
       state.data.qaApprovalGate = result;
+      const candidateStatus: TestCaseCandidateStatus = record.classification === 'APPROVED'
+        ? 'APPROVED'
+        : 'REQUIRES_REWORK';
+      recordTestCaseArtifactCandidate(state, {
+        testCasesHash: record.contentHash,
+        coverageHash: sha256(coverageMatrix),
+      }, candidateStatus, record.iteration);
       saveQaApprovalArtifacts(qaApprovalReportFile, result);
       saveQaApprovalArtifacts('qa-approval-gate-report.md', result);
       saveWorkflowState(statePath, state);
@@ -1504,6 +1474,11 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
         throw new Error('[QA Approval Gate] Qwen returned without changing the test-case document; code generation is blocked pending a substantive revision.');
       }
       iteration += 1;
+      recordTestCaseArtifactCandidate(state, {
+        testCasesHash: sha256(revisedContent),
+        coverageHash: sha256(coverageMatrix),
+      }, 'PENDING_REVIEW', iteration);
+      saveWorkflowState(statePath, state);
     }
   });
   const persistedApproval = state.data.qaApprovalGate as ReturnType<typeof buildQaApprovalResult> | undefined;
@@ -1520,13 +1495,6 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
   testCases = parseTestCases(testCasesContent, issue.key, sourceFile);
   const approvedTestCases = testCases;
   state.data.testCasesHash = testCasesHash;
-  const generationAfterApproval = state.data.testCaseGeneration as {
-    testCasesHash?: string; coverageHash?: string;
-  } | undefined;
-  if (generationAfterApproval) {
-    generationAfterApproval.testCasesHash = testCasesHash;
-    generationAfterApproval.coverageHash = sha256(coverageMatrix);
-  }
   initializeTestCaseLifecycle(state, moduleName, testCases);
   validateTestCaseDefinitions(state);
   if (state.data.testCasesHash !== testCasesHash) {

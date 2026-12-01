@@ -28,9 +28,24 @@ export interface QaApprovalResult {
 }
 
 const AMBIGUOUS_LANGUAGE = /\b(?:appropriate(?:ly)?|as needed|where applicable|if necessary|proper(?:ly)?|correct(?:ly)?|somehow|etc\.?|and so on|works as expected)\b/i;
-const NEGATIVE_CASE = /\b(?:negative|cancel|cancell?ation|invalid|empty|missing|without|does not|do not|no dialog|no open|escape|outside|reject|den(?:y|ied)|prevent)\b/i;
+const NEGATIVE_CASE = /\b(?:negative|no[- ]?op|unchanged|cancel|cancell?ation|invalid|empty|missing|without|does not|do not|no dialog|no open|escape|outside|reject|den(?:y|ied)|prevent)\b/i;
 const ASSERTION_LINE = /^\s*(?:[-*]\s*)?(?:expected|assert(?:ion)?|verify|validation)s*:/im;
 const TEST_CASE_ID = /\bTC-\d{1,4}\b/gi;
+
+function getBehavioralContent(description: string): string {
+  const behavioralContent: string[] = [];
+  let includeLine = false;
+  for (const line of description.split(/\r?\n/)) {
+    const field = line.match(/^\s*(?:[-*]\s*)?([a-z][a-z ]*?)\s*:/i);
+    if (field) {
+      includeLine = /^(?:preconditions?|steps?|expected(?:\s+results?)?)$/i.test(field[1].trim());
+      if (includeLine) behavioralContent.push(line);
+    } else if (includeLine) {
+      behavioralContent.push(line);
+    }
+  }
+  return behavioralContent.join('\n');
+}
 
 function hash(content: string): string {
   return createHash('sha256').update(content).digest('hex');
@@ -84,15 +99,15 @@ export function validateQaApproval(
         seenCaseBodies.set(bodyFingerprint, testCase.id);
       }
     }
-    const body = `${testCase.title}\n${testCase.description}`;
-    if (AMBIGUOUS_LANGUAGE.test(body)) {
+    const behavioralContent = getBehavioralContent(testCase.description);
+    if (AMBIGUOUS_LANGUAGE.test(behavioralContent)) {
       findings.push({
         category: 'ambiguity',
         message: `${testCase.id} contains vague language; state the concrete user action and observable result.`,
         testCaseIds: [testCase.id],
       });
     }
-    if (!ASSERTION_LINE.test(testCase.description) || !/\b(?:visible|hidden|closed|open|contain|equal|remain|change|unchanged|attribute|text|count|enabled|disabled|selected|focused|URL|error|result|role|dialog|heading)\b/i.test(testCase.description)) {
+    if (!ASSERTION_LINE.test(behavioralContent) || !/\b(?:visible|hidden|closed|open|contain|equal|remain|change|unchanged|attribute|text|count|enabled|disabled|selected|focused|URL|error|result|role|dialog|heading)\b/i.test(behavioralContent)) {
       findings.push({
         category: 'missing_assertions',
         message: `${testCase.id} needs an explicit, observable expected result/assertion.`,
@@ -122,7 +137,7 @@ export function validateQaApproval(
     });
   }
 
-  if (!cases.some(({ title, description }) => NEGATIVE_CASE.test(`${title}\n${description}`))) {
+  if (!cases.some(({ description }) => NEGATIVE_CASE.test(getBehavioralContent(description)))) {
     findings.push({
       category: 'missing_negative_cases',
       message: 'The suite has no explicit negative, rejection, cancellation, or no-op case.',

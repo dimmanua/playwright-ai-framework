@@ -3,7 +3,7 @@
   "issueKey": "KAN-99",
   "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
   "createdAt": "2026-11-28T17:13:26.671Z",
-  "updatedAt": "2026-11-29T11:18:44.419Z",
+  "updatedAt": "2026-12-01T15:57:51.245Z",
   "stages": {
     "PREPARATION": {
       "status": "completed",
@@ -12,82 +12,78 @@
       "updatedAt": "2026-11-28T17:13:39.537Z"
     },
     "TEST_CASES": {
-      "status": "completed",
-      "startedAt": "2026-11-29T11:02:24.591Z",
-      "completedAt": "2026-11-29T11:05:51.004Z",
-      "updatedAt": "2026-11-29T11:05:51.004Z"
+      "status": "failed",
+      "startedAt": "2026-12-01T15:57:04.247Z",
+      "updatedAt": "2026-12-01T15:57:51.245Z",
+      "error": "[Test Case Generation] Qwen/Ollama returned HTTP 500: {\"error\":\"llama-server startup failed after projector CPU offload retry: llama-server reported out-of-memory during startup: ggml_backend_cpu_buffer_type_alloc_buffer: failed to allocate buffer of size 4284481536\\nggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA_Host buffer of size 4284481536\\nerror loading model: unable to allocate CUDA_Host buffer\"} [Forensic evidence: C:\\Users\\dimman\\playwright-ai-framework\\artifacts\\workflows\\4d04d2ef-7711-408f-a08c-11e7628759e7\\forensics\\test-case-generation\\generation-1796140624250-a6674908-ae6a-43f6-8340-3f5d3254b9b9.json]"
     },
     "JIRA_TEST_CASE_SYNC": {
-      "status": "completed",
-      "startedAt": "2026-11-29T11:05:51.750Z",
-      "completedAt": "2026-11-29T11:05:51.780Z",
-      "updatedAt": "2026-11-29T11:05:51.780Z"
+      "status": "pending",
+      "updatedAt": "2026-12-01T15:57:04.245Z"
     },
     "QA_APPROVAL_GATE": {
-      "status": "failed",
-      "startedAt": "2026-11-29T11:05:51.788Z",
-      "updatedAt": "2026-11-29T11:18:44.418Z",
-      "error": "[QA Approval Gate] Blocked after 8/8 persisted iterations. Unresolved findings: ambiguity: TC-005 contains vague language; state the concrete user action and observable result. | ambiguity: TC-008 contains vague language; state the concrete user action and observable result."
+      "status": "pending",
+      "updatedAt": "2026-12-01T15:57:04.245Z"
     },
     "QWEN_GENERATION": {
       "status": "pending",
-      "updatedAt": "2026-11-29T11:05:51.783Z"
+      "updatedAt": "2026-12-01T15:57:04.245Z"
     },
     "GENERATED_CODE_REVIEW": {
       "status": "pending",
-      "updatedAt": "2026-11-29T11:05:51.783Z"
+      "updatedAt": "2026-12-01T15:57:04.245Z"
     },
     "GENERATED_CODE_VALIDATION": {
       "status": "pending",
-      "updatedAt": "2026-11-29T11:05:51.783Z"
+      "updatedAt": "2026-12-01T15:57:04.245Z"
     },
     "BEHAVIOR_VALIDATION": {
       "status": "pending",
-      "updatedAt": "2026-11-29T11:05:51.783Z"
+      "updatedAt": "2026-12-01T15:57:04.245Z"
     },
     "PLAYWRIGHT_EXECUTION": {
       "status": "pending",
-      "updatedAt": "2026-11-29T11:05:51.783Z"
+      "updatedAt": "2026-12-01T15:57:04.245Z"
     },
     "JIRA_TEST_CASE_RESULT_SYNC": {
       "status": "pending",
-      "updatedAt": "2026-11-29T11:05:51.783Z"
+      "updatedAt": "2026-12-01T15:57:04.245Z"
     },
     "JIRA_SCREENSHOT_SYNC": {
       "status": "pending",
-      "updatedAt": "2026-11-29T11:05:51.783Z"
+      "updatedAt": "2026-12-01T15:57:04.245Z"
     },
     "JIRA_COMMENT_SYNC": {
       "status": "pending",
-      "updatedAt": "2026-11-29T11:05:51.783Z"
+      "updatedAt": "2026-12-01T15:57:04.245Z"
     },
     "QA_REVIEW": {
       "status": "pending",
-      "updatedAt": "2026-11-29T11:05:51.783Z"
+      "updatedAt": "2026-12-01T15:57:04.245Z"
     },
     "REMEDIATION": {
       "status": "pending",
-      "updatedAt": "2026-11-29T11:05:51.783Z"
+      "updatedAt": "2026-12-01T15:57:04.245Z"
     },
     "REMEDIATION_EXECUTION": {
       "status": "pending",
-      "updatedAt": "2026-11-29T11:05:51.783Z"
+      "updatedAt": "2026-12-01T15:57:04.245Z"
     },
     "REMEDIATION_VERIFICATION": {
       "status": "pending",
-      "updatedAt": "2026-11-29T11:05:51.783Z"
+      "updatedAt": "2026-12-01T15:57:04.245Z"
     },
     "REMEDIATION_ESCALATED": {
       "status": "pending",
-      "updatedAt": "2026-11-29T11:05:51.783Z"
+      "updatedAt": "2026-12-01T15:57:04.245Z"
     },
     "JIRA_DONE_TRANSITION": {
       "status": "pending",
-      "updatedAt": "2026-11-29T11:05:51.783Z"
+      "updatedAt": "2026-12-01T15:57:04.245Z"
     },
     "WORKFLOW_STATE_VALIDATION": {
       "status": "pending",
-      "updatedAt": "2026-11-29T11:05:51.783Z"
+      "updatedAt": "2026-12-01T15:57:04.245Z"
     }
   },
   "data": {
@@ -98,461 +94,6 @@
       "status": "In Progress"
     },
     "generatedSpecStrategy": "bounded-v1",
-    "qaApprovalCoverageHash": "6f92b9a98cada8824ad2f9451cc8b58bd53c4f6f99094ba08a474464290ab550",
-    "testCaseLifecycle": {
-      "version": 1,
-      "module": "kan-99",
-      "updatedAt": "2026-11-29T11:05:51.778Z",
-      "cases": {
-        "TC-001": {
-          "testCaseId": "TC-001",
-          "title": "Locate all text input fields",
-          "module": "kan-99",
-          "requirementMapping": [
-            "Functional Acceptance Criteria - Locate all text input fields"
-          ],
-          "automationStatus": "VALIDATED",
-          "updatedAt": "2026-11-29T11:05:51.778Z",
-          "jiraIssueKey": "KAN-100"
-        },
-        "TC-002": {
-          "testCaseId": "TC-002",
-          "title": "Enter valid text into supported inputs",
-          "module": "kan-99",
-          "requirementMapping": [
-            "Functional Acceptance Criteria - Enter valid text into supported inputs"
-          ],
-          "automationStatus": "VALIDATED",
-          "updatedAt": "2026-11-29T11:05:51.778Z",
-          "jiraIssueKey": "KAN-101"
-        },
-        "TC-003": {
-          "testCaseId": "TC-003",
-          "title": "Verify entered values are persisted via Read Value",
-          "module": "kan-99",
-          "requirementMapping": [
-            "Functional Acceptance Criteria - Verify entered values are persisted"
-          ],
-          "automationStatus": "VALIDATED",
-          "updatedAt": "2026-11-29T11:05:51.778Z",
-          "jiraIssueKey": "KAN-102"
-        },
-        "TC-004": {
-          "testCaseId": "TC-004",
-          "title": "Verify disabled inputs cannot be modified",
-          "module": "kan-99",
-          "requirementMapping": [
-            "Functional Acceptance Criteria - Verify disabled inputs cannot be modified"
-          ],
-          "automationStatus": "VALIDATED",
-          "updatedAt": "2026-11-29T11:05:51.778Z",
-          "jiraIssueKey": "KAN-103"
-        },
-        "TC-005": {
-          "testCaseId": "TC-005",
-          "title": "Verify input state is reflected correctly in the UI",
-          "module": "kan-99",
-          "requirementMapping": [
-            "Functional Acceptance Criteria - Verify input state is reflected correctly in the UI"
-          ],
-          "automationStatus": "VALIDATED",
-          "updatedAt": "2026-11-29T11:05:51.778Z",
-          "jiraIssueKey": "KAN-104"
-        },
-        "TC-006": {
-          "testCaseId": "TC-006",
-          "title": "Negative/No-op case - Attempt to modify a disabled input field",
-          "module": "kan-99",
-          "requirementMapping": [
-            "Functional Acceptance Criteria - Verify disabled inputs cannot be modified"
-          ],
-          "automationStatus": "VALIDATED",
-          "updatedAt": "2026-11-29T11:05:51.778Z",
-          "jiraIssueKey": "KAN-105"
-        },
-        "TC-007": {
-          "testCaseId": "TC-007",
-          "title": "Verify field validation behavior on Submit",
-          "module": "kan-99",
-          "requirementMapping": [
-            "Functional Acceptance Criteria - Verify field validation behavior if present"
-          ],
-          "automationStatus": "VALIDATED",
-          "updatedAt": "2026-11-29T11:05:51.778Z",
-          "jiraIssueKey": "KAN-106"
-        },
-        "TC-008": {
-          "testCaseId": "TC-008",
-          "title": "Verify Playwright coverage code generation",
-          "module": "kan-99",
-          "requirementMapping": [
-            "Functional Acceptance Criteria - Generate Playwright coverage for discovered input controls"
-          ],
-          "automationStatus": "VALIDATED",
-          "updatedAt": "2026-11-29T11:05:51.778Z",
-          "jiraIssueKey": "KAN-107"
-        }
-      }
-    },
-    "testCasesHash": "1a221cf155d98c60a7d704769eee59c3dd94d77cfd448ebc08203ec1eb0bbbee",
-    "testCaseGeneration": {
-      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
-      "generatedAt": "2026-11-29T11:05:50.992Z",
-      "model": "qwen3.6:35b-a3b-coding-mtp-q4_K_M",
-      "testCasesHash": "1a221cf155d98c60a7d704769eee59c3dd94d77cfd448ebc08203ec1eb0bbbee",
-      "coverageHash": "6f92b9a98cada8824ad2f9451cc8b58bd53c4f6f99094ba08a474464290ab550",
-      "testCaseCount": 8,
-      "caseIds": [
-        "TC-001",
-        "TC-002",
-        "TC-003",
-        "TC-004",
-        "TC-005",
-        "TC-006",
-        "TC-007",
-        "TC-008"
-      ],
-      "scenarioCount": 7,
-      "forensicEvidence": "C:\\Users\\dimman\\playwright-ai-framework\\artifacts\\workflows\\4d04d2ef-7711-408f-a08c-11e7628759e7\\forensics\\test-case-generation\\generation-1795950144593-95678d22-1e35-4814-986b-f5b40d8c3448.json",
-      "artifacts": {
-        "testCases": "artifacts/kan-99/test-cases/test-cases.md",
-        "coverageMatrix": "artifacts/kan-99/test-cases/coverage-matrix.md",
-        "validationReport": "artifacts/kan-99/reviews/test-case-validation.md"
-      }
-    },
-    "testCaseTraceability": {
-      "version": 1,
-      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
-      "updatedAt": "2026-11-29T11:05:50.996Z",
-      "mappings": [
-        {
-          "testCaseId": "TC-001",
-          "sourceReferences": [
-            "Functional Acceptance Criteria - Locate all text input fields"
-          ],
-          "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
-          "jiraIssueKey": null,
-          "generatedSpec": null,
-          "playwrightResult": null
-        },
-        {
-          "testCaseId": "TC-002",
-          "sourceReferences": [
-            "Functional Acceptance Criteria - Enter valid text into supported inputs"
-          ],
-          "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
-          "jiraIssueKey": null,
-          "generatedSpec": null,
-          "playwrightResult": null
-        },
-        {
-          "testCaseId": "TC-003",
-          "sourceReferences": [
-            "Functional Acceptance Criteria - Verify entered values are persisted"
-          ],
-          "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
-          "jiraIssueKey": null,
-          "generatedSpec": null,
-          "playwrightResult": null
-        },
-        {
-          "testCaseId": "TC-004",
-          "sourceReferences": [
-            "Functional Acceptance Criteria - Verify disabled inputs cannot be modified"
-          ],
-          "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
-          "jiraIssueKey": null,
-          "generatedSpec": null,
-          "playwrightResult": null
-        },
-        {
-          "testCaseId": "TC-005",
-          "sourceReferences": [
-            "Functional Acceptance Criteria - Verify input state is reflected correctly in the UI"
-          ],
-          "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
-          "jiraIssueKey": null,
-          "generatedSpec": null,
-          "playwrightResult": null
-        },
-        {
-          "testCaseId": "TC-006",
-          "sourceReferences": [
-            "Functional Acceptance Criteria - Verify disabled inputs cannot be modified"
-          ],
-          "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
-          "jiraIssueKey": null,
-          "generatedSpec": null,
-          "playwrightResult": null
-        },
-        {
-          "testCaseId": "TC-007",
-          "sourceReferences": [
-            "Functional Acceptance Criteria - Verify field validation behavior if present"
-          ],
-          "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
-          "jiraIssueKey": null,
-          "generatedSpec": null,
-          "playwrightResult": null
-        },
-        {
-          "testCaseId": "TC-008",
-          "sourceReferences": [
-            "Functional Acceptance Criteria - Generate Playwright coverage for discovered input controls"
-          ],
-          "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
-          "jiraIssueKey": null,
-          "generatedSpec": null,
-          "playwrightResult": null
-        }
-      ]
-    },
-    "caseSyncResults": [
-      {
-        "id": "TC-001",
-        "issueKey": "KAN-100",
-        "created": false
-      },
-      {
-        "id": "TC-002",
-        "issueKey": "KAN-101",
-        "created": false
-      },
-      {
-        "id": "TC-003",
-        "issueKey": "KAN-102",
-        "created": false
-      },
-      {
-        "id": "TC-004",
-        "issueKey": "KAN-103",
-        "created": false
-      },
-      {
-        "id": "TC-005",
-        "issueKey": "KAN-104",
-        "created": false
-      },
-      {
-        "id": "TC-006",
-        "issueKey": "KAN-105",
-        "created": false
-      },
-      {
-        "id": "TC-007",
-        "issueKey": "KAN-106",
-        "created": false
-      },
-      {
-        "id": "TC-008",
-        "issueKey": "KAN-107",
-        "created": false
-      }
-    ],
-    "qaApprovalGate": {
-      "classification": "REQUIRES_REWORK",
-      "iterations": [
-        {
-          "iteration": 1,
-          "classification": "REQUIRES_REWORK",
-          "contentHash": "1a221cf155d98c60a7d704769eee59c3dd94d77cfd448ebc08203ec1eb0bbbee",
-          "findings": [
-            {
-              "category": "ambiguity",
-              "message": "TC-005 contains vague language; state the concrete user action and observable result.",
-              "testCaseIds": [
-                "TC-005"
-              ]
-            },
-            {
-              "category": "ambiguity",
-              "message": "TC-008 contains vague language; state the concrete user action and observable result.",
-              "testCaseIds": [
-                "TC-008"
-              ]
-            },
-            {
-              "category": "missing_assertions",
-              "message": "TC-008 needs an explicit, observable expected result/assertion.",
-              "testCaseIds": [
-                "TC-008"
-              ]
-            }
-          ],
-          "updatedAt": "2026-11-29T11:05:51.799Z"
-        },
-        {
-          "iteration": 2,
-          "classification": "REQUIRES_REWORK",
-          "contentHash": "011464f07d41521c0badac8bef07f9e6c3eae60216c72c4d17aba1813820c8d8",
-          "findings": [
-            {
-              "category": "ambiguity",
-              "message": "TC-005 contains vague language; state the concrete user action and observable result.",
-              "testCaseIds": [
-                "TC-005"
-              ]
-            },
-            {
-              "category": "ambiguity",
-              "message": "TC-008 contains vague language; state the concrete user action and observable result.",
-              "testCaseIds": [
-                "TC-008"
-              ]
-            }
-          ],
-          "updatedAt": "2026-11-29T11:07:15.592Z"
-        },
-        {
-          "iteration": 3,
-          "classification": "REQUIRES_REWORK",
-          "contentHash": "2004cbe21eba19c788ec597d5865a80f8ab6dffe92291926da0cebf7371765e0",
-          "findings": [
-            {
-              "category": "ambiguity",
-              "message": "TC-005 contains vague language; state the concrete user action and observable result.",
-              "testCaseIds": [
-                "TC-005"
-              ]
-            },
-            {
-              "category": "ambiguity",
-              "message": "TC-008 contains vague language; state the concrete user action and observable result.",
-              "testCaseIds": [
-                "TC-008"
-              ]
-            }
-          ],
-          "updatedAt": "2026-11-29T11:09:22.594Z"
-        },
-        {
-          "iteration": 4,
-          "classification": "REQUIRES_REWORK",
-          "contentHash": "0c4a43e1c4b5ccc51620e303ccbe384da6250a7f0fb6b3c126bcbd20212fc6ad",
-          "findings": [
-            {
-              "category": "ambiguity",
-              "message": "TC-005 contains vague language; state the concrete user action and observable result.",
-              "testCaseIds": [
-                "TC-005"
-              ]
-            },
-            {
-              "category": "ambiguity",
-              "message": "TC-008 contains vague language; state the concrete user action and observable result.",
-              "testCaseIds": [
-                "TC-008"
-              ]
-            }
-          ],
-          "updatedAt": "2026-11-29T11:11:15.924Z"
-        },
-        {
-          "iteration": 5,
-          "classification": "REQUIRES_REWORK",
-          "contentHash": "bf7ec031671301527a36cd60af32cc094449c915cbefc17018e24c748fa30284",
-          "findings": [
-            {
-              "category": "ambiguity",
-              "message": "TC-005 contains vague language; state the concrete user action and observable result.",
-              "testCaseIds": [
-                "TC-005"
-              ]
-            },
-            {
-              "category": "ambiguity",
-              "message": "TC-008 contains vague language; state the concrete user action and observable result.",
-              "testCaseIds": [
-                "TC-008"
-              ]
-            }
-          ],
-          "updatedAt": "2026-11-29T11:13:28.709Z"
-        },
-        {
-          "iteration": 6,
-          "classification": "REQUIRES_REWORK",
-          "contentHash": "6473bfdd171a0b2a4ea401860c2fef9768b78881cdb1beb9562dad7e1a127552",
-          "findings": [
-            {
-              "category": "ambiguity",
-              "message": "TC-005 contains vague language; state the concrete user action and observable result.",
-              "testCaseIds": [
-                "TC-005"
-              ]
-            },
-            {
-              "category": "ambiguity",
-              "message": "TC-008 contains vague language; state the concrete user action and observable result.",
-              "testCaseIds": [
-                "TC-008"
-              ]
-            }
-          ],
-          "updatedAt": "2026-11-29T11:14:59.200Z"
-        },
-        {
-          "iteration": 7,
-          "classification": "REQUIRES_REWORK",
-          "contentHash": "523646caad6d2ff3246a137092cba6c4a8f5220288224c129da11b7c4cbe6b4d",
-          "findings": [
-            {
-              "category": "ambiguity",
-              "message": "TC-005 contains vague language; state the concrete user action and observable result.",
-              "testCaseIds": [
-                "TC-005"
-              ]
-            },
-            {
-              "category": "ambiguity",
-              "message": "TC-008 contains vague language; state the concrete user action and observable result.",
-              "testCaseIds": [
-                "TC-008"
-              ]
-            }
-          ],
-          "updatedAt": "2026-11-29T11:16:22.350Z"
-        },
-        {
-          "iteration": 8,
-          "classification": "REQUIRES_REWORK",
-          "contentHash": "d22fb0922f9bca811846342cae30865fdcc6daf396dc1081506ea1ecfa2ded1e",
-          "findings": [
-            {
-              "category": "ambiguity",
-              "message": "TC-005 contains vague language; state the concrete user action and observable result.",
-              "testCaseIds": [
-                "TC-005"
-              ]
-            },
-            {
-              "category": "ambiguity",
-              "message": "TC-008 contains vague language; state the concrete user action and observable result.",
-              "testCaseIds": [
-                "TC-008"
-              ]
-            }
-          ],
-          "updatedAt": "2026-11-29T11:18:44.403Z"
-        }
-      ],
-      "contentHash": "d22fb0922f9bca811846342cae30865fdcc6daf396dc1081506ea1ecfa2ded1e",
-      "findings": [
-        {
-          "category": "ambiguity",
-          "message": "TC-005 contains vague language; state the concrete user action and observable result.",
-          "testCaseIds": [
-            "TC-005"
-          ]
-        },
-        {
-          "category": "ambiguity",
-          "message": "TC-008 contains vague language; state the concrete user action and observable result.",
-          "testCaseIds": [
-            "TC-008"
-          ]
-        }
-      ]
-    }
+    "qaApprovalCoverageHash": "6f92b9a98cada8824ad2f9451cc8b58bd53c4f6f99094ba08a474464290ab550"
   }
 }

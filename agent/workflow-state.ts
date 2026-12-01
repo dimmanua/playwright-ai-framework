@@ -303,8 +303,8 @@ export function invalidateWorkflowFrom(
     state.stages[downstreamStage] = { status: 'pending', updatedAt: timestamp };
   }
   const dataToClear: Partial<Record<WorkflowStage, string[]>> = {
-    PREPARATION: ['testCasesHash', 'testCaseGeneration', 'testCaseTraceability', 'qaApprovalGate', 'specHash', 'generatedCodeAttempts', 'generatedCodeReview', 'generatedCodeReviewHistory', 'generatedCodeValidation', 'behaviorValidation', 'playwrightResult', 'caseSyncResults', 'testCaseLifecycle', 'workflowStateValidation'],
-    TEST_CASES: ['testCasesHash', 'testCaseGeneration', 'testCaseTraceability', 'qaApprovalGate', 'specHash', 'generatedCodeAttempts', 'generatedCodeReview', 'generatedCodeReviewHistory', 'generatedCodeValidation', 'behaviorValidation', 'playwrightResult', 'caseSyncResults', 'testCaseLifecycle', 'workflowStateValidation'],
+    PREPARATION: ['testCasesHash', 'testCaseGeneration', 'testCaseArtifactState', 'testCaseTraceability', 'qaApprovalGate', 'qaApprovalCoverageHash', 'specHash', 'generatedCodeAttempts', 'generatedCodeReview', 'generatedCodeReviewHistory', 'generatedCodeValidation', 'behaviorValidation', 'playwrightResult', 'caseSyncResults', 'testCaseLifecycle', 'workflowStateValidation'],
+    TEST_CASES: ['testCasesHash', 'testCaseGeneration', 'testCaseArtifactState', 'testCaseTraceability', 'qaApprovalGate', 'qaApprovalCoverageHash', 'specHash', 'generatedCodeAttempts', 'generatedCodeReview', 'generatedCodeReviewHistory', 'generatedCodeValidation', 'behaviorValidation', 'playwrightResult', 'caseSyncResults', 'testCaseLifecycle', 'workflowStateValidation'],
     QA_APPROVAL_GATE: ['qaApprovalGate'],
     QWEN_GENERATION: ['specHash', 'generatedCodeAttempts', 'generatedCodeReview', 'generatedCodeReviewHistory', 'generatedCodeValidation', 'behaviorValidation', 'playwrightResult'],
     GENERATED_CODE_REVIEW: ['generatedCodeReview'],

@@ -272,23 +272,29 @@ export function mapGeneratedTestFile(
 
 export function getTestCaseTraceability(state: WorkflowState): Array<{
   testCaseId: string;
-  jiraIssueKey?: string;
-  specFile?: string;
-  testTitle?: string;
-  playwrightStatus?: TestCasePlaywrightStatus | TestCaseLifecycleStatus;
-  executionId?: string;
+  sourceReferences: string[];
+  testCaseFile: string;
+  jiraIssueKey: string | null;
+  specFile: string | null;
+  testTitle: string | null;
+  playwrightResult: TestCasePlaywrightResult | null;
+  playwrightStatus: TestCasePlaywrightStatus | TestCaseLifecycleStatus | null;
+  executionId: string | null;
 }> {
   const lifecycle = getTestCaseLifecycle(state);
   return Object.values(lifecycle?.cases || {}).map((record) => ({
     testCaseId: record.testCaseId,
-    jiraIssueKey: record.jiraIssueKey,
-    specFile: record.generatedTestFile,
-    testTitle: record.generatedTestTitle || record.playwrightResult?.testTitle,
+    sourceReferences: [...record.requirementMapping],
+    testCaseFile: `artifacts/${record.module}/test-cases/test-cases.md`,
+    jiraIssueKey: record.jiraIssueKey || null,
+    specFile: record.generatedTestFile || null,
+    testTitle: record.generatedTestTitle || record.playwrightResult?.testTitle || null,
+    playwrightResult: record.playwrightResult || null,
     playwrightStatus: record.playwrightResult?.status ||
       (record.automationStatus === 'BLOCKED' || record.automationStatus === 'FAILED'
         ? record.automationStatus
-        : undefined),
-    executionId: record.playwrightResult?.executionId,
+        : null),
+    executionId: record.playwrightResult?.executionId || null,
   }));
 }
 

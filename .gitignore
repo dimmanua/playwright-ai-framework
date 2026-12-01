@@ -8,4 +8,10 @@ artifacts/screenshots/
 /*report.md
 *report*
 !/readme-update-report.md
+!/traceability-consistency-fix-report.md
+!/qa-approval-convergence-investigation.md
+!/qa-approval-convergence-fix-report.md
+!/kan-99-qa-revalidation-report.md
+!/qa-revision-persistence-fix-report.md
+!/readme-evidence-taxonomy-update-report.md
 copilot-instructions.md

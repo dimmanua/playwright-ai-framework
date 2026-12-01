@@ -1,0 +1,18 @@
+{
+  "version": 1,
+  "issueKey": "KAN-99",
+  "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+  "startedAt": "2026-12-01T15:57:04.250Z",
+  "model": "qwen3.6:35b-a3b-coding-mtp-q4_K_M",
+  "endpoint": "http://localhost:11434/api/chat",
+  "outcome": "REJECTED",
+  "parserDiagnostics": {
+    "skipped": true,
+    "reason": "HTTP response was not successful."
+  },
+  "validationFindings": [],
+  "httpStatus": 500,
+  "rawHttpBody": "{\"error\":\"llama-server startup failed after projector CPU offload retry: llama-server reported out-of-memory during startup: ggml_backend_cpu_buffer_type_alloc_buffer: failed to allocate buffer of size 4284481536\\nggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA_Host buffer of size 4284481536\\nerror loading model: unable to allocate CUDA_Host buffer\"}",
+  "completedAt": "2026-12-01T15:57:51.243Z",
+  "rejectionReason": "[Test Case Generation] Qwen/Ollama returned HTTP 500: {\"error\":\"llama-server startup failed after projector CPU offload retry: llama-server reported out-of-memory during startup: ggml_backend_cpu_buffer_type_alloc_buffer: failed to allocate buffer of size 4284481536\\nggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA_Host buffer of size 4284481536\\nerror loading model: unable to allocate CUDA_Host buffer\"}"
+}
