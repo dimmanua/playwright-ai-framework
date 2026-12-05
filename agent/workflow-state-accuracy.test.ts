@@ -72,6 +72,28 @@ async function main() {
   assert.strictEqual(resumed.stages.WORKFLOW_STATE_VALIDATION.status, 'completed');
   assert.strictEqual((resumed.data.workflowSummary as { latestExecutionResult: string }).latestExecutionResult, 'PASSED');
 
+  const falsePositiveState = loadWorkflowState(path.join(tempDirectory, 'false-positive-state.json'), 'PARENT-2');
+  falsePositiveState.data.playwrightResult = { testStatus: 'PASSED' };
+  falsePositiveState.data.remediationIssueKeys = { 'id:BATCH-001': 'FP-1', 'id:TC-003': 'FP-2' };
+  falsePositiveState.data.remediationExecution = {
+    'FP-1': {
+      issueKey: 'FP-1', status: 'closed', currentStatus: 'closed', attempts: 1, totalAttempts: 1,
+      qwenSucceeded: true, playwrightSucceeded: false, disposition: 'NOT_APPLICABLE_FALSE_POSITIVE',
+      attemptHistory: [{ attempt: 1, startedAt: '2026-01-01T00:00:00.000Z', outcome: 'failed', qwenSucceeded: true, playwrightSucceeded: false }],
+    },
+    'FP-2': {
+      issueKey: 'FP-2', status: 'closed', currentStatus: 'closed', attempts: 0, totalAttempts: 0,
+      disposition: 'NOT_APPLICABLE_FALSE_POSITIVE', attemptHistory: [],
+    },
+  };
+  const falsePositiveEvidence = { parentJiraStatus: 'Done', remediationJiraStatuses: { 'FP-1': 'Done', 'FP-2': 'Done' } };
+  reconcileWorkflowState(falsePositiveState, falsePositiveEvidence);
+  const falsePositiveValidation = validateWorkflowStateAccuracy(falsePositiveState, falsePositiveEvidence);
+  assert.strictEqual(falsePositiveValidation.valid, true, falsePositiveValidation.findings.map((entry) => entry.message).join('; '));
+  assert.strictEqual((falsePositiveState.data.workflowSummary as { latestExecutionResult: string }).latestExecutionResult, 'PASSED');
+  delete (falsePositiveState.data.remediationExecution as Record<string, { disposition?: string }>)['FP-2'].disposition;
+  assert.ok(validateWorkflowStateAccuracy(falsePositiveState, falsePositiveEvidence).findings.some((entry) => entry.code === 'INVALID_CLOSED_STATE'));
+
   fs.rmSync(tempDirectory, { recursive: true, force: true });
   console.log('Workflow state accuracy validation tests passed.');
 }

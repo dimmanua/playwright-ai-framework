@@ -1,0 +1,66 @@
+{
+  "capturedAt": "2026-12-05T09:24:46.070Z",
+  "issues": {
+    "KAN-102": {
+      "summary": "TC-003: Verify entered values are persisted via Submit",
+      "updated": "2026-12-05T11:24:28.922+0200",
+      "labels": [
+        "qa-approval-approved",
+        "qa-factory",
+        "qa-factory-case-tc-003",
+        "qa-factory-execution-4d04d2ef-7711-408f-a08c-11e7628759e7",
+        "qa-factory-parent-kan-99"
+      ],
+      "description": "Requirement mapping: Verify entered values are persisted.Preconditions: Target page is loaded.Steps:1. Enter the synthetic text \"TestMovie123\" into the Movie name field.2. Click the \"Submit\" button.Expected: The result text for the Movie name scenario shows \"You entered: TestMovie123\".QA Factory MetadataParent Jira: KAN-99Test Case ID: TC-003Module: kan-99Requirement mapping: Verify entered values are persistedSource reference: KAN-99#TC-003Source file: artifacts/kan-99/test-cases/test-cases.mdAutomation status: BLOCKEDQA approval: APPROVEDQA approval iteration: 3Generated test file: tests/generated/kan-99/kan-99.batch-001.spec.tsGenerated test title: [TC-003] Verify entered values are persisted via Read ValuePlaywright result: Not run"
+    },
+    "KAN-105": {
+      "summary": "TC-006: Clear field functionality",
+      "updated": "2026-12-05T11:24:30.753+0200",
+      "labels": [
+        "qa-approval-approved",
+        "qa-factory",
+        "qa-factory-case-tc-006",
+        "qa-factory-execution-4d04d2ef-7711-408f-a08c-11e7628759e7",
+        "qa-factory-parent-kan-99"
+      ],
+      "description": "Requirement mapping: Verify Clear Field functionality.Preconditions: Target page is loaded.Steps:1. Enter the synthetic text \"TestMovie123\" into the Field to clear.2. Click the \"Clear\" button.Expected: The Field to clear is empty and its result text shows \"Field cleared ✓\".QA Factory MetadataParent Jira: KAN-99Test Case ID: TC-006Module: kan-99Requirement mapping: Verify Clear Field functionalitySource reference: KAN-99#TC-006Source file: artifacts/kan-99/test-cases/test-cases.mdAutomation status: BLOCKEDQA approval: APPROVEDQA approval iteration: 3Generated test file: tests/generated/kan-99/kan-99.batch-002.spec.tsGenerated test title: [TC-006] Clear field functionalityPlaywright result: Not run"
+    },
+    "KAN-107": {
+      "summary": "TC-008: Verify field validation behavior on empty submission",
+      "updated": "2026-12-05T11:24:31.783+0200",
+      "labels": [
+        "qa-approval-approved",
+        "qa-factory",
+        "qa-factory-case-tc-008",
+        "qa-factory-execution-4d04d2ef-7711-408f-a08c-11e7628759e7",
+        "qa-factory-parent-kan-99"
+      ],
+      "description": "Requirement mapping: Verify field validation behavior if present.Preconditions: Target page is loaded.Steps:1. Ensure the Movie name field is empty.2. Click the \"Submit\" button.Expected: The page stays on the same URL, the Movie name field remains empty, and the result text shows the validation message \"Please type a movie name first\".QA Factory MetadataParent Jira: KAN-99Test Case ID: TC-008Module: kan-99Requirement mapping: Verify field validation behavior if presentSource reference: KAN-99#TC-008Source file: artifacts/kan-99/test-cases/test-cases.mdAutomation status: BLOCKEDQA approval: APPROVEDQA approval iteration: 3Generated test file: tests/generated/kan-99/kan-99.batch-002.spec.tsGenerated test title: [TC-008] Verify field validation behavior on empty submissionPlaywright result: Not run"
+    },
+    "KAN-108": {
+      "summary": "TC-009: Generate Playwright coverage for discovered input controls",
+      "updated": "2026-12-05T11:24:32.244+0200",
+      "labels": [
+        "qa-approval-approved",
+        "qa-factory",
+        "qa-factory-case-tc-009",
+        "qa-factory-execution-4d04d2ef-7711-408f-a08c-11e7628759e7",
+        "qa-factory-parent-kan-99"
+      ],
+      "description": "Requirement mapping: Generate Playwright coverage for discovered input controls.Preconditions: Target page is loaded.Steps:1. Type \"Test1\" into the Movie name field, \"Test2\" into the Append text and press Tab field, and \"Test3\" into the Field to clear.2. Read the values of the Field with a value to read, the Readonly input, and the Disabled input without changing them.Expected: The Movie name field contains \"Test1\", the Append text and press Tab field contains \"Test2\", and the Field to clear contains \"Test3\". The Field with a value to read and the Readonly input are not editable and keep \"The Matrix\" and \"Read-only content\"; the Disabled input is disabled and keeps \"You can't type here\".QA Factory MetadataParent Jira: KAN-99Test Case ID: TC-009Module: kan-99Requirement mapping: Generate Playwright coverage for discovered input controlsSource reference: KAN-99#TC-009Source file: artifacts/kan-99/test-cases/test-cases.mdAutomation status: BLOCKEDQA approval: APPROVEDQA approval iteration: 3Generated test file: tests/generated/kan-99/kan-99.batch-002.spec.tsGenerated test title: [TC-009] Generate Playwright coverage for discovered input controlsPlaywright result: Not run"
+    }
+  },
+  "executionIssueCount": 9,
+  "executionIssueKeys": [
+    "KAN-100",
+    "KAN-101",
+    "KAN-102",
+    "KAN-103",
+    "KAN-104",
+    "KAN-105",
+    "KAN-106",
+    "KAN-107",
+    "KAN-108"
+  ],
+  "kanIssuesCreatedLast2h": []
+}

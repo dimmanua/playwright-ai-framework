@@ -32,6 +32,23 @@ export interface SpecBatchManifest {
   updatedAt: string;
 }
 
+/**
+ * Generation rules enforced by Behavior Validation (agent/behavior-validator.ts) and Playwright test
+ * isolation. Supplied to every bounded generation and repair task so known defects are not repeated.
+ */
+export const PLAYWRIGHT_BEHAVIOR_RULES = [
+  'Navigation: the first step of every test calls `await page.goto(BASE_URL)`, with BASE_URL declared once at the top of the file as the target URL. Never rely on navigation done by another test.',
+  'Isolation: every test creates all state it needs (typed values, clicks) inside itself. Never depend on data, focus, browser state or order of another test.',
+  'Static locators: every locator argument is a string literal written in the call. No selector variables, template literals, arrays of selectors, or loops that build locators; write one statement per control instead.',
+  'Unique targets: target each control by its discovered id (e.g. `page.locator(\'#controlId\')`). Do not use a broad selector such as `input[type="text"]` with .first()/.nth()/.last() for actions; Behavior Validation checks every control the base selector matches. Broad selectors are allowed only in toHaveCount assertions.',
+  'Discovered locators only: never use `text=...`, `role=...` or any locator that does not match a discovered control or a visible result element.',
+  'Disabled controls: never call fill, type, press, pressSequentially, clear, click, check or selectOption on them. Assert toBeDisabled(), not.toBeEditable() and toHaveValue(<current value>) instead.',
+  'Readonly controls: never call fill, type, press, pressSequentially or clear on them. Assert not.toBeEditable() and toHaveValue(<current value>) instead.',
+  'Typing: use pressSequentially(\'text\') or fill(\'text\') to enter characters; press(\'KeyA\') produces lowercase letters.',
+  'Assertions: assert only behavior listed in the approved case and the observed application capabilities (exact result texts, values, states). Do not assert focus, cursor position, alerts, dialogs or messages the application is not observed to produce.',
+  'No test.skip, test.fixme, test.only, waitForTimeout or hard-coded sleeps; at least one expect per test, inside step(...) blocks.',
+];
+
 export function sha256(value: string): string {
   return createHash('sha256').update(value).digest('hex');
 }
@@ -112,6 +129,44 @@ export function loadOrCreateSpecBatchManifest(
   return manifest;
 }
 
+/**
+ * Moves a persisted manifest aside (never deletes it) so the next generation creates a fresh one.
+ * Returns the archive path, or undefined when no manifest exists.
+ */
+export function archiveSpecBatchManifest(filePath: string, reason: string): string | undefined {
+  if (!fs.existsSync(filePath)) return undefined;
+  const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+  const archivePath = path.join(path.dirname(filePath), `manifest.superseded-${stamp}.json`);
+  const saved = JSON.parse(fs.readFileSync(filePath, 'utf8')) as Record<string, unknown>;
+  fs.writeFileSync(archivePath, `${JSON.stringify({ ...saved, supersededAt: new Date().toISOString(), supersededReason: reason }, null, 2)}\n`, 'utf8');
+  fs.unlinkSync(filePath);
+  return archivePath;
+}
+
+/**
+ * Archives the persisted manifest when it was built from different approved Test Cases or another
+ * execution. Such a manifest can never be reused (loadOrCreateSpecBatchManifest rejects it), and its
+ * "validated" batches describe specs for superseded cases.
+ */
+export function archiveStaleSpecBatchManifest(
+  filePath: string,
+  expected: { executionId: string; issueKey: string; testCasesHash: string },
+): string | undefined {
+  if (!fs.existsSync(filePath)) return undefined;
+  let saved: Partial<SpecBatchManifest>;
+  try {
+    saved = JSON.parse(fs.readFileSync(filePath, 'utf8')) as Partial<SpecBatchManifest>;
+  } catch {
+    return archiveSpecBatchManifest(filePath, 'Persisted manifest is not valid JSON.');
+  }
+  const reasons = [
+    saved.executionId !== expected.executionId ? `execution ${saved.executionId} != ${expected.executionId}` : '',
+    saved.issueKey !== expected.issueKey.toUpperCase() ? `issue ${saved.issueKey} != ${expected.issueKey.toUpperCase()}` : '',
+    saved.testCasesHash !== expected.testCasesHash ? `approved Test Cases hash ${saved.testCasesHash} != ${expected.testCasesHash}` : '',
+  ].filter(Boolean);
+  return reasons.length ? archiveSpecBatchManifest(filePath, `Stale manifest: ${reasons.join('; ')}`) : undefined;
+}
+
 export function saveSpecBatchManifest(filePath: string, manifest: SpecBatchManifest): void {
   manifest.updatedAt = new Date().toISOString();
   fs.mkdirSync(path.dirname(filePath), { recursive: true });
@@ -172,6 +227,11 @@ export function validateBatchSpecCaseIds(source: string, expectedIds: string[]):
     }
     const [id] = ids;
     if (!expected.has(id)) errors.push(`Unexpected Test Case ${id} appears in this batch.`);
+    if (!new RegExp(`^\\[${id}\\]\\s+`, 'i').test(match[2])) {
+      errors.push(`Test title for ${id} must begin with [${id}] followed by a descriptive title.`);
+      counts.set(id, (counts.get(id) || 0) + 1);
+      continue;
+    }
     counts.set(id, (counts.get(id) || 0) + 1);
   }
   for (const id of expected) {

@@ -5,6 +5,7 @@ import { execSync, spawnSync } from 'child_process';
 import * as dotenv from 'dotenv';
 import {
   buildTestCaseMetadata,
+  caseMetadataLabel,
   ExistingTestCaseIssue,
   parseTestCases,
   synchronizeTestCases,
@@ -13,6 +14,7 @@ import {
 import {
   collectReviewSnapshot,
   JiraArtifactLink,
+  ReviewArtifact,
   JiraReviewClient,
   JiraReviewIssuePayload,
   remediationIdentity,
@@ -83,9 +85,23 @@ import {
   validateQaApproval,
 } from './qa-approval-gate';
 import { generateTestCaseArtifacts } from './test-case-generation';
+import { BEHAVIOR_OBSERVATIONS_FILE } from './behavior-observer';
+import { CAPABILITY_RULES, describeCapabilityModel, loadCapabilityModel } from './capability-validator';
 import { normalizeUrlsInText, resolveDiscoveryTargetUrl } from './discovery-url';
+import { fetchJiraResponse, JiraRequestOptions } from './jira-transport';
 import {
+  executeJournaledJiraMutation,
+  JiraMutationOperationType,
+  JiraMutationReconciliation,
+  JiraMutationUncertainError,
+  listPendingJiraMutations,
+  recoverJiraMutation,
+} from './jira-mutation-journal';
+import {
+  archiveSpecBatchManifest,
+  archiveStaleSpecBatchManifest,
   BOUNDED_SPEC_STRATEGY,
+  PLAYWRIGHT_BEHAVIOR_RULES,
   isBatchReusable,
   invalidateSpecBatch,
   loadOrCreateSpecBatchManifest,
@@ -115,6 +131,14 @@ const JIRA_STORY_ISSUE_TYPE = process.env.JIRA_STORY_ISSUE_TYPE || 'Story';
 const JIRA_QA_REVIEW_ISSUE_TYPE = process.env.JIRA_QA_REVIEW_ISSUE_TYPE || 'Task';
 const JIRA_REMEDIATION_ISSUE_TYPE = process.env.JIRA_REMEDIATION_ISSUE_TYPE || 'Task';
 const MAX_QA_APPROVAL_ITERATIONS = 8;
+let activeMutationExecutionId: string | undefined;
+
+class JiraHttpError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'JiraHttpError';
+  }
+}
 
 if (!JIRA_BASE_URL || !JIRA_EMAIL || !JIRA_API_TOKEN) {
   console.error('[Jira] Missing JIRA_BASE_URL, JIRA_EMAIL, or JIRA_API_TOKEN in .env');
@@ -150,9 +174,9 @@ interface JiraIssueLink {
   };
 }
 
-async function jiraRequest(endpoint: string, options: RequestInit = {}) {
+async function jiraRequest(endpoint: string, options: JiraRequestOptions = {}) {
   const url = `${JIRA_BASE_URL}/rest/api/3${endpoint}`;
-  const res = await fetch(url, {
+  const res = await fetchJiraResponse(url, {
     ...options,
     headers: {
       Authorization: AUTH_HEADER,
@@ -164,7 +188,7 @@ async function jiraRequest(endpoint: string, options: RequestInit = {}) {
 
   if (!res.ok) {
     const errText = await res.text();
-    throw new Error(`Jira API error (${res.status}) on ${endpoint}: ${errText}`);
+    throw new JiraHttpError(`Jira API error (${res.status}) on ${endpoint}: ${errText}`);
   }
 
   if (res.status === 204) return null;
@@ -174,8 +198,105 @@ async function jiraRequest(endpoint: string, options: RequestInit = {}) {
   return JSON.parse(rawBody);
 }
 
+async function journalJiraMutation<T>(
+  operationType: JiraMutationOperationType,
+  targetEntity: string,
+  stableIdentity: Record<string, string | number>,
+  payload: unknown,
+  mutate: () => Promise<T>,
+  reconcile: () => Promise<JiraMutationReconciliation<T>>,
+): Promise<T> {
+  if (!activeMutationExecutionId) {
+    throw new Error('[Jira Mutation Journal] Cannot mutate Jira without an active execution identifier.');
+  }
+  return executeJournaledJiraMutation(
+    {
+      executionId: activeMutationExecutionId,
+      operationType,
+      targetEntity,
+      stableIdentity,
+      payload,
+    },
+    mutate,
+    reconcile,
+    { verifiedFailure: (error) => error instanceof JiraHttpError },
+  );
+}
+
+async function recoverPendingJiraMutations(executionId: string): Promise<void> {
+  const pending = listPendingJiraMutations(executionId);
+  for (const record of pending) {
+    const outcome = await recoverJiraMutation<unknown>(executionId, record.operationId, async () => {
+      const identity = record.stableIdentity;
+      if (record.operationType === 'issue-create') {
+        const label = String(identity.stableLabel || '');
+        const issueType = String(identity.issueType || '');
+        if (!label || !issueType) return { found: false, detail: 'Issue-create identity is incomplete.' };
+        const executionLabel = String(identity.executionLabel || '');
+        if (executionLabel && label.startsWith('qa-factory-case-')) {
+          const cases = await searchTestCasesByExecution(executionId);
+          const existing = cases.find((candidate) => candidate.labels?.includes(label));
+          if (existing) return { found: true, value: existing.key, result: existing.key };
+        }
+        const found = await jiraReviewClient.findIssueByLabel(issueType, label);
+        if (found) return { found: true, value: found.key, result: found.key };
+        return { found: false, detail: `No Jira issue found for stable label ${label}.` };
+      }
+
+      if (record.operationType === 'issue-link') {
+        const sourceKey = String(identity.sourceKey || '');
+        const targetKey = String(identity.targetKey || '');
+        const type = String(identity.linkType || '');
+        if (!sourceKey || !targetKey || !type) return { found: false, detail: 'Issue-link identity is incomplete.' };
+        const source = await jiraRequest(
+          `/issue/${encodeURIComponent(sourceKey)}?fields=issuelinks`,
+          { operationType: 'read' },
+        );
+        const found = (source.fields.issuelinks || []).some((link: JiraIssueLink) =>
+          link.type?.name?.toLowerCase() === type.toLowerCase() &&
+          [link.inwardIssue?.key, link.outwardIssue?.key].includes(targetKey),
+        );
+        return { found, detail: found ? undefined : 'Exact Jira issue link was not found.' };
+      }
+
+      if (record.operationType === 'comment-create') {
+        const issueKey = String(identity.issueKey || '');
+        const marker = String(identity.marker || '');
+        const found = issueKey && marker ? await hasCommentWithMarker(issueKey, marker) : false;
+        return { found, detail: found ? undefined : 'Comment marker was not found.' };
+      }
+
+      if (record.operationType === 'attachment-upload') {
+        const issueKey = String(identity.issueKey || '');
+        const filename = String(identity.filename || '');
+        const size = Number(identity.size);
+        const digest = String(identity.digest || '');
+        return findVerifiedAttachment(issueKey, filename, size, digest);
+      }
+
+      const issueKey = String(identity.issueKey || '');
+      const targetStatus = String(identity.targetStatus || '');
+      if (!issueKey || !targetStatus) return { found: false, detail: 'Transition identity is incomplete.' };
+      const issue = await jiraRequest(
+        `/issue/${encodeURIComponent(issueKey)}?fields=status`,
+        { operationType: 'read' },
+      );
+      const found = issue.fields.status?.name?.toLowerCase() === targetStatus.toLowerCase();
+      return { found, detail: found ? undefined : `Jira status has not reached ${targetStatus}.` };
+    });
+    console.info(
+      `[JIRA-MUTATION-RECOVERY] operationId=${record.operationId} ` +
+      `type=${record.operationType} result=${outcome.found ? 'reconciled' : 'unresolved'}`,
+    );
+    if (!outcome.found) {
+      throw new JiraMutationUncertainError(record.operationId, record.operationType);
+    }
+  }
+}
+
 async function jiraAgileRequest(endpoint: string): Promise<any> {
-  const response = await fetch(`${JIRA_BASE_URL}/rest/agile/1.0${endpoint}`, {
+  const response = await fetchJiraResponse(`${JIRA_BASE_URL}/rest/agile/1.0${endpoint}`, {
+    operationType: 'read',
     headers: { Authorization: AUTH_HEADER, Accept: 'application/json' },
   });
   if (!response.ok) throw new Error(`Jira Agile API error (${response.status}) on ${endpoint}: ${await response.text()}`);
@@ -251,7 +372,8 @@ async function getTicketByStatus(statusName: string): Promise<JiraIssue | null> 
 
 async function getTicketByKey(issueKey: string): Promise<JiraIssue> {
   const ticket = await jiraRequest(
-    `/issue/${encodeURIComponent(issueKey)}?fields=summary,description,status,project,issuetype,issuelinks`
+    `/issue/${encodeURIComponent(issueKey)}?fields=summary,description,status,project,issuetype,issuelinks`,
+    { operationType: 'read' },
   );
   if (ticket.fields.project?.key !== JIRA_PROJECT_KEY) {
     throw new Error(
@@ -317,6 +439,7 @@ async function searchTestCasesByExecution(executionId: string): Promise<Existing
   do {
     const data = await jiraRequest('/search/jql', {
       method: 'POST',
+      operationType: 'read-only-search',
       body: JSON.stringify({
         jql,
         maxResults: 100,
@@ -369,14 +492,15 @@ function getIssueKeyArgument(): string | undefined {
 
 async function transitionIssue(issueKey: string, targetStatusName: string): Promise<boolean> {
   const currentIssue = await jiraRequest(
-    `/issue/${encodeURIComponent(issueKey)}?fields=status`
+    `/issue/${encodeURIComponent(issueKey)}?fields=status`,
+    { operationType: 'read' },
   );
   if (currentIssue.fields.status?.name?.toLowerCase() === targetStatusName.toLowerCase()) {
     console.log(`[Jira] ${issueKey} is already ${targetStatusName}.`);
     return true;
   }
 
-  const { transitions } = await jiraRequest(`/issue/${issueKey}/transitions`);
+  const { transitions } = await jiraRequest(`/issue/${issueKey}/transitions`, { operationType: 'read' });
   const match = transitions.find(
     (transition: any) =>
       transition.name?.toLowerCase() === targetStatusName.toLowerCase() ||
@@ -386,12 +510,28 @@ async function transitionIssue(issueKey: string, targetStatusName: string): Prom
     console.warn(`[Jira] Transition "${targetStatusName}" not found for ${issueKey}`);
     return false;
   }
-  await jiraRequest(`/issue/${issueKey}/transitions`, {
-    method: 'POST',
-    body: JSON.stringify({ transition: { id: match.id } }),
-  });
+  await journalJiraMutation(
+    'workflow-transition',
+    `issue:${issueKey}`,
+    { issueKey, targetStatus: targetStatusName.toLowerCase() },
+    { transitionId: String(match.id), targetStatus: targetStatusName },
+    async () => jiraRequest(`/issue/${encodeURIComponent(issueKey)}/transitions`, {
+        method: 'POST',
+        operationType: 'workflow-transition' as const,
+        body: JSON.stringify({ transition: { id: match.id } }),
+      }),
+    async () => {
+      const issue = await jiraRequest(
+        `/issue/${encodeURIComponent(issueKey)}?fields=status`,
+        { operationType: 'read' },
+      );
+      const found = issue.fields.status?.name?.toLowerCase() === targetStatusName.toLowerCase();
+      return { found, detail: found ? undefined : `Jira status has not reached ${targetStatusName}.` };
+    },
+  );
   const updatedIssue = await jiraRequest(
-    `/issue/${encodeURIComponent(issueKey)}?fields=status`
+    `/issue/${encodeURIComponent(issueKey)}?fields=status`,
+    { operationType: 'read' },
   );
   const resultingStatus = updatedIssue.fields.status?.name;
   if (resultingStatus?.toLowerCase() !== targetStatusName.toLowerCase()) {
@@ -401,6 +541,52 @@ async function transitionIssue(issueKey: string, targetStatusName: string): Prom
   }
   console.log(`[Jira] ${issueKey} -> ${targetStatusName}`);
   return true;
+}
+
+async function ensureTestCaseLink(
+  issueKey: string,
+  parentKey: string,
+  verifyBeforeCreate = true,
+): Promise<void> {
+  if (verifyBeforeCreate) {
+    const source = await jiraRequest(
+      `/issue/${encodeURIComponent(issueKey)}?fields=issuelinks`,
+      { operationType: 'read' },
+    );
+    const exists = (source.fields.issuelinks || []).some((link: JiraIssueLink) =>
+      link.type?.name?.toLowerCase() === 'relates' &&
+      [link.inwardIssue?.key, link.outwardIssue?.key].includes(parentKey),
+    );
+    if (exists) return;
+  }
+
+  const linkPayload = {
+    type: { name: 'Relates' },
+    inwardIssue: { key: issueKey },
+    outwardIssue: { key: parentKey },
+  };
+  await journalJiraMutation(
+    'issue-link',
+    `issue:${issueKey}`,
+    { sourceKey: issueKey, targetKey: parentKey, linkType: 'Relates' },
+    linkPayload,
+    async () => jiraRequest('/issueLink', {
+      method: 'POST',
+      operationType: 'issue-link',
+      body: JSON.stringify(linkPayload),
+    }),
+    async () => {
+      const current = await jiraRequest(
+        `/issue/${encodeURIComponent(issueKey)}?fields=issuelinks`,
+        { operationType: 'read' },
+      );
+      const found = (current.fields.issuelinks || []).some((link: JiraIssueLink) =>
+        link.type?.name?.toLowerCase() === 'relates' &&
+        [link.inwardIssue?.key, link.outwardIssue?.key].includes(parentKey),
+      );
+      return { found, detail: found ? undefined : 'Exact Jira issue link was not found.' };
+    },
+  );
 }
 
 async function createTestCaseTicket(
@@ -416,30 +602,43 @@ async function createTestCaseTicket(
     executionId,
   });
   const summary = `${testCase.id}: ${testCase.title}`.slice(0, 250);
-  const created = await jiraRequest('/issue', {
-    method: 'POST',
-    body: JSON.stringify({
-      fields: {
-        project: { key: JIRA_PROJECT_KEY },
-        issuetype: { name: JIRA_TESTCASE_ISSUE_TYPE },
-        summary,
-        description: toADF(metadata.description),
-        labels: metadata.labels,
-      },
-    }),
-  });
+  const stableLabel = caseMetadataLabel(testCase.id);
+  const executionLabel = `qa-factory-execution-${executionId.toLowerCase()}`;
+  const createPayload = {
+    fields: {
+      project: { key: JIRA_PROJECT_KEY },
+      issuetype: { name: JIRA_TESTCASE_ISSUE_TYPE },
+      summary,
+      description: toADF(metadata.description),
+      labels: metadata.labels,
+    },
+  };
+  const createdKey = await journalJiraMutation(
+    'issue-create',
+    `project:${JIRA_PROJECT_KEY}`,
+    { stableLabel, executionLabel, issueType: JIRA_TESTCASE_ISSUE_TYPE },
+    createPayload,
+    async () => {
+      const created = await jiraRequest('/issue', {
+        method: 'POST',
+        operationType: 'issue-creation',
+        body: JSON.stringify(createPayload),
+      });
+      return created.key as string;
+    },
+    async () => {
+      const existing = (await searchTestCasesByExecution(executionId))
+        .find((candidate) => candidate.labels?.includes(stableLabel));
+      return existing
+        ? { found: true, value: existing.key, result: existing.key }
+        : { found: false, detail: `No Test Case issue found for ${stableLabel}.` };
+    },
+  );
 
-  await jiraRequest('/issueLink', {
-    method: 'POST',
-    body: JSON.stringify({
-      type: { name: 'Relates' },
-      inwardIssue: { key: created.key },
-      outwardIssue: { key: parentKey },
-    }),
-  });
+  await ensureTestCaseLink(createdKey, parentKey, false);
 
   return {
-    key: created.key,
+    key: createdKey,
     summary,
     description: metadata.description,
     labels: metadata.labels,
@@ -496,6 +695,7 @@ async function syncTestCaseLifecycleToJira(
     const summary = `${testCase.id}: ${testCase.title}`.slice(0, 250);
     await jiraRequest(`/issue/${encodeURIComponent(record.jiraIssueKey)}`, {
       method: 'PUT',
+      operationType: 'field-replacement',
       body: JSON.stringify({ fields: { summary, description: toADF(metadata.description), labels } }),
     });
     record.jiraMetadataHash = metadataHash;
@@ -514,17 +714,32 @@ function testCaseLifecycleCounts(state: WorkflowState): Record<string, number> {
 }
 
 async function addCommentToIssue(issueKey: string, commentText: string) {
-  await jiraRequest(`/issue/${issueKey}/comment`, {
-    method: 'POST',
-    body: JSON.stringify({ body: toADF(commentText) }),
-  });
+  const marker = commentText.match(/(?:QA-FACTORY-[A-Z0-9:-]+|Execution ID:\s*[A-Za-z0-9-]+)/i)?.[0]
+    || `qa-comment-${sha256(commentText).slice(0, 20)}`;
+  const payload = { body: toADF(commentText) };
+  await journalJiraMutation(
+    'comment-create',
+    `issue:${issueKey}`,
+    { issueKey, marker },
+    payload,
+    async () => jiraRequest(`/issue/${encodeURIComponent(issueKey)}/comment`, {
+      method: 'POST',
+      operationType: 'comment-creation',
+      body: JSON.stringify(payload),
+    }),
+    async () => {
+      const found = await hasCommentWithMarker(issueKey, marker);
+      return { found, detail: found ? undefined : `Comment marker was not found: ${marker}.` };
+    },
+  );
 }
 
 async function hasCommentWithMarker(issueKey: string, marker: string): Promise<boolean> {
   let startAt = 0;
   while (true) {
     const data = await jiraRequest(
-      `/issue/${encodeURIComponent(issueKey)}/comment?startAt=${startAt}&maxResults=100`
+      `/issue/${encodeURIComponent(issueKey)}/comment?startAt=${startAt}&maxResults=100`,
+      { operationType: 'read' },
     );
     const comments = data.comments || [];
     if (comments.some((comment: any) => extractTextFromADF(comment.body).includes(marker))) {
@@ -540,41 +755,50 @@ async function uploadJiraAttachment(
   filePath: string,
   filename = path.basename(filePath),
 ): Promise<{ filename: string; size: number; url?: string }> {
-  const form = new FormData();
   const fileBuffer = fs.readFileSync(filePath);
+  const digest = sha256(fileBuffer);
   const contentType = path.extname(filename).toLowerCase() === '.png'
     ? 'image/png'
     : path.extname(filename).toLowerCase() === '.md'
       ? 'text/markdown'
       : 'application/octet-stream';
-  const blob = new Blob([fileBuffer], { type: contentType });
-  form.append('file', blob, filename);
-
-  const res = await fetch(`${JIRA_BASE_URL}/rest/api/3/issue/${issueKey}/attachments`, {
-    method: 'POST',
-    headers: {
-      Authorization: AUTH_HEADER,
-      'X-Atlassian-Token': 'no-check',
+  const identity = { issueKey, filename, size: fileBuffer.length, digest };
+  return journalJiraMutation<{ filename: string; size: number; url?: string }>(
+    'attachment-upload',
+    `issue:${issueKey}`,
+    identity,
+    { filename, size: fileBuffer.length, digest },
+    async () => {
+      const form = new FormData();
+      const blob = new Blob([fileBuffer], { type: contentType });
+      form.append('file', blob, filename);
+      const response = await fetchJiraResponse(`${JIRA_BASE_URL}/rest/api/3/issue/${encodeURIComponent(issueKey)}/attachments`, {
+        method: 'POST',
+        operationType: 'attachment-upload',
+        headers: {
+          Authorization: AUTH_HEADER,
+          'X-Atlassian-Token': 'no-check',
+        },
+        body: form,
+      });
+      if (!response.ok) {
+        throw new JiraHttpError(`[Jira] Failed to attach ${filePath}: ${await response.text()}`);
+      }
+      const uploaded = await response.json();
+      const attachment = Array.isArray(uploaded)
+        ? uploaded.find((item: any) => item.filename === filename)
+        : undefined;
+      const content = attachment?.content || attachment?.self;
+      return {
+        filename,
+        size: typeof attachment?.size === 'number' ? attachment.size : fileBuffer.length,
+        url: typeof content === 'string'
+          ? content.startsWith('http') ? content : `${JIRA_BASE_URL}${content}`
+          : undefined,
+      };
     },
-    body: form,
-  });
-
-  if (!res.ok) {
-    throw new Error(`[Jira] Failed to attach ${filePath}: ${await res.text()}`);
-  }
-
-  const uploaded = await res.json();
-  const attachment = Array.isArray(uploaded)
-    ? uploaded.find((item: any) => item.filename === filename)
-    : undefined;
-  const content = attachment?.content || attachment?.self;
-  return {
-    filename,
-    size: typeof attachment?.size === 'number' ? attachment.size : fileBuffer.length,
-    url: typeof content === 'string'
-      ? content.startsWith('http') ? content : `${JIRA_BASE_URL}${content}`
-      : undefined,
-  };
+    () => findVerifiedAttachment(issueKey, filename, fileBuffer.length, digest),
+  );
 }
 
 async function attachScreenshot(issueKey: string, filePath: string) {
@@ -589,13 +813,42 @@ interface JiraAttachment {
 
 async function getIssueAttachments(issueKey: string): Promise<JiraAttachment[]> {
   const issue = await jiraRequest(
-    `/issue/${encodeURIComponent(issueKey)}?fields=attachment`
+    `/issue/${encodeURIComponent(issueKey)}?fields=attachment`,
+    { operationType: 'read' },
   );
   return (issue.fields.attachment || []).map((attachment: JiraAttachment) => ({
     filename: attachment.filename,
     size: attachment.size,
     content: attachment.content,
   }));
+}
+
+async function findVerifiedAttachment(
+  issueKey: string,
+  filename: string,
+  size: number,
+  digest: string,
+): Promise<JiraMutationReconciliation<{ filename: string; size: number; url?: string }>> {
+  const candidates = (await getIssueAttachments(issueKey))
+    .filter((attachment) => attachment.filename === filename && attachment.size === size);
+  for (const attachment of candidates) {
+    if (!attachment.content) continue;
+    const contentUrl = new URL(attachment.content, `${JIRA_BASE_URL}/`);
+    if (contentUrl.origin !== new URL(JIRA_BASE_URL).origin) continue;
+    const response = await fetchJiraResponse(contentUrl.toString(), {
+      operationType: 'read',
+      headers: { Authorization: AUTH_HEADER },
+    });
+    if (!response.ok) continue;
+    if (sha256(Buffer.from(await response.arrayBuffer())) === digest) {
+      return {
+        found: true,
+        value: { filename, size, url: contentUrl.toString() },
+        result: filename,
+      };
+    }
+  }
+  return { found: false, detail: 'No attachment matched filename, size, and content digest.' };
 }
 
 interface TestCaseResultSyncRecord {
@@ -645,6 +898,7 @@ async function synchronizeTestCaseResults(
 
       const issue = await jiraRequest(
         `/issue/${encodeURIComponent(record.jiraIssueKey)}?fields=status,labels`,
+        { operationType: 'read' },
       );
       sync.jiraStatus = issue.fields.status?.name;
       const statusLabel = `test-case-result-${result.toLowerCase()}`;
@@ -654,6 +908,7 @@ async function synchronizeTestCaseResults(
       ])];
       await jiraRequest(`/issue/${encodeURIComponent(record.jiraIssueKey)}`, {
         method: 'PUT',
+        operationType: 'field-replacement',
         body: JSON.stringify({ fields: { labels } }),
       });
       sync.statusLabelUpdated = true;
@@ -799,6 +1054,7 @@ async function searchRemediationIssues(
   do {
     const data = await jiraRequest('/search/jql', {
       method: 'POST',
+      operationType: 'read-only-search',
       body: JSON.stringify({
         jql,
         maxResults: 100,
@@ -849,6 +1105,7 @@ const jiraRemediationClient: RemediationExecutionClient = {
   async updateDescription(issueKey, description) {
     await jiraRequest(`/issue/${encodeURIComponent(issueKey)}`, {
       method: 'PUT',
+      operationType: 'field-replacement',
       body: JSON.stringify({ fields: { description: toADF(description) } }),
     });
   },
@@ -856,11 +1113,13 @@ const jiraRemediationClient: RemediationExecutionClient = {
   async addLabel(issueKey, label) {
     const current = await jiraRequest(
       `/issue/${encodeURIComponent(issueKey)}?fields=labels`,
+      { operationType: 'read' },
     );
     const labels: string[] = current.fields.labels || [];
     if (labels.includes(label)) return;
     await jiraRequest(`/issue/${encodeURIComponent(issueKey)}`, {
       method: 'PUT',
+      operationType: 'field-mutation',
       body: JSON.stringify({ update: { labels: [{ add: label }] } }),
     });
   },
@@ -905,6 +1164,7 @@ const jiraReviewClient: JiraReviewClient = {
       ].join(' AND ');
       const data = await jiraRequest('/search/jql', {
         method: 'POST',
+        operationType: 'read-only-search',
         body: JSON.stringify({
           jql,
           maxResults: 100,
@@ -934,28 +1194,52 @@ const jiraReviewClient: JiraReviewClient = {
   },
 
   async createIssue(payload: JiraReviewIssuePayload) {
-    const created = await jiraRequest('/issue', {
-      method: 'POST',
-      body: JSON.stringify({
-        fields: {
-          project: { key: JIRA_PROJECT_KEY },
-          issuetype: { name: payload.issueType },
-          summary: payload.summary,
-          description: toADFWithLinks(payload.description, payload.links),
-          labels: payload.labels,
-        },
-      }),
-    });
-    return created.key as string;
+    const stableLabel = payload.labels.find((label) =>
+      label.startsWith('qa-factory-review-') || label.startsWith('qa-factory-remediation-'),
+    );
+    if (!stableLabel || !activeMutationExecutionId) {
+      throw new Error('[Jira Mutation Journal] QA Review/Remediation creation is missing its stable execution identity.');
+    }
+    const createPayload = {
+      fields: {
+        project: { key: JIRA_PROJECT_KEY },
+        issuetype: { name: payload.issueType },
+        summary: payload.summary,
+        description: toADFWithLinks(payload.description, payload.links),
+        labels: payload.labels,
+      },
+    };
+    return journalJiraMutation(
+      'issue-create',
+      `project:${JIRA_PROJECT_KEY}`,
+      { stableLabel, issueType: payload.issueType },
+      createPayload,
+      async () => {
+        const created = await jiraRequest('/issue', {
+          method: 'POST',
+          operationType: 'issue-creation',
+          body: JSON.stringify(createPayload),
+        });
+        return created.key as string;
+      },
+      async () => {
+        const existing = await jiraReviewClient.findIssueByLabel(payload.issueType, stableLabel);
+        return existing
+          ? { found: true, value: existing.key, result: existing.key }
+          : { found: false, detail: `No Jira issue found for stable label ${stableLabel}.` };
+      },
+    );
   },
 
   async updateIssue(issueKey: string, payload: JiraReviewIssuePayload) {
     const current = await jiraRequest(
-      `/issue/${encodeURIComponent(issueKey)}?fields=labels`
+      `/issue/${encodeURIComponent(issueKey)}?fields=labels`,
+      { operationType: 'read' },
     );
     const labels = [...new Set([...(current.fields.labels || []), ...payload.labels])];
     await jiraRequest(`/issue/${encodeURIComponent(issueKey)}`, {
       method: 'PUT',
+      operationType: 'field-replacement',
       body: JSON.stringify({
         fields: {
           summary: payload.summary,
@@ -968,7 +1252,8 @@ const jiraReviewClient: JiraReviewClient = {
 
   async getIssueLinks(issueKey: string) {
     const source = await jiraRequest(
-      `/issue/${encodeURIComponent(issueKey)}?fields=issuelinks`
+      `/issue/${encodeURIComponent(issueKey)}?fields=issuelinks`,
+      { operationType: 'read' },
     );
     return (source.fields.issuelinks || []).map((link: JiraIssueLink) => ({
       type: link.type?.name || '',
@@ -978,18 +1263,41 @@ const jiraReviewClient: JiraReviewClient = {
   },
 
   async createRelatesLink(sourceKey: string, targetKey: string) {
-    await jiraRequest('/issueLink', {
-      method: 'POST',
-      body: JSON.stringify({
-        type: { name: 'Relates' },
-        inwardIssue: { key: sourceKey },
-        outwardIssue: { key: targetKey },
+    const payload = {
+      type: { name: 'Relates' },
+      inwardIssue: { key: sourceKey },
+      outwardIssue: { key: targetKey },
+    };
+    await journalJiraMutation(
+      'issue-link',
+      `issue:${sourceKey}`,
+      { sourceKey, targetKey, linkType: 'Relates' },
+      payload,
+      async () => jiraRequest('/issueLink', {
+        method: 'POST',
+        operationType: 'issue-link',
+        body: JSON.stringify(payload),
       }),
-    });
+      async () => {
+        const source = await jiraRequest(
+          `/issue/${encodeURIComponent(sourceKey)}?fields=issuelinks`,
+          { operationType: 'read' },
+        );
+        const found = (source.fields.issuelinks || []).some((link: JiraIssueLink) =>
+          link.type?.name?.toLowerCase() === 'relates' &&
+          [link.inwardIssue?.key, link.outwardIssue?.key].includes(targetKey),
+        );
+        return { found, detail: found ? undefined : 'Exact Jira issue link was not found.' };
+      },
+    );
     console.log(`[Jira] Linked ${sourceKey} relates to ${targetKey}.`);
   },
 
-  async attachArtifact(issueKey, artifact, attachmentName) {
+  async attachArtifact(
+    issueKey: string,
+    artifact: ReviewArtifact,
+    attachmentName: string,
+  ): Promise<{ filename: string; size: number; url?: string }> {
     const size = fs.statSync(artifact.filePath).size;
     const existing = (await getIssueAttachments(issueKey)).find(
       (attachment) => attachment.filename === attachmentName && attachment.size === size,
@@ -1065,12 +1373,38 @@ function runDiscoveryAnalyzer(scriptPath: string, targetUrl: string): { ok: bool
 }
 
 /**
+ * Records observed application behavior (control states and action responses) for capability-
+ * constrained test-case generation and QA approval. Not part of the discovery fingerprint, so
+ * producing it never invalidates completed stages. Failure degrades capability checks to the
+ * static selectors.json evidence and is logged, not thrown.
+ */
+function ensureBehaviorObservations(artifactDir: string, targetUrl: string | undefined, refresh = false): void {
+  const observationsFile = path.join(artifactDir, BEHAVIOR_OBSERVATIONS_FILE);
+  if (!targetUrl || (!refresh && fs.existsSync(observationsFile))) return;
+  console.log('[Discovery] Running behavior-observer...');
+  const runnerPath = path.resolve('node_modules', 'ts-node', 'dist', 'bin.js');
+  const result = spawnSync(process.execPath, [runnerPath, 'agent/behavior-observer.ts', targetUrl, observationsFile], {
+    encoding: 'utf-8',
+    maxBuffer: 10 * 1024 * 1024,
+    windowsHide: true,
+  });
+  const output = `${result.stdout || ''}\n${result.stderr || ''}`.trim();
+  if (result.status === 0 && !result.error) {
+    console.log(output);
+  } else {
+    console.warn(`[Discovery] behavior-observer failed; capability checks fall back to selectors.json only. ${(result.error?.message || output).slice(-1500)}`);
+  }
+}
+
+/**
  * PHASE 1: Discovery & Brief generation for Copilot (Senior QA Architect)
  */
 async function prepareForCopilot(issue: JiraIssue) {
   const owned = beginOrResumeWorkflow(toActiveStory(issue));
   const statePath = owned.statePath;
   const state = owned.state;
+  activeMutationExecutionId = state.executionId;
+  await recoverPendingJiraMutations(state.executionId);
   if (process.argv.includes('--regenerate-discovery')) {
     invalidateWorkflowFrom(state, statePath, 'PREPARATION');
   }
@@ -1135,6 +1469,7 @@ async function performPreparation(issue: JiraIssue) {
       fs.copyFileSync('agent/output/selectors.json', selectorsArtifact);
     }
   }
+  ensureBehaviorObservations(artifactDir, targetUrl, true);
 
   const siteMapData = fs.existsSync(siteMapArtifact)
     ? JSON.parse(fs.readFileSync(siteMapArtifact, 'utf8')) as { requestedUrl?: string; finalUrl?: string; httpStatus?: number; title?: string; headings?: string[] }
@@ -1204,6 +1539,8 @@ async function executeFromCopilotCases(issue: JiraIssue) {
   }
   const statePath = owned.statePath;
   const state = owned.state;
+  activeMutationExecutionId = state.executionId;
+  await recoverPendingJiraMutations(state.executionId);
   const regenerateQwen = process.argv.includes('--regenerate-qwen');
   const rerunPlaywright = process.argv.includes('--rerun-playwright');
   if (regenerateQwen && process.argv.includes('--skip-qwen')) {
@@ -1260,6 +1597,7 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
       invalidateWorkflowFrom(state, statePath, 'TEST_CASES');
     }
     await runWorkflowStage(state, statePath, 'TEST_CASES', async () => {
+      ensureBehaviorObservations(artifactDir, targetUrl);
       const generated = await generateTestCaseArtifacts({
         issueKey: issue.key,
         executionId: state.executionId,
@@ -1381,10 +1719,13 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
       ? [...savedApproval.iterations]
       : [];
     let iteration = Math.max(0, ...iterations.map((record) => record.iteration)) + 1;
+    ensureBehaviorObservations(artifactDir, targetUrl);
+    const capabilityModel = loadCapabilityModel(artifactDir);
+    console.log(`[QA APPROVAL] Capability evidence: ${capabilityModel ? `${capabilityModel.source} (${capabilityModel.controls.length} controls, ${capabilityModel.actions.length} observed actions)` : 'none'}.`);
     while (true) {
       testCasesContent = fs.readFileSync(testCasesFile, 'utf-8');
       testCasesHash = sha256(testCasesContent);
-      const findings = validateQaApproval(testCasesContent, coverageMatrix, issue.key, sourceFile);
+      const findings = validateQaApproval(testCasesContent, coverageMatrix, issue.key, sourceFile, capabilityModel);
       let revisedCases: TestCaseDefinition[] = [];
       try {
         revisedCases = parseTestCases(testCasesContent, issue.key, sourceFile);
@@ -1443,6 +1784,13 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
         '- Do not invent requirements, UI behavior, selectors, or scenarios. Use only the Jira requirements, discovery artifacts, current test cases, and coverage matrix in context.',
         '- Correct every listed finding. Make each case unambiguous with an observable Expected assertion; ensure the coverage matrix maps every scenario and case; include a valid negative/no-op case when supported by the provided requirement/discovery evidence.',
         '- Keep Markdown headings in the exact `## TC-###: Title` format.',
+        '- Resolve every Capability Mismatch by rewriting the affected Preconditions, Steps and Expected result to match the observed application behavior below, while keeping the case ID, title intent where possible, and requirement mapping.',
+        '',
+        '## Capability Rules',
+        ...CAPABILITY_RULES.map((rule, index) => `${index + 1}. ${rule}`),
+        '',
+        '## Observed Application Capabilities (authoritative)',
+        describeCapabilityModel(capabilityModel).slice(0, 8000),
         '',
         '## QA Approval Findings',
         ...findings.map((finding) => `- [${finding.category}] ${finding.message}`),
@@ -1542,6 +1890,9 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
         onTestCaseMapped,
       );
     }
+    for (const result of results) {
+      if (!result.created) await ensureTestCaseLink(result.issueKey, issue.key);
+    }
     state.data.caseSyncResults = results;
     associateTestCaseIssues(state, results);
     saveWorkflowState(statePath, state);
@@ -1555,6 +1906,13 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
     throw new Error('[STATE] Jira Test Case synchronization has no saved result.');
   }
   associateTestCaseIssues(state, caseSyncResults);
+  if (process.argv.includes('--stop-after-qa-approval')) {
+    saveWorkflowState(statePath, state);
+    // Push approved Test Case content to the existing Jira issues (hash-gated PUT; never creates issues).
+    await syncTestCaseLifecycleToJira(issue.key, testCases, existingTestCases, state, statePath);
+    console.log('[Pipeline] Requested stop after QA_APPROVAL_GATE and Jira Test Case synchronization; QWEN_GENERATION and later stages were not started.');
+    return;
+  }
   await syncTestCaseLifecycleToJira(issue.key, testCases, existingTestCases, state, statePath);
 
   console.log(`\n=== [PHASE 2: QWEN IMPLEMENTATION, VALIDATION & RUN] ${issue.key}: ${issue.fields.summary} ===`);
@@ -1571,6 +1929,24 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
   const rawSelectorsPath = path.join(artifactDir, 'selectors.json');
   const validationRetryTaskFile = path.join(artifactDir, 'tasks', 'QA-001-validation-retry.md');
   const skipQwen = process.argv.includes('--skip-qwen');
+  if (boundedGeneration) {
+    // A manifest built from superseded approved Test Cases (or an explicit regeneration request)
+    // must not be reused: archive it and restart code generation from QWEN_GENERATION.
+    const archivedManifest = process.argv.includes('--regenerate-qwen')
+      ? archiveSpecBatchManifest(batchManifestPath, 'Regeneration requested (--regenerate-qwen).')
+      : archiveStaleSpecBatchManifest(batchManifestPath, { executionId: state.executionId, issueKey: issue.key, testCasesHash });
+    if (archivedManifest) {
+      console.log(`[STATE] Spec batch manifest superseded; archived to ${archivedManifest}. Restarting from QWEN_GENERATION.`);
+      if (skipQwen) {
+        throw new Error('[STATE] Approved Test Cases changed since spec generation, but --skip-qwen prevents regeneration.');
+      }
+      invalidateWorkflowFrom(state, statePath, 'QWEN_GENERATION');
+      delete state.data.generatedSpecBatchManifestHash;
+      delete state.data.specHashes;
+      state.data.generatedCodeBatchReviews = {};
+      saveWorkflowState(statePath, state);
+    }
+  }
   if (!boundedGeneration && state.stages.QWEN_GENERATION.status === 'completed' && !fs.existsSync(specFile)) {
     throw new Error(`[STATE] QWEN_GENERATION is marked completed but its spec is missing: ${specFile}`);
   }
@@ -1690,6 +2066,14 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
     if (coverageErrors.length) throw new Error(`[Batch manifest] ${coverageErrors.join(' ')}`);
     manifest.aggregateStatus = 'in_progress';
     saveSpecBatchManifest(batchManifestPath, manifest);
+    const behaviorGuidance = [
+      '',
+      '## Mandatory generation rules (enforced by Behavior Validation before Playwright runs)',
+      ...PLAYWRIGHT_BEHAVIOR_RULES.map((rule, index) => `${index + 1}. ${rule}`),
+      '',
+      '## Observed application capabilities (authoritative: control states, initial values, action responses)',
+      describeCapabilityModel(loadCapabilityModel(artifactDir)).slice(0, 6000),
+    ];
     for (const batch of manifest.batches) {
       const batchPath = path.resolve(batch.specFile);
       const previousBatchHash = batch.sourceHash;
@@ -1710,6 +2094,7 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
         `- Use discovered selectors from ${compactSelectorsFile}.`,
         `- Include meaningful assertions for every test. Do not skip/fixme any approved case.`,
         `- Output the complete file using ===FILE: ${batch.specFile.replace(/\\/g, '/')}=== ... ===END_FILE===.`,
+        ...behaviorGuidance,
       ].join('\n'), 'utf8');
 
       if (isBatchReusable(batch, fs.existsSync(batchPath), fs.existsSync(batchPath) ? sha256File(batchPath) : undefined)) continue;
@@ -1733,6 +2118,7 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
               ...batch.testCaseIds.map((id) => `- Approved case: ${id}`),
               'Diagnostics:', ...diagnostics.map((item) => `- ${item}`),
               `Use exact file block: ===FILE: ${batch.specFile.replace(/\\/g, '/')}=== ... ===END_FILE===`,
+              ...behaviorGuidance,
             ].join('\n'), 'utf8');
           }
           const command = `npx.cmd ts-node agent/ask-qwen.ts --task "${retryTask}" --context "${batchCasesFile},${compactSelectorsFile},tests/fixtures/step-screenshot-fixture.ts" --summary "${summaryFile}"`;
@@ -2219,6 +2605,10 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
   if (persistedBehaviorValidation?.status !== 'passed') {
     throw new Error('[STATE] Behavior validation is not recorded as passed; refusing Playwright execution.');
   }
+  if (process.argv.includes('--stop-after-behavior-validation')) {
+    console.log('[Pipeline] Requested stop after BEHAVIOR_VALIDATION; Playwright was not started.');
+    return;
+  }
 
   interface PlaywrightResult {
     testStatus: string;
@@ -2474,6 +2864,7 @@ async function performExecution(issue: JiraIssue, state: WorkflowState, statePat
     const remediationIssues = await searchAllRemediationIssues(issue.key, state.executionId);
     const parentStatus = await jiraRequest(
       `/issue/${encodeURIComponent(issue.key)}?fields=status`,
+      { operationType: 'read' },
     );
     const evidence: WorkflowStateValidationEvidence = {
       parentJiraStatus: parentStatus.fields.status?.name,

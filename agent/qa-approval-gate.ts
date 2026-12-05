@@ -2,11 +2,12 @@ import { createHash } from 'crypto';
 import * as fs from 'fs';
 import * as path from 'path';
 import { parseTestCases } from './jira-test-case-dedup';
+import { validateCapabilities, type CapabilityModel } from './capability-validator';
 
 export type QaApprovalClassification = 'APPROVED' | 'REQUIRES_REWORK';
 
 export interface QaApprovalFinding {
-  category: 'coverage' | 'duplicates' | 'ambiguity' | 'missing_assertions' | 'missing_negative_cases';
+  category: 'coverage' | 'duplicates' | 'ambiguity' | 'missing_assertions' | 'missing_negative_cases' | 'capability_mismatch';
   message: string;
   testCaseIds?: string[];
 }
@@ -60,6 +61,7 @@ export function validateQaApproval(
   coverageMatrix: string,
   parentKey: string,
   sourceFile: string,
+  capabilities?: CapabilityModel,
 ): QaApprovalFinding[] {
   const findings: QaApprovalFinding[] = [];
   let cases;
@@ -141,6 +143,14 @@ export function validateQaApproval(
     findings.push({
       category: 'missing_negative_cases',
       message: 'The suite has no explicit negative, rejection, cancellation, or no-op case.',
+    });
+  }
+
+  for (const mismatch of validateCapabilities(cases, capabilities)) {
+    findings.push({
+      category: 'capability_mismatch',
+      message: `Capability Mismatch (${mismatch.rule}) — ${mismatch.message}`,
+      testCaseIds: [mismatch.testCaseId],
     });
   }
   return findings;

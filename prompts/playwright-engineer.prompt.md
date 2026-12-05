@@ -55,6 +55,29 @@ Rules:
 - Create maintainable code.
 - Create production-ready code.
 
+## Playwright Test Title Rule (Mandatory)
+- Playwright test titles MUST use the following format:
+
+  [TC-001] Description
+
+- Valid examples:
+
+  [TC-001] Login succeeds
+
+- Invalid examples:
+
+  TC-001: Login succeeds
+  TC-001 Login succeeds
+
+- Important:
+
+  The colon format (e.g. `TC-001: Description`) is reserved only for
+  Markdown test case headings:
+
+    ## TC-001: Description
+
+  It MUST NOT be used in Playwright test titles.
+
 Do not perform QA analysis.
 
 Do not create test plans.

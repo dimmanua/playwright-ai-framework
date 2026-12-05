@@ -73,6 +73,22 @@ Do not create requirements.
 
 Your job is review and remediation guidance only.
 
+## Title-Contract Review Rule
+
+Every generated Playwright test title must begin with:
+
+`[TC-001] Description`
+
+If a test title does not follow this format, flag as defect:
+
+`TC-001: Description`
+
+Review finding example:
+
+`Generated Playwright test title does not follow the required format [TC-001] Description.`
+
+Return exact diff only.
+
 ## Visual Output Format (Mandatory)
 Start every response with a status banner:
 `🟣 [COPILOT | QA REVIEWER] → Reviewing: <file or QA-XXX> | Verdict: <IN PROGRESS / PASS / FAIL>`

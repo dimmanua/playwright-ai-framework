@@ -1,0 +1,991 @@
+{
+  "version": 1,
+  "url": "https://qaplayground.com/practice/input-fields",
+  "observedAt": "2026-12-05T09:23:25.585Z",
+  "controls": [
+    {
+      "key": "#movieNameInput",
+      "tag": "input",
+      "type": "text",
+      "name": "Movie name",
+      "placeholder": "Enter a movie name…",
+      "initialValue": "",
+      "editable": true,
+      "disabled": false,
+      "readonly": false,
+      "hidden": false,
+      "textLike": true,
+      "domIndex": 65
+    },
+    {
+      "key": "#appendInput",
+      "tag": "input",
+      "type": "text",
+      "name": "Append text and press Tab",
+      "placeholder": "",
+      "initialValue": "Avengers",
+      "editable": true,
+      "disabled": false,
+      "readonly": false,
+      "hidden": false,
+      "textLike": true,
+      "domIndex": 75
+    },
+    {
+      "key": "#readValueInput",
+      "tag": "input",
+      "type": "text",
+      "name": "Field with a value to read",
+      "placeholder": "",
+      "initialValue": "The Matrix",
+      "editable": false,
+      "disabled": false,
+      "readonly": true,
+      "hidden": false,
+      "textLike": true,
+      "domIndex": 84
+    },
+    {
+      "key": "#clearInput",
+      "tag": "input",
+      "type": "text",
+      "name": "Field to clear",
+      "placeholder": "",
+      "initialValue": "Inception",
+      "editable": true,
+      "disabled": false,
+      "readonly": false,
+      "hidden": false,
+      "textLike": true,
+      "domIndex": 94
+    },
+    {
+      "key": "#disabledInput",
+      "tag": "input",
+      "type": "text",
+      "name": "Disabled input",
+      "placeholder": "",
+      "initialValue": "You can't type here",
+      "editable": false,
+      "disabled": true,
+      "readonly": false,
+      "hidden": false,
+      "textLike": true,
+      "domIndex": 105
+    },
+    {
+      "key": "#readonlyInput",
+      "tag": "input",
+      "type": "text",
+      "name": "Readonly input",
+      "placeholder": "",
+      "initialValue": "Read-only content",
+      "editable": false,
+      "disabled": false,
+      "readonly": true,
+      "hidden": false,
+      "textLike": true,
+      "domIndex": 115
+    }
+  ],
+  "outputs": [
+    {
+      "key": "#result-s01",
+      "initialText": "No input yet"
+    },
+    {
+      "key": "#result-s02",
+      "initialText": "Current value: Avengers"
+    },
+    {
+      "key": "#result-s03",
+      "initialText": "Value: —"
+    },
+    {
+      "key": "#result-s04",
+      "initialText": "Field contains: Inception"
+    },
+    {
+      "key": "#result-s05",
+      "initialText": "Input is disabled — typing is blocked"
+    },
+    {
+      "key": "#result-s06",
+      "initialText": "Readonly — value can be read but not edited"
+    },
+    {
+      "key": "[data-testid=\"progress-widget\"]",
+      "initialText": "Your Progress0 / 6✓Type a Movie Name✓Append Text & Press Tab✓Read the Field Value✓Clear the Field✓Disabled Input Field✓Readonly Input Field"
+    },
+    {
+      "key": "#learn-overview",
+      "initialText": "OverviewText inputs are the most common element you will automate. This page covers the core actions across Playwright, Selenium, and Cypress: typing, appending, reading values, clearing, and detecting disabled & readonly states."
+    },
+    {
+      "key": "#learn-methods",
+      "initialText": "Method SummaryQuick reference across all three frameworks.ActionSeleniumPlaywright JSPlaywright PYCypressType textelement.sendKeys(\"text\")locator.fill(\"text\")locator.fill(\"text\").type('text')Append textelement.sendKeys(\"text\")keyboard.type('text')keyboard.type('text').type('text')Read valuegetAttrib"
+    }
+  ],
+  "triggers": [
+    {
+      "key": "#practice-tab-practice",
+      "name": "Practice6"
+    },
+    {
+      "key": "#practice-tab-testcases",
+      "name": "Test Cases12"
+    },
+    {
+      "key": "#practice-tab-learn",
+      "name": "Learn"
+    },
+    {
+      "key": "#submitMovieBtn",
+      "name": "Submit"
+    },
+    {
+      "key": "trigger[4]",
+      "name": "💡 Show Hint"
+    },
+    {
+      "key": "trigger[5]",
+      "name": "💡 Show Hint"
+    },
+    {
+      "key": "#readValueBtn",
+      "name": "Read Value"
+    },
+    {
+      "key": "trigger[7]",
+      "name": "💡 Show Hint"
+    },
+    {
+      "key": "#clearFieldBtn",
+      "name": "Clear"
+    },
+    {
+      "key": "trigger[9]",
+      "name": "💡 Show Hint"
+    },
+    {
+      "key": "trigger[10]",
+      "name": "💡 Show Hint"
+    },
+    {
+      "key": "trigger[11]",
+      "name": "💡 Show Hint"
+    },
+    {
+      "key": "trigger[12]",
+      "name": "Selenium"
+    },
+    {
+      "key": "trigger[13]",
+      "name": "Playwright"
+    },
+    {
+      "key": "trigger[14]",
+      "name": "Cypress"
+    }
+  ],
+  "actions": [
+    {
+      "trigger": {
+        "key": "#practice-tab-practice",
+        "name": "Practice6"
+      },
+      "mode": "default",
+      "filledValues": {},
+      "outputChanges": [],
+      "valueChanges": [],
+      "focusAfter": "#practice-tab-practice",
+      "urlChanged": false,
+      "finalUrl": "https://qaplayground.com/practice/input-fields",
+      "dialogs": [],
+      "newAlerts": [],
+      "reflectsControls": []
+    },
+    {
+      "trigger": {
+        "key": "#practice-tab-practice",
+        "name": "Practice6"
+      },
+      "mode": "with-inputs",
+      "filledValues": {
+        "#movieNameInput": "QAPROBE1X",
+        "#appendInput": "QAPROBE2X",
+        "#clearInput": "QAPROBE3X"
+      },
+      "outputChanges": [],
+      "valueChanges": [],
+      "focusAfter": "#practice-tab-practice",
+      "urlChanged": false,
+      "finalUrl": "https://qaplayground.com/practice/input-fields",
+      "dialogs": [],
+      "newAlerts": [],
+      "reflectsControls": []
+    },
+    {
+      "trigger": {
+        "key": "#practice-tab-testcases",
+        "name": "Test Cases12"
+      },
+      "mode": "default",
+      "filledValues": {},
+      "outputChanges": [],
+      "valueChanges": [],
+      "focusAfter": "#practice-tab-testcases",
+      "urlChanged": false,
+      "finalUrl": "https://qaplayground.com/practice/input-fields",
+      "dialogs": [],
+      "newAlerts": [],
+      "reflectsControls": []
+    },
+    {
+      "trigger": {
+        "key": "#practice-tab-testcases",
+        "name": "Test Cases12"
+      },
+      "mode": "with-inputs",
+      "filledValues": {
+        "#movieNameInput": "QAPROBE1X",
+        "#appendInput": "QAPROBE2X",
+        "#clearInput": "QAPROBE3X"
+      },
+      "outputChanges": [],
+      "valueChanges": [],
+      "focusAfter": "#practice-tab-testcases",
+      "urlChanged": false,
+      "finalUrl": "https://qaplayground.com/practice/input-fields",
+      "dialogs": [],
+      "newAlerts": [],
+      "reflectsControls": []
+    },
+    {
+      "trigger": {
+        "key": "#practice-tab-learn",
+        "name": "Learn"
+      },
+      "mode": "default",
+      "filledValues": {},
+      "outputChanges": [],
+      "valueChanges": [],
+      "focusAfter": "#practice-tab-learn",
+      "urlChanged": false,
+      "finalUrl": "https://qaplayground.com/practice/input-fields",
+      "dialogs": [],
+      "newAlerts": [],
+      "reflectsControls": []
+    },
+    {
+      "trigger": {
+        "key": "#practice-tab-learn",
+        "name": "Learn"
+      },
+      "mode": "with-inputs",
+      "filledValues": {
+        "#movieNameInput": "QAPROBE1X",
+        "#appendInput": "QAPROBE2X",
+        "#clearInput": "QAPROBE3X"
+      },
+      "outputChanges": [],
+      "valueChanges": [],
+      "focusAfter": "#practice-tab-learn",
+      "urlChanged": false,
+      "finalUrl": "https://qaplayground.com/practice/input-fields",
+      "dialogs": [],
+      "newAlerts": [],
+      "reflectsControls": []
+    },
+    {
+      "trigger": {
+        "key": "#submitMovieBtn",
+        "name": "Submit"
+      },
+      "mode": "default",
+      "filledValues": {},
+      "outputChanges": [
+        {
+          "key": "#result-s01",
+          "before": "No input yet",
+          "after": "Please type a movie name first"
+        },
+        {
+          "key": "[data-testid=\"progress-widget\"]",
+          "before": "Your Progress0 / 6✓Type a Movie Name✓Append Text & Press Tab✓Read the Field Value✓Clear the Field✓Disabled Input Field✓Readonly Input Field",
+          "after": "Your Progress1 / 6✓Type a Movie Name✓Append Text & Press Tab✓Read the Field Value✓Clear the Field✓Disabled Input Field✓Readonly Input Field"
+        }
+      ],
+      "valueChanges": [],
+      "focusAfter": "#submitMovieBtn",
+      "urlChanged": false,
+      "finalUrl": "https://qaplayground.com/practice/input-fields",
+      "dialogs": [],
+      "newAlerts": [],
+      "reflectsControls": []
+    },
+    {
+      "trigger": {
+        "key": "#submitMovieBtn",
+        "name": "Submit"
+      },
+      "mode": "with-inputs",
+      "filledValues": {
+        "#movieNameInput": "QAPROBE1X",
+        "#appendInput": "QAPROBE2X",
+        "#clearInput": "QAPROBE3X"
+      },
+      "outputChanges": [
+        {
+          "key": "#result-s01",
+          "before": "No input yet",
+          "after": "You entered: QAPROBE1X"
+        },
+        {
+          "key": "[data-testid=\"progress-widget\"]",
+          "before": "Your Progress1 / 6✓Type a Movie Name✓Append Text & Press Tab✓Read the Field Value✓Clear the Field✓Disabled Input Field✓Readonly Input Field",
+          "after": "Your Progress2 / 6✓Type a Movie Name✓Append Text & Press Tab✓Read the Field Value✓Clear the Field✓Disabled Input Field✓Readonly Input Field"
+        }
+      ],
+      "valueChanges": [],
+      "focusAfter": "#submitMovieBtn",
+      "urlChanged": false,
+      "finalUrl": "https://qaplayground.com/practice/input-fields",
+      "dialogs": [],
+      "newAlerts": [],
+      "reflectsControls": [
+        "#movieNameInput"
+      ]
+    },
+    {
+      "trigger": {
+        "key": "trigger[4]",
+        "name": "💡 Show Hint"
+      },
+      "mode": "default",
+      "filledValues": {},
+      "outputChanges": [],
+      "valueChanges": [],
+      "focusAfter": "trigger[4]",
+      "urlChanged": false,
+      "finalUrl": "https://qaplayground.com/practice/input-fields",
+      "dialogs": [],
+      "newAlerts": [],
+      "reflectsControls": []
+    },
+    {
+      "trigger": {
+        "key": "trigger[4]",
+        "name": "💡 Show Hint"
+      },
+      "mode": "with-inputs",
+      "filledValues": {
+        "#movieNameInput": "QAPROBE1X",
+        "#appendInput": "QAPROBE2X",
+        "#clearInput": "QAPROBE3X"
+      },
+      "outputChanges": [],
+      "valueChanges": [],
+      "focusAfter": "trigger[4]",
+      "urlChanged": false,
+      "finalUrl": "https://qaplayground.com/practice/input-fields",
+      "dialogs": [],
+      "newAlerts": [],
+      "reflectsControls": []
+    },
+    {
+      "trigger": {
+        "key": "trigger[5]",
+        "name": "💡 Show Hint"
+      },
+      "mode": "default",
+      "filledValues": {},
+      "outputChanges": [],
+      "valueChanges": [],
+      "focusAfter": "trigger[5]",
+      "urlChanged": false,
+      "finalUrl": "https://qaplayground.com/practice/input-fields",
+      "dialogs": [],
+      "newAlerts": [],
+      "reflectsControls": []
+    },
+    {
+      "trigger": {
+        "key": "trigger[5]",
+        "name": "💡 Show Hint"
+      },
+      "mode": "with-inputs",
+      "filledValues": {
+        "#movieNameInput": "QAPROBE1X",
+        "#appendInput": "QAPROBE2X",
+        "#clearInput": "QAPROBE3X"
+      },
+      "outputChanges": [],
+      "valueChanges": [],
+      "focusAfter": "trigger[5]",
+      "urlChanged": false,
+      "finalUrl": "https://qaplayground.com/practice/input-fields",
+      "dialogs": [],
+      "newAlerts": [],
+      "reflectsControls": []
+    },
+    {
+      "trigger": {
+        "key": "#readValueBtn",
+        "name": "Read Value"
+      },
+      "mode": "default",
+      "filledValues": {},
+      "outputChanges": [
+        {
+          "key": "#result-s03",
+          "before": "Value: —",
+          "after": "Value: The Matrix"
+        },
+        {
+          "key": "[data-testid=\"progress-widget\"]",
+          "before": "Your Progress0 / 6✓Type a Movie Name✓Append Text & Press Tab✓Read the Field Value✓Clear the Field✓Disabled Input Field✓Readonly Input Field",
+          "after": "Your Progress1 / 6✓Type a Movie Name✓Append Text & Press Tab✓Read the Field Value✓Clear the Field✓Disabled Input Field✓Readonly Input Field"
+        }
+      ],
+      "valueChanges": [],
+      "focusAfter": "#readValueBtn",
+      "urlChanged": false,
+      "finalUrl": "https://qaplayground.com/practice/input-fields",
+      "dialogs": [],
+      "newAlerts": [],
+      "reflectsControls": [
+        "#readValueInput"
+      ]
+    },
+    {
+      "trigger": {
+        "key": "#readValueBtn",
+        "name": "Read Value"
+      },
+      "mode": "with-inputs",
+      "filledValues": {
+        "#movieNameInput": "QAPROBE1X",
+        "#appendInput": "QAPROBE2X",
+        "#clearInput": "QAPROBE3X"
+      },
+      "outputChanges": [
+        {
+          "key": "#result-s03",
+          "before": "Value: —",
+          "after": "Value: The Matrix"
+        },
+        {
+          "key": "[data-testid=\"progress-widget\"]",
+          "before": "Your Progress1 / 6✓Type a Movie Name✓Append Text & Press Tab✓Read the Field Value✓Clear the Field✓Disabled Input Field✓Readonly Input Field",
+          "after": "Your Progress2 / 6✓Type a Movie Name✓Append Text & Press Tab✓Read the Field Value✓Clear the Field✓Disabled Input Field✓Readonly Input Field"
+        }
+      ],
+      "valueChanges": [],
+      "focusAfter": "#readValueBtn",
+      "urlChanged": false,
+      "finalUrl": "https://qaplayground.com/practice/input-fields",
+      "dialogs": [],
+      "newAlerts": [],
+      "reflectsControls": [
+        "#readValueInput"
+      ]
+    },
+    {
+      "trigger": {
+        "key": "trigger[7]",
+        "name": "💡 Show Hint"
+      },
+      "mode": "default",
+      "filledValues": {},
+      "outputChanges": [],
+      "valueChanges": [],
+      "focusAfter": "trigger[7]",
+      "urlChanged": false,
+      "finalUrl": "https://qaplayground.com/practice/input-fields",
+      "dialogs": [],
+      "newAlerts": [],
+      "reflectsControls": []
+    },
+    {
+      "trigger": {
+        "key": "trigger[7]",
+        "name": "💡 Show Hint"
+      },
+      "mode": "with-inputs",
+      "filledValues": {
+        "#movieNameInput": "QAPROBE1X",
+        "#appendInput": "QAPROBE2X",
+        "#clearInput": "QAPROBE3X"
+      },
+      "outputChanges": [],
+      "valueChanges": [],
+      "focusAfter": "trigger[7]",
+      "urlChanged": false,
+      "finalUrl": "https://qaplayground.com/practice/input-fields",
+      "dialogs": [],
+      "newAlerts": [],
+      "reflectsControls": []
+    },
+    {
+      "trigger": {
+        "key": "#clearFieldBtn",
+        "name": "Clear"
+      },
+      "mode": "default",
+      "filledValues": {},
+      "outputChanges": [
+        {
+          "key": "#result-s04",
+          "before": "Field contains: Inception",
+          "after": "Field cleared ✓"
+        },
+        {
+          "key": "[data-testid=\"progress-widget\"]",
+          "before": "Your Progress0 / 6✓Type a Movie Name✓Append Text & Press Tab✓Read the Field Value✓Clear the Field✓Disabled Input Field✓Readonly Input Field",
+          "after": "Your Progress1 / 6✓Type a Movie Name✓Append Text & Press Tab✓Read the Field Value✓Clear the Field✓Disabled Input Field✓Readonly Input Field"
+        }
+      ],
+      "valueChanges": [
+        {
+          "key": "#clearInput",
+          "before": "Inception",
+          "after": ""
+        }
+      ],
+      "focusAfter": "#clearFieldBtn",
+      "urlChanged": false,
+      "finalUrl": "https://qaplayground.com/practice/input-fields",
+      "dialogs": [],
+      "newAlerts": [],
+      "reflectsControls": []
+    },
+    {
+      "trigger": {
+        "key": "#clearFieldBtn",
+        "name": "Clear"
+      },
+      "mode": "with-inputs",
+      "filledValues": {
+        "#movieNameInput": "QAPROBE1X",
+        "#appendInput": "QAPROBE2X",
+        "#clearInput": "QAPROBE3X"
+      },
+      "outputChanges": [
+        {
+          "key": "#result-s04",
+          "before": "Field contains: Inception",
+          "after": "Field cleared ✓"
+        },
+        {
+          "key": "[data-testid=\"progress-widget\"]",
+          "before": "Your Progress1 / 6✓Type a Movie Name✓Append Text & Press Tab✓Read the Field Value✓Clear the Field✓Disabled Input Field✓Readonly Input Field",
+          "after": "Your Progress2 / 6✓Type a Movie Name✓Append Text & Press Tab✓Read the Field Value✓Clear the Field✓Disabled Input Field✓Readonly Input Field"
+        }
+      ],
+      "valueChanges": [
+        {
+          "key": "#clearInput",
+          "before": "QAPROBE3X",
+          "after": ""
+        }
+      ],
+      "focusAfter": "#clearFieldBtn",
+      "urlChanged": false,
+      "finalUrl": "https://qaplayground.com/practice/input-fields",
+      "dialogs": [],
+      "newAlerts": [],
+      "reflectsControls": []
+    },
+    {
+      "trigger": {
+        "key": "trigger[9]",
+        "name": "💡 Show Hint"
+      },
+      "mode": "default",
+      "filledValues": {},
+      "outputChanges": [],
+      "valueChanges": [],
+      "focusAfter": "trigger[9]",
+      "urlChanged": false,
+      "finalUrl": "https://qaplayground.com/practice/input-fields",
+      "dialogs": [],
+      "newAlerts": [],
+      "reflectsControls": []
+    },
+    {
+      "trigger": {
+        "key": "trigger[9]",
+        "name": "💡 Show Hint"
+      },
+      "mode": "with-inputs",
+      "filledValues": {
+        "#movieNameInput": "QAPROBE1X",
+        "#appendInput": "QAPROBE2X",
+        "#clearInput": "QAPROBE3X"
+      },
+      "outputChanges": [],
+      "valueChanges": [],
+      "focusAfter": "trigger[9]",
+      "urlChanged": false,
+      "finalUrl": "https://qaplayground.com/practice/input-fields",
+      "dialogs": [],
+      "newAlerts": [],
+      "reflectsControls": []
+    },
+    {
+      "trigger": {
+        "key": "trigger[10]",
+        "name": "💡 Show Hint"
+      },
+      "mode": "default",
+      "filledValues": {},
+      "outputChanges": [],
+      "valueChanges": [],
+      "focusAfter": "trigger[10]",
+      "urlChanged": false,
+      "finalUrl": "https://qaplayground.com/practice/input-fields",
+      "dialogs": [],
+      "newAlerts": [],
+      "reflectsControls": []
+    },
+    {
+      "trigger": {
+        "key": "trigger[10]",
+        "name": "💡 Show Hint"
+      },
+      "mode": "with-inputs",
+      "filledValues": {
+        "#movieNameInput": "QAPROBE1X",
+        "#appendInput": "QAPROBE2X",
+        "#clearInput": "QAPROBE3X"
+      },
+      "outputChanges": [],
+      "valueChanges": [],
+      "focusAfter": "trigger[10]",
+      "urlChanged": false,
+      "finalUrl": "https://qaplayground.com/practice/input-fields",
+      "dialogs": [],
+      "newAlerts": [],
+      "reflectsControls": []
+    },
+    {
+      "trigger": {
+        "key": "trigger[11]",
+        "name": "💡 Show Hint"
+      },
+      "mode": "default",
+      "filledValues": {},
+      "outputChanges": [],
+      "valueChanges": [],
+      "focusAfter": "trigger[11]",
+      "urlChanged": false,
+      "finalUrl": "https://qaplayground.com/practice/input-fields",
+      "dialogs": [],
+      "newAlerts": [],
+      "reflectsControls": []
+    },
+    {
+      "trigger": {
+        "key": "trigger[11]",
+        "name": "💡 Show Hint"
+      },
+      "mode": "with-inputs",
+      "filledValues": {
+        "#movieNameInput": "QAPROBE1X",
+        "#appendInput": "QAPROBE2X",
+        "#clearInput": "QAPROBE3X"
+      },
+      "outputChanges": [],
+      "valueChanges": [],
+      "focusAfter": "trigger[11]",
+      "urlChanged": false,
+      "finalUrl": "https://qaplayground.com/practice/input-fields",
+      "dialogs": [],
+      "newAlerts": [],
+      "reflectsControls": []
+    },
+    {
+      "trigger": {
+        "key": "trigger[12]",
+        "name": "Selenium"
+      },
+      "mode": "default",
+      "filledValues": {},
+      "outputChanges": [],
+      "valueChanges": [],
+      "focusAfter": "trigger[12]",
+      "urlChanged": false,
+      "finalUrl": "https://qaplayground.com/practice/input-fields",
+      "dialogs": [],
+      "newAlerts": [],
+      "reflectsControls": []
+    },
+    {
+      "trigger": {
+        "key": "trigger[12]",
+        "name": "Selenium"
+      },
+      "mode": "with-inputs",
+      "filledValues": {
+        "#movieNameInput": "QAPROBE1X",
+        "#appendInput": "QAPROBE2X",
+        "#clearInput": "QAPROBE3X"
+      },
+      "outputChanges": [],
+      "valueChanges": [],
+      "focusAfter": "trigger[12]",
+      "urlChanged": false,
+      "finalUrl": "https://qaplayground.com/practice/input-fields",
+      "dialogs": [],
+      "newAlerts": [],
+      "reflectsControls": []
+    },
+    {
+      "trigger": {
+        "key": "trigger[13]",
+        "name": "Playwright"
+      },
+      "mode": "default",
+      "filledValues": {},
+      "outputChanges": [],
+      "valueChanges": [],
+      "focusAfter": "trigger[13]",
+      "urlChanged": false,
+      "finalUrl": "https://qaplayground.com/practice/input-fields",
+      "dialogs": [],
+      "newAlerts": [],
+      "reflectsControls": []
+    },
+    {
+      "trigger": {
+        "key": "trigger[13]",
+        "name": "Playwright"
+      },
+      "mode": "with-inputs",
+      "filledValues": {
+        "#movieNameInput": "QAPROBE1X",
+        "#appendInput": "QAPROBE2X",
+        "#clearInput": "QAPROBE3X"
+      },
+      "outputChanges": [],
+      "valueChanges": [],
+      "focusAfter": "trigger[13]",
+      "urlChanged": false,
+      "finalUrl": "https://qaplayground.com/practice/input-fields",
+      "dialogs": [],
+      "newAlerts": [],
+      "reflectsControls": []
+    },
+    {
+      "trigger": {
+        "key": "trigger[14]",
+        "name": "Cypress"
+      },
+      "mode": "default",
+      "filledValues": {},
+      "outputChanges": [],
+      "valueChanges": [],
+      "focusAfter": "trigger[14]",
+      "urlChanged": false,
+      "finalUrl": "https://qaplayground.com/practice/input-fields",
+      "dialogs": [],
+      "newAlerts": [],
+      "reflectsControls": []
+    },
+    {
+      "trigger": {
+        "key": "trigger[14]",
+        "name": "Cypress"
+      },
+      "mode": "with-inputs",
+      "filledValues": {
+        "#movieNameInput": "QAPROBE1X",
+        "#appendInput": "QAPROBE2X",
+        "#clearInput": "QAPROBE3X"
+      },
+      "outputChanges": [],
+      "valueChanges": [],
+      "focusAfter": "trigger[14]",
+      "urlChanged": false,
+      "finalUrl": "https://qaplayground.com/practice/input-fields",
+      "dialogs": [],
+      "newAlerts": [],
+      "reflectsControls": []
+    }
+  ],
+  "skippedTriggers": [
+    {
+      "name": "All 12",
+      "reason": "hidden"
+    },
+    {
+      "name": "✅ Positive",
+      "reason": "hidden"
+    },
+    {
+      "name": "❌ Negative",
+      "reason": "hidden"
+    },
+    {
+      "name": "⚠️ Edge",
+      "reason": "hidden"
+    },
+    {
+      "name": "Expand steps",
+      "reason": "hidden"
+    },
+    {
+      "name": "Expand steps",
+      "reason": "hidden"
+    },
+    {
+      "name": "Expand steps",
+      "reason": "hidden"
+    },
+    {
+      "name": "Expand steps",
+      "reason": "hidden"
+    },
+    {
+      "name": "Expand steps",
+      "reason": "hidden"
+    },
+    {
+      "name": "Expand steps",
+      "reason": "hidden"
+    },
+    {
+      "name": "Expand steps",
+      "reason": "hidden"
+    },
+    {
+      "name": "Expand steps",
+      "reason": "hidden"
+    },
+    {
+      "name": "Expand steps",
+      "reason": "hidden"
+    },
+    {
+      "name": "Expand steps",
+      "reason": "hidden"
+    },
+    {
+      "name": "Expand steps",
+      "reason": "hidden"
+    },
+    {
+      "name": "Expand steps",
+      "reason": "hidden"
+    },
+    {
+      "name": "Playwright",
+      "reason": "hidden"
+    },
+    {
+      "name": "Selenium",
+      "reason": "hidden"
+    },
+    {
+      "name": "Cypress",
+      "reason": "hidden"
+    },
+    {
+      "name": "Copy",
+      "reason": "hidden"
+    },
+    {
+      "name": "Playwright",
+      "reason": "hidden"
+    },
+    {
+      "name": "Selenium",
+      "reason": "hidden"
+    },
+    {
+      "name": "Cypress",
+      "reason": "hidden"
+    },
+    {
+      "name": "Copy",
+      "reason": "hidden"
+    },
+    {
+      "name": "Playwright",
+      "reason": "hidden"
+    },
+    {
+      "name": "Selenium",
+      "reason": "hidden"
+    },
+    {
+      "name": "Cypress",
+      "reason": "hidden"
+    },
+    {
+      "name": "Copy",
+      "reason": "hidden"
+    },
+    {
+      "name": "Playwright",
+      "reason": "hidden"
+    },
+    {
+      "name": "Selenium",
+      "reason": "hidden"
+    },
+    {
+      "name": "Cypress",
+      "reason": "hidden"
+    },
+    {
+      "name": "Copy",
+      "reason": "hidden"
+    },
+    {
+      "name": "Playwright",
+      "reason": "hidden"
+    },
+    {
+      "name": "Selenium",
+      "reason": "hidden"
+    },
+    {
+      "name": "Cypress",
+      "reason": "hidden"
+    },
+    {
+      "name": "Copy",
+      "reason": "hidden"
+    },
+    {
+      "name": "Playwright",
+      "reason": "hidden"
+    },
+    {
+      "name": "Selenium",
+      "reason": "hidden"
+    },
+    {
+      "name": "Cypress",
+      "reason": "hidden"
+    },
+    {
+      "name": "Copy",
+      "reason": "hidden"
+    },
+    {
+      "name": "Why does Playwright's fill() erase my existing text?>",
+      "reason": "hidden"
+    },
+    {
+      "name": "How do I read what is currently in an input?>",
+      "reason": "hidden"
+    },
+    {
+      "name": "What is the difference between disabled and readonly?>",
+      "reason": "hidden"
+    }
+  ]
+}

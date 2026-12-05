@@ -9,5 +9,4 @@ Revise the approved test case Markdown document only. This is QA authoring/revie
 - Keep Markdown headings in the exact `## TC-###: Title` format.
 
 ## QA Approval Findings
-- [ambiguity] TC-005 contains vague language; state the concrete user action and observable result.
-- [ambiguity] TC-008 contains vague language; state the concrete user action and observable result.
+- [missing_assertions] TC-008 needs an explicit, observable expected result/assertion.

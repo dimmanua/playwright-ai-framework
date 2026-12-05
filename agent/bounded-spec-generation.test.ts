@@ -3,6 +3,9 @@ import * as fs from 'fs';
 import * as os from 'os';
 import * as path from 'path';
 import {
+  archiveSpecBatchManifest,
+  archiveStaleSpecBatchManifest,
+  PLAYWRIGHT_BEHAVIOR_RULES,
   createSpecBatchManifest,
   invalidateSpecBatch,
   isBatchReusable,
@@ -52,6 +55,33 @@ function run(): void {
       assert.deepEqual(validateBatchSpecCaseIds(sampleTitles, sampleBatch.testCaseIds), []);
       assert.ok(validateBatchSpecCaseIds(`${sampleTitles}\ntest('[TC-999] foreign case', async () => {});`, sampleBatch.testCaseIds)
         .some((finding) => finding.includes('Unexpected Test Case TC-999')));
+
+      // Case 1: Valid title format [TC-001] — no validation errors
+      {
+        const validSource = "test('[TC-001] Valid title', async () => {});";
+        assert.deepEqual(validateBatchSpecCaseIds(validSource, ['TC-001']), []);
+      }
+
+      // Case 2: Invalid title format (missing brackets and/or trailing space) — validation error
+      {
+        const invalidSource1 = "test('TC-001: Invalid title', async () => {});";
+        const errors1 = validateBatchSpecCaseIds(invalidSource1, ['TC-001']);
+        assert.ok(errors1.some((e) => e.includes('[TC-001]') && e.includes('must begin with')));
+
+        const invalidSource2 = "test('TC-001 Invalid title', async () => {});";
+        const errors2 = validateBatchSpecCaseIds(invalidSource2, ['TC-001']);
+        assert.ok(errors2.some((e) => e.includes('[TC-001]') && e.includes('must begin with')));
+
+        const invalidSource3 = "test('[TC-001]Invalid title', async () => {});";
+        const errors3 = validateBatchSpecCaseIds(invalidSource3, ['TC-001']);
+        assert.ok(errors3.some((e) => e.includes('[TC-001]') && e.includes('must begin with')));
+      }
+
+      // Case 3: Multiple valid titles — no validation errors
+      {
+        const multiSource = `test('[TC-001] Valid title', async () => {});\ntest('[TC-002] Another valid title', async () => {});`;
+        assert.deepEqual(validateBatchSpecCaseIds(multiSource, ['TC-001', 'TC-002']), []);
+      }
 
       for (const batch of manifest.batches) {
         fs.mkdirSync(path.dirname(batch.specFile), { recursive: true });
@@ -103,7 +133,32 @@ function run(): void {
       assert.equal(resumed.batches[0].status, 'failed', 'localized review failure survives resume');
       assert.ok(unaffectedIds.every((id) => resumed.batches.find((batch) => batch.batchId === id)?.status === 'validated'));
     }
-    console.log('Bounded spec generation fixtures passed: deterministic 15/50 partitioning, coverage, localized invalidation, review failure persistence, and resume.');
+
+    // Approved Test Cases revised after spec generation: the stale manifest is archived, never deleted.
+    const staleDir = path.join(temp, 'stale');
+    const staleManifestPath = path.join(staleDir, 'manifest.json');
+    const staleOptions = { executionId: 'exec-1', issueKey: 'kan-1', moduleName: 'kan-1', testCases: cases(9), testCasesHash: 'approved-v1', specRoot: path.join(staleDir, 'specs') };
+    assert.equal(archiveStaleSpecBatchManifest(staleManifestPath, { executionId: 'exec-1', issueKey: 'KAN-1', testCasesHash: 'approved-v1' }), undefined, 'no manifest: nothing to archive');
+    const staleManifest = loadOrCreateSpecBatchManifest(staleManifestPath, staleOptions);
+    staleManifest.batches.forEach((batch) => { batch.status = 'validated'; });
+    saveSpecBatchManifest(staleManifestPath, staleManifest);
+    assert.equal(archiveStaleSpecBatchManifest(staleManifestPath, { executionId: 'exec-1', issueKey: 'KAN-1', testCasesHash: 'approved-v1' }), undefined, 'current manifest is kept');
+    assert.ok(fs.existsSync(staleManifestPath));
+    assert.throws(() => loadOrCreateSpecBatchManifest(staleManifestPath, { ...staleOptions, testCasesHash: 'approved-v2' }), /does not match/, 'revised cases are rejected by the persisted manifest');
+    const archived = archiveStaleSpecBatchManifest(staleManifestPath, { executionId: 'exec-1', issueKey: 'KAN-1', testCasesHash: 'approved-v2' });
+    assert.ok(archived && fs.existsSync(archived), 'stale manifest is archived');
+    assert.ok(!fs.existsSync(staleManifestPath), 'stale manifest no longer blocks generation');
+    const archivedContent = JSON.parse(fs.readFileSync(archived!, 'utf8'));
+    assert.equal(archivedContent.testCasesHash, 'approved-v1');
+    assert.match(archivedContent.supersededReason, /approved Test Cases hash approved-v1 != approved-v2/);
+    assert.ok(archivedContent.batches.every((batch: { status: string }) => batch.status === 'validated'), 'archive preserves the superseded batch records');
+    const fresh = loadOrCreateSpecBatchManifest(staleManifestPath, { ...staleOptions, testCasesHash: 'approved-v2' });
+    assert.ok(fresh.batches.every((batch) => batch.status === 'pending'), 'a fresh manifest regenerates every batch');
+    const regenerationArchive = archiveSpecBatchManifest(staleManifestPath, 'Regeneration requested (--regenerate-qwen).');
+    assert.ok(regenerationArchive && regenerationArchive !== archived && !fs.existsSync(staleManifestPath), 'explicit regeneration archives the current manifest');
+    assert.ok(PLAYWRIGHT_BEHAVIOR_RULES.some((rule) => /page\.goto/.test(rule)) && PLAYWRIGHT_BEHAVIOR_RULES.some((rule) => /Disabled controls/.test(rule)));
+
+    console.log('Bounded spec generation fixtures passed: deterministic 15/50 partitioning, coverage, localized invalidation, review failure persistence, resume, and stale-manifest archiving.');
   } finally {
     fs.rmSync(temp, { recursive: true, force: true });
   }

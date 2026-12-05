@@ -193,7 +193,60 @@ export function validateGeneratedSpecSource(
     diagnostics.push('Generated spec must contain at least one Playwright assertion.');
   }
 
+  const testTitles = extractTestTitles(sourceFile, testName!);
+  for (const title of testTitles) {
+    const match = title.match(/^\[(TC-\d+)\]/);
+    if (!match) {
+      const tcMatch = title.match(/(TC-\d+)/);
+      if (tcMatch) {
+        const tcRef = tcMatch[1];
+        diagnostics.push(
+          `Test title for ${tcRef} must begin with [${tcRef}] followed by a descriptive title.`,
+        );
+      } else {
+        diagnostics.push(
+          'Test title must begin with [TC-###] followed by a descriptive title.',
+        );
+      }
+    }
+  }
+
   return diagnostics;
+}
+
+/**
+ * Extract string literal titles from `test('title', ...)` calls.
+ */
+function extractTestTitles(sourceFile: ts.SourceFile, testName: string): string[] {
+  const titles: string[] = [];
+
+  const visit = (node: ts.Node): void => {
+    if (ts.isCallExpression(node)) {
+      let isTestCall = false;
+
+      if (ts.isIdentifier(node.expression) && node.expression.text === testName) {
+        isTestCall = true;
+      } else if (
+        ts.isPropertyAccessExpression(node.expression) &&
+        ts.isIdentifier(node.expression.expression) &&
+        node.expression.expression.text === testName
+      ) {
+        isTestCall = true;
+      }
+
+      if (isTestCall && node.arguments.length > 0) {
+        const firstArg = node.arguments[0];
+        if (ts.isStringLiteral(firstArg) || ts.isNoSubstitutionTemplateLiteral(firstArg)) {
+          titles.push(firstArg.text);
+        }
+      }
+    }
+
+    ts.forEachChild(node, visit);
+  };
+
+  ts.forEachChild(sourceFile, visit);
+  return titles;
 }
 
 export function validateGeneratedCode(

@@ -1,0 +1,1203 @@
+{
+  "version": 1,
+  "operations": [
+    {
+      "operationId": "1bde0e68-34d0-4b53-9c5c-2d7c9ac65318",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "comment-create",
+      "targetEntity": "issue:KAN-99",
+      "createdAt": "2026-12-05T08:33:40.827Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-99",
+        "marker": "QA-FACTORY-BEHAVIOR-VALIDATION:KAN-99:24c96f180fc9ce79c197d2ae2c4b73ea96f42e0255355416e67bdab36423abed"
+      },
+      "payloadFingerprint": "a80da40195e84b3f26632b4e6db7a5ca3b63427b9581716f0062dc9be2f23be2",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T08:33:41.296Z"
+      }
+    },
+    {
+      "operationId": "6fa4ac6f-4841-4193-8904-ae6c77625693",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "comment-create",
+      "targetEntity": "issue:KAN-100",
+      "createdAt": "2026-12-05T10:54:11.393Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-100",
+        "marker": "QA-FACTORY-TEST-CASE-RESULT:4d04d2ef-7711-408f-a08c-11e7628759e7:TC-001:fe1ba0c87c0ad212"
+      },
+      "payloadFingerprint": "b7aeace125223bc0a9765605fffc7b6866ec144f0a142c9c64599643757c3bbd",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:11.797Z"
+      }
+    },
+    {
+      "operationId": "a2135b96-3b3d-4dc1-b526-d9c0bcd3c51c",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "comment-create",
+      "targetEntity": "issue:KAN-101",
+      "createdAt": "2026-12-05T10:54:13.267Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-101",
+        "marker": "QA-FACTORY-TEST-CASE-RESULT:4d04d2ef-7711-408f-a08c-11e7628759e7:TC-002:e1a3bc00c29bd0e7"
+      },
+      "payloadFingerprint": "b7d80c3bf47734ff4b363c207122dc701d53f62de0f6442929480dab471803ad",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:13.577Z"
+      }
+    },
+    {
+      "operationId": "dd0a3dbd-787e-4ac6-ae74-85a6b41be3c5",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "comment-create",
+      "targetEntity": "issue:KAN-102",
+      "createdAt": "2026-12-05T10:54:14.927Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-102",
+        "marker": "QA-FACTORY-TEST-CASE-RESULT:4d04d2ef-7711-408f-a08c-11e7628759e7:TC-003:cc5b1eb9f9aa63c4"
+      },
+      "payloadFingerprint": "b1d1bece8425fcbdcc7d1c7060089c3aa5d1d8bd80f05c0994e7b6f3c3987268",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:15.360Z"
+      }
+    },
+    {
+      "operationId": "5155ce81-0617-437c-b609-fbd16a896b55",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "comment-create",
+      "targetEntity": "issue:KAN-103",
+      "createdAt": "2026-12-05T10:54:16.845Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-103",
+        "marker": "QA-FACTORY-TEST-CASE-RESULT:4d04d2ef-7711-408f-a08c-11e7628759e7:TC-004:ad0af7650cac0f5d"
+      },
+      "payloadFingerprint": "78dff9bf3d635f3c6c33cbf87517036a00a5372401a406504d08ff0b5b70692e",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:17.183Z"
+      }
+    },
+    {
+      "operationId": "a6609c4b-bf54-42a6-877f-63bd66d92f95",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "comment-create",
+      "targetEntity": "issue:KAN-104",
+      "createdAt": "2026-12-05T10:54:18.811Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-104",
+        "marker": "QA-FACTORY-TEST-CASE-RESULT:4d04d2ef-7711-408f-a08c-11e7628759e7:TC-005:dda0828f8d43f1ee"
+      },
+      "payloadFingerprint": "c5b8ff34df8b293a5cb2615468eaf86874a2b82b9dfb9b917ace7ca008cbfe32",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:19.133Z"
+      }
+    },
+    {
+      "operationId": "71f60e1b-b7af-4c41-82e6-67d8c05003ec",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "comment-create",
+      "targetEntity": "issue:KAN-105",
+      "createdAt": "2026-12-05T10:54:20.625Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-105",
+        "marker": "QA-FACTORY-TEST-CASE-RESULT:4d04d2ef-7711-408f-a08c-11e7628759e7:TC-006:7f044ed7b7af878a"
+      },
+      "payloadFingerprint": "5675d66c0f9fdf12f6e60e7c24bb0a86a483e305b65b922bbf3b38cb98341687",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:20.964Z"
+      }
+    },
+    {
+      "operationId": "144fb9fc-3455-4064-b3b1-ea586f7e6c96",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "comment-create",
+      "targetEntity": "issue:KAN-106",
+      "createdAt": "2026-12-05T10:54:22.475Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-106",
+        "marker": "QA-FACTORY-TEST-CASE-RESULT:4d04d2ef-7711-408f-a08c-11e7628759e7:TC-007:8cbb1359537373a8"
+      },
+      "payloadFingerprint": "a8324a12b2a4c38badf72594bbda1f2b773c457975f778e7f4774341470b26f9",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:22.819Z"
+      }
+    },
+    {
+      "operationId": "b0d18031-7562-4b24-9674-7af1c7dfb907",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "comment-create",
+      "targetEntity": "issue:KAN-107",
+      "createdAt": "2026-12-05T10:54:24.095Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-107",
+        "marker": "QA-FACTORY-TEST-CASE-RESULT:4d04d2ef-7711-408f-a08c-11e7628759e7:TC-008:374bbc23a5db19fd"
+      },
+      "payloadFingerprint": "74ec0b6f1acc625578f5c2e3975ae319575fe2e7c123b6d27257021373e32efd",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:24.474Z"
+      }
+    },
+    {
+      "operationId": "0b925871-d051-42c1-92d3-d02527082b03",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "comment-create",
+      "targetEntity": "issue:KAN-108",
+      "createdAt": "2026-12-05T10:54:25.827Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-108",
+        "marker": "QA-FACTORY-TEST-CASE-RESULT:4d04d2ef-7711-408f-a08c-11e7628759e7:TC-009:6423c598718be429"
+      },
+      "payloadFingerprint": "f0f5a2dcf9c39ebf061f02337182fcd99c21f4313baf73a5b5f4e471db985f03",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:26.117Z"
+      }
+    },
+    {
+      "operationId": "98e8cfc8-a4b4-4953-b577-0ba8ca69401a",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "attachment-upload",
+      "targetEntity": "issue:KAN-99",
+      "createdAt": "2026-12-05T10:54:26.260Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-99",
+        "filename": "01_Navigate_to_target_URL.png",
+        "size": 331243,
+        "digest": "35fe77b82cf1e015c74099f686e5f7a62d8e3c45737de4ea8dcac165752dd0bc"
+      },
+      "payloadFingerprint": "e9c99d9332f9cc7d89563b96394630ba4236de107de7166c4587454bbafc59b2",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:27.212Z"
+      }
+    },
+    {
+      "operationId": "901343cc-e1d0-48fb-bc98-3d658379c2ae",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "attachment-upload",
+      "targetEntity": "issue:KAN-99",
+      "createdAt": "2026-12-05T10:54:27.216Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-99",
+        "filename": "02_Query_all_text_input_fields.png",
+        "size": 331243,
+        "digest": "35fe77b82cf1e015c74099f686e5f7a62d8e3c45737de4ea8dcac165752dd0bc"
+      },
+      "payloadFingerprint": "a0dc7e4346026c507c529c8aa8ddfdaec6183514733f5387a9f5410cf715eca1",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:28.382Z"
+      }
+    },
+    {
+      "operationId": "2cbf2425-a1cf-4630-af6b-85394c607688",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "attachment-upload",
+      "targetEntity": "issue:KAN-99",
+      "createdAt": "2026-12-05T10:54:28.386Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-99",
+        "filename": "02_Enter_valid_text_into_first_input.png",
+        "size": 331772,
+        "digest": "edce4e3ecfc4a433fd5937d6317fd0b6dea80c7329e3f77a423f4c04780e063e"
+      },
+      "payloadFingerprint": "7a209f2dbc7aedec9b8ba771353c64f9294cdaa130d3235f36a1dd79d9bcaffa",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:29.232Z"
+      }
+    },
+    {
+      "operationId": "e6ae8ddb-6f4d-471e-a420-60b7213d01ce",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "attachment-upload",
+      "targetEntity": "issue:KAN-99",
+      "createdAt": "2026-12-05T10:54:29.235Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-99",
+        "filename": "03_Verify_entered_value.png",
+        "size": 331776,
+        "digest": "02fc8ac885858123cfd6037332a36900e7b31d9e46b8ab2ff1beb87eddab2b6b"
+      },
+      "payloadFingerprint": "308b7612b4a6ecb6fa4481cb1484be78b7a0f112a2bb8c0c319fb6f3edfc97b2",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:30.097Z"
+      }
+    },
+    {
+      "operationId": "de5abc81-1304-465e-9dce-70db2b1fedfc",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "attachment-upload",
+      "targetEntity": "issue:KAN-99",
+      "createdAt": "2026-12-05T10:54:30.101Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-99",
+        "filename": "02_Enter_text_into_Movie_name_field.png",
+        "size": 331738,
+        "digest": "6554b19ab1873504bafb1002fedbee28fa714fc7754381bd631cafe56de47097"
+      },
+      "payloadFingerprint": "cb10d1bd70f53f7ed1f31b9d4f3c770ab2b0964d9b62e078477b2c2d0ef56a32",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:30.858Z"
+      }
+    },
+    {
+      "operationId": "d240d582-7e84-4dc3-9a17-3562f544d4a6",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "attachment-upload",
+      "targetEntity": "issue:KAN-99",
+      "createdAt": "2026-12-05T10:54:30.862Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-99",
+        "filename": "03_Click_Submit_button.png",
+        "size": 332334,
+        "digest": "dbae5533829b7f47f94dd4d905dc1dc64deceb9e912d792e382553c9aa9644ce"
+      },
+      "payloadFingerprint": "abdf490aa5234ddd4335a472b7d2f2a06571ee6f3952203323aa0523338b466c",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:31.656Z"
+      }
+    },
+    {
+      "operationId": "6f0b4daf-4648-4938-ba27-cb1929bbaeae",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "attachment-upload",
+      "targetEntity": "issue:KAN-99",
+      "createdAt": "2026-12-05T10:54:31.659Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-99",
+        "filename": "04_Verify_result_text.png",
+        "size": 332807,
+        "digest": "37c80058150cdb171200bb75e454e2991e0b435946805e3ce56f010d28265040"
+      },
+      "payloadFingerprint": "662c96a7facc80eb181df43c2672cf2a01823d468d50c1fd83a8401f0a54650a",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:32.477Z"
+      }
+    },
+    {
+      "operationId": "18b87c39-4559-4012-bc78-23b93b3c073c",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "attachment-upload",
+      "targetEntity": "issue:KAN-99",
+      "createdAt": "2026-12-05T10:54:32.482Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-99",
+        "filename": "02_Verify_disabled_input_state.png",
+        "size": 331243,
+        "digest": "35fe77b82cf1e015c74099f686e5f7a62d8e3c45737de4ea8dcac165752dd0bc"
+      },
+      "payloadFingerprint": "0b091d54f295eb1fb942e61a4c874b3e7e03c6c144325b3d78131d79f2cfc4ef",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:33.384Z"
+      }
+    },
+    {
+      "operationId": "aa14569c-7fa2-47da-a40a-4eae0485aca5",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "attachment-upload",
+      "targetEntity": "issue:KAN-99",
+      "createdAt": "2026-12-05T10:54:33.388Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-99",
+        "filename": "01_Navigate_to_target_URL.png",
+        "size": 328224,
+        "digest": "1493ec423eed69132f6d386606f8eef3b2d5140e2af146e2206aa4ae60ede23e"
+      },
+      "payloadFingerprint": "28c61d2045bfd7b20d47e7806dd8e2446f6f0a8daf83fef4925680ef70d6cdfc",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:34.187Z"
+      }
+    },
+    {
+      "operationId": "a320079a-31e7-4a77-8acc-6e7c2fbf05a8",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "attachment-upload",
+      "targetEntity": "issue:KAN-99",
+      "createdAt": "2026-12-05T10:54:34.191Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-99",
+        "filename": "02_Focus_first_input_and_type_sequentially.png",
+        "size": 330523,
+        "digest": "289bef839820c52c71d8f38841484db729a7b7d9461c049e2a623c708eab512f"
+      },
+      "payloadFingerprint": "c6b7c501fb5d8451edd4622ca5b1c2bb68546cf722dfe4380e764eaf7ed2b525",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:35.133Z"
+      }
+    },
+    {
+      "operationId": "9e8594b1-e526-4df8-ad4d-50d432835945",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "attachment-upload",
+      "targetEntity": "issue:KAN-99",
+      "createdAt": "2026-12-05T10:54:35.137Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-99",
+        "filename": "03_Verify_updated_input_value.png",
+        "size": 330523,
+        "digest": "289bef839820c52c71d8f38841484db729a7b7d9461c049e2a623c708eab512f"
+      },
+      "payloadFingerprint": "768084714f42fbeda33c6394ca26988dfb6a3060f99a620940465b90142eab9e",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:36.132Z"
+      }
+    },
+    {
+      "operationId": "50488868-064a-4c16-998e-da7317eba270",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "attachment-upload",
+      "targetEntity": "issue:KAN-99",
+      "createdAt": "2026-12-05T10:54:36.136Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-99",
+        "filename": "01_Navigate_to_target_page.png",
+        "size": 331243,
+        "digest": "35fe77b82cf1e015c74099f686e5f7a62d8e3c45737de4ea8dcac165752dd0bc"
+      },
+      "payloadFingerprint": "600ab0dfd77a5f1402af048ab2c957c444d70520d66079565c5f679cd9868328",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:37.145Z"
+      }
+    },
+    {
+      "operationId": "e4cbe798-42b0-4970-8790-76f9b8df638d",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "attachment-upload",
+      "targetEntity": "issue:KAN-99",
+      "createdAt": "2026-12-05T10:54:37.149Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-99",
+        "filename": "02_Enter_text_into_Field_to_clear.png",
+        "size": 308648,
+        "digest": "9f7ee4220ba030727bf7d65e8005c1043f9ddeb00c9b9a7cb86b6b81bf76173f"
+      },
+      "payloadFingerprint": "3f25149de390febb70f5c4aacd0518fb4484516abdf608b3955e91534685f0d1",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:38.370Z"
+      }
+    },
+    {
+      "operationId": "46e698c4-e06e-40d4-b5f7-e1a1392873db",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "attachment-upload",
+      "targetEntity": "issue:KAN-99",
+      "createdAt": "2026-12-05T10:54:38.374Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-99",
+        "filename": "03_Click_Clear_button.png",
+        "size": 307106,
+        "digest": "25a2fd6bceaf47b2a2bfaa8b9f232063137565a83243e7f1398a5bd0cdbf880c"
+      },
+      "payloadFingerprint": "21eaececece91b925ddf425a4e5305f6a08a487cfce37624b244686aa9bc99fe",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:39.218Z"
+      }
+    },
+    {
+      "operationId": "bed2a97e-0f2a-435c-9a8b-242e2aaefdef",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "attachment-upload",
+      "targetEntity": "issue:KAN-99",
+      "createdAt": "2026-12-05T10:54:39.221Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-99",
+        "filename": "04_Verify_field_is_empty_and_result_text.png",
+        "size": 307513,
+        "digest": "19c2fc2e35d39cca33717c94f33c32a40e0feffe5ce8beca3e49f3738d782347"
+      },
+      "payloadFingerprint": "4eecd29c55cbbe12bc6ba0ff2110cb213c16c911607c465070c1e076bd96cdb1",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:39.989Z"
+      }
+    },
+    {
+      "operationId": "003ce124-849e-48a6-b069-cc0a3709203b",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "attachment-upload",
+      "targetEntity": "issue:KAN-99",
+      "createdAt": "2026-12-05T10:54:39.992Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-99",
+        "filename": "02_Ensure_Movie_name_field_is_empty.png",
+        "size": 331243,
+        "digest": "35fe77b82cf1e015c74099f686e5f7a62d8e3c45737de4ea8dcac165752dd0bc"
+      },
+      "payloadFingerprint": "c61eb214d8529e776c75f31f70665606898b79a30c858f98151bd2fc8d5fab41",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:40.798Z"
+      }
+    },
+    {
+      "operationId": "e8f03585-8276-40e7-b884-3f1557d5c2fa",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "attachment-upload",
+      "targetEntity": "issue:KAN-99",
+      "createdAt": "2026-12-05T10:54:40.802Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-99",
+        "filename": "03_Click_Submit_button.png",
+        "size": 332581,
+        "digest": "b6935a1b8bb9de8209652ea2fb79c8c7f9a04c193c0b546f95fe6f9bbc67927f"
+      },
+      "payloadFingerprint": "6550b2e43cdaa982b9fd6f62ea682ca3f344e877b33d23b347c6d22098239d76",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:41.651Z"
+      }
+    },
+    {
+      "operationId": "d2787fbe-077d-457f-aaeb-e652fb868e77",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "attachment-upload",
+      "targetEntity": "issue:KAN-99",
+      "createdAt": "2026-12-05T10:54:41.654Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-99",
+        "filename": "04_Verify_validation_message_and_field_state.png",
+        "size": 332844,
+        "digest": "aa5001509151f6b65ff908ed7e18c5f00e7e7cf6c504bdaa0cfdd8511a2398df"
+      },
+      "payloadFingerprint": "807d5ab7dfb4ea71ada934da818a3d0951eaef1ab30d584bee7bc4a4eb341136",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:42.439Z"
+      }
+    },
+    {
+      "operationId": "e1717064-cb17-4dc7-8279-eb7cdc613c86",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "attachment-upload",
+      "targetEntity": "issue:KAN-99",
+      "createdAt": "2026-12-05T10:54:42.442Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-99",
+        "filename": "01_Navigate_to_target_page.png",
+        "size": 328224,
+        "digest": "1493ec423eed69132f6d386606f8eef3b2d5140e2af146e2206aa4ae60ede23e"
+      },
+      "payloadFingerprint": "cfac40892df066f9d96f82932a81c7137f4a94c7dddb8facd9514c5683308ce7",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:43.158Z"
+      }
+    },
+    {
+      "operationId": "ef3bdba6-d266-47db-b8ed-19ad671c468a",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "attachment-upload",
+      "targetEntity": "issue:KAN-99",
+      "createdAt": "2026-12-05T10:54:43.161Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-99",
+        "filename": "02_Type_into_editable_fields.png",
+        "size": 305642,
+        "digest": "f459f808ce83eceafe4ba2c1d89fadd7e2347b291704027cacd6c516f90138ab"
+      },
+      "payloadFingerprint": "127bb53731d7c555b7ccb0fe27a9e87aae98031ccd4e1f2bd2a640d7d651ff5c",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:44.216Z"
+      }
+    },
+    {
+      "operationId": "7034fbc5-7066-40da-b86b-a94d3f423fc9",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "attachment-upload",
+      "targetEntity": "issue:KAN-99",
+      "createdAt": "2026-12-05T10:54:44.221Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-99",
+        "filename": "03_Verify_typed_values.png",
+        "size": 309994,
+        "digest": "5f21b3889fa7c312bbe69b909f1697ef2633003e02059e979f22bb1ea75c1a2a"
+      },
+      "payloadFingerprint": "88db5b22f2e1125049ba8f227d011c2acc53c2df9e450a55fde991e185322e97",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:45.056Z"
+      }
+    },
+    {
+      "operationId": "fa0d3589-7be8-4818-b84f-672e42a2e9c2",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "attachment-upload",
+      "targetEntity": "issue:KAN-99",
+      "createdAt": "2026-12-05T10:54:45.059Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-99",
+        "filename": "04_Verify_readonly_and_disabled_fields_remain_unchang.png",
+        "size": 310000,
+        "digest": "3527a06ed0b91367e060b517713a2362bbe0cc9b31e0a6e8866b92282bc3e676"
+      },
+      "payloadFingerprint": "826c151aa7d3664c652644bae1670571986cb24c258efc7b2897742a4f046a78",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:45.999Z"
+      }
+    },
+    {
+      "operationId": "73e5fe2f-e304-44f3-b481-b7cb5b9672ca",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "comment-create",
+      "targetEntity": "issue:KAN-99",
+      "createdAt": "2026-12-05T10:54:46.166Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-99",
+        "marker": "Execution ID: 4d04d2ef-7711-408f-a08c-11e7628759e7"
+      },
+      "payloadFingerprint": "6b74e36917ec4ba2c171f4d4f7d310c203a58bc48727d097820e8df6f14c8e72",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:46.487Z"
+      }
+    },
+    {
+      "operationId": "f53bb5e3-4826-4564-b805-2509276c5f4f",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "issue-create",
+      "targetEntity": "project:KAN",
+      "createdAt": "2026-12-05T10:54:46.685Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "stableLabel": "qa-factory-review-kan-99-4d04d2ef-7711-408f-a08c-11e7628759e7",
+        "issueType": "Task"
+      },
+      "payloadFingerprint": "d8dc0b55c81c09f95512c910daccb41637595bedc1f2f3ecab2ef3f5910ae07d",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:47.782Z",
+        "result": "KAN-109"
+      }
+    },
+    {
+      "operationId": "b56b27d9-c5d2-472e-9bdc-b4f00d6fd8c9",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "issue-link",
+      "targetEntity": "issue:KAN-99",
+      "createdAt": "2026-12-05T10:54:47.938Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "sourceKey": "KAN-99",
+        "targetKey": "KAN-109",
+        "linkType": "Relates"
+      },
+      "payloadFingerprint": "84b2fb110cb564eeb3fe85423f4aa6fda86f44ccbe37bf74e3826963d1ffdc10",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:48.470Z"
+      }
+    },
+    {
+      "operationId": "650ae2ec-3bc1-47fc-9da7-58f05ae4e5e9",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "attachment-upload",
+      "targetEntity": "issue:KAN-109",
+      "createdAt": "2026-12-05T10:54:48.609Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-109",
+        "filename": "qa-a3e0fc43ba-artifacts-kan-99-reviews-generated-code-batch-review-report.md",
+        "size": 630,
+        "digest": "a3e0fc43bacbfaceccdbb7d1a6da24630ffec726a04171390ab1f52706532308"
+      },
+      "payloadFingerprint": "ad1002fc6f206529d82ccaf28abe924563c5f32a870109caecd1fa7a18a7ede3",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:49.376Z"
+      }
+    },
+    {
+      "operationId": "0e36a359-1b2c-499b-aaf6-596b5bb47a70",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "attachment-upload",
+      "targetEntity": "issue:KAN-109",
+      "createdAt": "2026-12-05T10:54:49.542Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-109",
+        "filename": "qa-48558e2ce1-artifacts-kan-99-reviews-jira-test-case-result-sync-report.md",
+        "size": 1236,
+        "digest": "48558e2ce12708ed13e83535feecc629207d46579a5153cb57e771cf79b31627"
+      },
+      "payloadFingerprint": "c7828501fad65e7deab1689a377f49e1182d44702c1a0e654505f7d9ae2811a1",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:50.305Z"
+      }
+    },
+    {
+      "operationId": "a290d598-5559-44ca-ab92-01bb5f9f24a9",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "attachment-upload",
+      "targetEntity": "issue:KAN-109",
+      "createdAt": "2026-12-05T10:54:50.464Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-109",
+        "filename": "qa-b7c1e00e7c-artifacts-kan-99-reviews-qa-approval-gate-report.md",
+        "size": 675,
+        "digest": "b7c1e00e7c5f8642af44757ac5360e1cd7b42530e76076736c152fdfe50ea82f"
+      },
+      "payloadFingerprint": "d9d2570a4816a47c1bc28abe182aebed3a330b55d8476a6098b1d899c0fcfbd3",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:51.265Z"
+      }
+    },
+    {
+      "operationId": "f64c9cde-3586-4b22-9e7f-3574185973cd",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "attachment-upload",
+      "targetEntity": "issue:KAN-109",
+      "createdAt": "2026-12-05T10:54:51.433Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-109",
+        "filename": "qa-a8df67761d-artifacts-kan-99-reviews-qa-approval-qwen-summary.md",
+        "size": 277,
+        "digest": "a8df67761dbb9f3ecfd823cbfeb85d488b355d3f47c75ee21efaaee177133fcb"
+      },
+      "payloadFingerprint": "263f95e48ed25979ef99c8f715e3b3466471fb558391de3e404f2b7b23b6aabd",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:52.186Z"
+      }
+    },
+    {
+      "operationId": "6609a5ae-88a8-4a45-bb4d-3b5fbd20d8f8",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "attachment-upload",
+      "targetEntity": "issue:KAN-109",
+      "createdAt": "2026-12-05T10:54:52.354Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-109",
+        "filename": "qa-36c4d9795f-artifacts-kan-99-reviews-qa-decision-behavior-contract.md",
+        "size": 7169,
+        "digest": "36c4d9795fafef395b638c5b7f9e1799cb9bf595177f9ebe72259872c81f144a"
+      },
+      "payloadFingerprint": "83704e2b9be96077a91f9ef444f78244e496f2361485068a947522912c34bb8c",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:53.055Z"
+      }
+    },
+    {
+      "operationId": "83aaeb47-21a2-4b76-a16f-36e44fe09b0d",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "attachment-upload",
+      "targetEntity": "issue:KAN-109",
+      "createdAt": "2026-12-05T10:54:53.221Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-109",
+        "filename": "qa-ee0bddfc97-artifacts-kan-99-reviews-test-case-validation.md",
+        "size": 314,
+        "digest": "ee0bddfc97bf7718f6e0ba93ea8dee27be334652d8e2022a90f8db617affddc4"
+      },
+      "payloadFingerprint": "f794ef9dbaab7a0cbfb7cae628add8947e02fc1d2e7725c742bd921ad5bb1e17",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:54.052Z"
+      }
+    },
+    {
+      "operationId": "adb73a32-195b-464a-acc3-52286b19a389",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "issue-create",
+      "targetEntity": "project:KAN",
+      "createdAt": "2026-12-05T10:54:54.825Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "stableLabel": "qa-factory-remediation-c25260d3785894d5476f",
+        "issueType": "Task"
+      },
+      "payloadFingerprint": "989b9c012ee76c0656668a494393ee8742622ed34047d779a6255b00b3d6fefb",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:55.492Z",
+        "result": "KAN-110"
+      }
+    },
+    {
+      "operationId": "d7d8b51a-5461-44df-bd94-5336706e4c97",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "issue-link",
+      "targetEntity": "issue:KAN-109",
+      "createdAt": "2026-12-05T10:54:55.695Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "sourceKey": "KAN-109",
+        "targetKey": "KAN-110",
+        "linkType": "Relates"
+      },
+      "payloadFingerprint": "67aed73ef5f15ae18426a106d8e3bcaa181a818fa168ae98ceb6e38868e5d4d2",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:56.155Z"
+      }
+    },
+    {
+      "operationId": "e7be636b-d2ca-41e2-926d-b6b621a2c9e8",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "issue-create",
+      "targetEntity": "project:KAN",
+      "createdAt": "2026-12-05T10:54:56.298Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "stableLabel": "qa-factory-remediation-2c85a508d2c401536305",
+        "issueType": "Task"
+      },
+      "payloadFingerprint": "2e7d5c12ec9973e78143a6f51f2360e7d66e022612d1a49f631b2b2d89d0d2da",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:57.164Z",
+        "result": "KAN-111"
+      }
+    },
+    {
+      "operationId": "4a8e6d09-f453-4a19-8976-90f054bb0ee0",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "issue-link",
+      "targetEntity": "issue:KAN-109",
+      "createdAt": "2026-12-05T10:54:57.317Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "sourceKey": "KAN-109",
+        "targetKey": "KAN-111",
+        "linkType": "Relates"
+      },
+      "payloadFingerprint": "8781f6e7c2786f378e473d6a0abd4e20372655bab2f344838e86739f544912e9",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:57.968Z"
+      }
+    },
+    {
+      "operationId": "501b2537-3346-45f8-b1bc-0122a0447493",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "issue-create",
+      "targetEntity": "project:KAN",
+      "createdAt": "2026-12-05T10:54:58.110Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "stableLabel": "qa-factory-remediation-d78700f83580ec531aac",
+        "issueType": "Task"
+      },
+      "payloadFingerprint": "1afd8ec30e08886d070d1397ac078085bb9dab793aaaae25515f1465e0620b38",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:58.887Z",
+        "result": "KAN-112"
+      }
+    },
+    {
+      "operationId": "71485ef0-24fc-45b0-aa44-4fbc1e27bcf7",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "issue-link",
+      "targetEntity": "issue:KAN-109",
+      "createdAt": "2026-12-05T10:54:59.037Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "sourceKey": "KAN-109",
+        "targetKey": "KAN-112",
+        "linkType": "Relates"
+      },
+      "payloadFingerprint": "dad9a179d76ad01f6b15f0514302534be809511c14e15fa00ab93de0fa1dc183",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:54:59.565Z"
+      }
+    },
+    {
+      "operationId": "7c64f0ee-3fa7-4710-be91-e603c358d28d",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "issue-create",
+      "targetEntity": "project:KAN",
+      "createdAt": "2026-12-05T10:54:59.737Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "stableLabel": "qa-factory-remediation-12ffff15f27ebcaaba47",
+        "issueType": "Task"
+      },
+      "payloadFingerprint": "22e7e73ed586e98c4304746c51fb29c2815b82c689075a52e75b50cee671c113",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:55:00.345Z",
+        "result": "KAN-113"
+      }
+    },
+    {
+      "operationId": "2349963b-2c8e-429d-8ea3-02ce4f19cbbe",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "issue-link",
+      "targetEntity": "issue:KAN-109",
+      "createdAt": "2026-12-05T10:55:00.493Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "sourceKey": "KAN-109",
+        "targetKey": "KAN-113",
+        "linkType": "Relates"
+      },
+      "payloadFingerprint": "cc535d1b753cbdef6dbfc7362494e0a8feac5d37ff2092c690b69233e384c413",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:55:00.995Z"
+      }
+    },
+    {
+      "operationId": "73fe48e7-e4cf-46a2-baa9-a8dd81ae6595",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "issue-create",
+      "targetEntity": "project:KAN",
+      "createdAt": "2026-12-05T10:55:01.143Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "stableLabel": "qa-factory-remediation-e4d94ca7ba2841dc24ed",
+        "issueType": "Task"
+      },
+      "payloadFingerprint": "453edf7a305cf5caa622f77b513dbb8036f267596ddccdcad3a671362d5b00a7",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:55:01.987Z",
+        "result": "KAN-114"
+      }
+    },
+    {
+      "operationId": "79feaafb-ec9c-465d-bea3-93e5e74b4d80",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "issue-link",
+      "targetEntity": "issue:KAN-109",
+      "createdAt": "2026-12-05T10:55:02.158Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "sourceKey": "KAN-109",
+        "targetKey": "KAN-114",
+        "linkType": "Relates"
+      },
+      "payloadFingerprint": "0a329142a4eb5e434af3d0a521b154d4d0b3bd713218f013cc29e75b46b6487c",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:55:02.750Z"
+      }
+    },
+    {
+      "operationId": "a3b475e5-4785-4d67-ad78-cbc7204c1819",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "attachment-upload",
+      "targetEntity": "issue:KAN-110",
+      "createdAt": "2026-12-05T10:56:48.683Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-110",
+        "filename": "remediation-KAN-110-attempt-1.md",
+        "size": 94038,
+        "digest": "6cdb94b91300fd8bd90c9f273f3395cafdd16d0c2cd3b5c98a255d5a5e04852f"
+      },
+      "payloadFingerprint": "fe753a92f3ff40271298fd98dbfde2f4749b2e088d282c6d41f638ea4be4782d",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:56:49.684Z"
+      }
+    },
+    {
+      "operationId": "408d56ab-e0ea-4b13-9fc3-f6c5c90ef2b0",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "comment-create",
+      "targetEntity": "issue:KAN-110",
+      "createdAt": "2026-12-05T10:56:49.844Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-110",
+        "marker": "QA-FACTORY-REMEDIATION-FAILED:KAN-110:ATTEMPT:1"
+      },
+      "payloadFingerprint": "aff011d383c8f9e998d131072daee1c890dd26da712d605fda1ab755debfd127",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T10:56:50.247Z"
+      }
+    },
+    {
+      "operationId": "8c82cf2a-063a-45de-a6d8-7b462d0599f8",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "comment-create",
+      "targetEntity": "issue:KAN-100",
+      "createdAt": "2026-12-05T11:04:40.223Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-100",
+        "marker": "QA-FACTORY-TEST-CASE-RESULT:4d04d2ef-7711-408f-a08c-11e7628759e7:TC-001:e365d02287575bca"
+      },
+      "payloadFingerprint": "44a1554c9e8c2282e61d16319b8a4c7344120746f920cf522cbf42cdcc9a5406",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T11:04:40.555Z"
+      }
+    },
+    {
+      "operationId": "e07ea6af-2834-40af-9353-bc1970589956",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "comment-create",
+      "targetEntity": "issue:KAN-101",
+      "createdAt": "2026-12-05T11:04:41.687Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-101",
+        "marker": "QA-FACTORY-TEST-CASE-RESULT:4d04d2ef-7711-408f-a08c-11e7628759e7:TC-002:a3072c5ac0473e89"
+      },
+      "payloadFingerprint": "454b174abd93001c2e799289324aeeddca43d2b22bd0c3e51f0e7800f58ca616",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T11:04:42.084Z"
+      }
+    },
+    {
+      "operationId": "4513cbca-29ae-463a-88bd-719c44d42ab3",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "comment-create",
+      "targetEntity": "issue:KAN-102",
+      "createdAt": "2026-12-05T11:04:43.370Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-102",
+        "marker": "QA-FACTORY-TEST-CASE-RESULT:4d04d2ef-7711-408f-a08c-11e7628759e7:TC-003:e3c5de2bcfc4bdf5"
+      },
+      "payloadFingerprint": "ffddd178fc8a2ec378013bcd010f6345959cc1242595cbe54ff0fec0c00b648a",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T11:04:43.755Z"
+      }
+    },
+    {
+      "operationId": "2c4f4988-2b0b-4111-99a6-5ca457d42114",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "comment-create",
+      "targetEntity": "issue:KAN-103",
+      "createdAt": "2026-12-05T11:04:44.994Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-103",
+        "marker": "QA-FACTORY-TEST-CASE-RESULT:4d04d2ef-7711-408f-a08c-11e7628759e7:TC-004:2adf9c189a649155"
+      },
+      "payloadFingerprint": "18aaa1b20a838cf8885883ae9bd32934e7e6bc018cc65f3e2ead4a5c69d1296d",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T11:04:45.450Z"
+      }
+    },
+    {
+      "operationId": "d1b21372-65a0-406c-bcf9-e2e7699d9a1a",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "comment-create",
+      "targetEntity": "issue:KAN-104",
+      "createdAt": "2026-12-05T11:04:46.608Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-104",
+        "marker": "QA-FACTORY-TEST-CASE-RESULT:4d04d2ef-7711-408f-a08c-11e7628759e7:TC-005:f0b5210d27bc579e"
+      },
+      "payloadFingerprint": "b683d8833b8e51da977e117eb29f10ee6d99be519a4af23ccc91a2e1572e4dea",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T11:04:46.987Z"
+      }
+    },
+    {
+      "operationId": "0da74901-6fc2-4ebb-83c2-03834b7e270a",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "comment-create",
+      "targetEntity": "issue:KAN-105",
+      "createdAt": "2026-12-05T11:04:48.074Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-105",
+        "marker": "QA-FACTORY-TEST-CASE-RESULT:4d04d2ef-7711-408f-a08c-11e7628759e7:TC-006:597f3072dfe41679"
+      },
+      "payloadFingerprint": "21b7a61570f594c1efeaf9847d78d8535cd9377708e3de59131d2df4484d806d",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T11:04:48.439Z"
+      }
+    },
+    {
+      "operationId": "f4c9b41f-ed22-4f32-b427-3a8f9e5b5403",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "comment-create",
+      "targetEntity": "issue:KAN-106",
+      "createdAt": "2026-12-05T11:04:49.783Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-106",
+        "marker": "QA-FACTORY-TEST-CASE-RESULT:4d04d2ef-7711-408f-a08c-11e7628759e7:TC-007:a276c282a165e13b"
+      },
+      "payloadFingerprint": "8aa495f4b39341ba510774f7badd29acba070ee91a1e4a20d720cfebf332c089",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T11:04:50.090Z"
+      }
+    },
+    {
+      "operationId": "927a73f6-0143-4cbd-b079-cb4da880627f",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "comment-create",
+      "targetEntity": "issue:KAN-107",
+      "createdAt": "2026-12-05T11:04:51.380Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-107",
+        "marker": "QA-FACTORY-TEST-CASE-RESULT:4d04d2ef-7711-408f-a08c-11e7628759e7:TC-008:f2b941166f3c5e5e"
+      },
+      "payloadFingerprint": "f9b80a88b096cb6223bba9b19047c888b2fef5ae40c99200b9d3594456859a5b",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T11:04:51.664Z"
+      }
+    },
+    {
+      "operationId": "3c330955-1705-47d3-b819-717f0e618b0a",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "comment-create",
+      "targetEntity": "issue:KAN-108",
+      "createdAt": "2026-12-05T11:04:52.959Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-108",
+        "marker": "QA-FACTORY-TEST-CASE-RESULT:4d04d2ef-7711-408f-a08c-11e7628759e7:TC-009:a03b784fd6b62ffc"
+      },
+      "payloadFingerprint": "36f272e1b2f6449e578517c164cce5f563580a8406e0e960acdfb7008d54e956",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T11:04:53.366Z"
+      }
+    },
+    {
+      "operationId": "710a0f2e-25f9-49b2-a1bd-32b018428911",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "attachment-upload",
+      "targetEntity": "issue:KAN-109",
+      "createdAt": "2026-12-05T11:04:54.929Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-109",
+        "filename": "qa-e597e2a34e-artifacts-kan-99-reviews-jira-test-case-result-sync-report.md",
+        "size": 1236,
+        "digest": "e597e2a34e6ff7c953c0f95e779bca7c45e08a903a2a6e88c9eee4e95bb109d9"
+      },
+      "payloadFingerprint": "97023659e348f0311f00cd65a80d37c180cd06d3cd1f6c06a94d032ee8216cf8",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T11:04:55.709Z"
+      }
+    },
+    {
+      "operationId": "9bd3825f-f356-4c77-93f9-18c31c75d17f",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "workflow-transition",
+      "targetEntity": "issue:KAN-99",
+      "createdAt": "2026-12-05T11:05:16.665Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-99",
+        "targetStatus": "done"
+      },
+      "payloadFingerprint": "7cfd703c47794683b66ebbe0ec836ab88f6f36b1b1228a42dbb9973b25568897",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T11:05:17.244Z"
+      }
+    },
+    {
+      "operationId": "1d7988aa-428c-4c53-b5f6-723c80b4a7c7",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "attachment-upload",
+      "targetEntity": "issue:KAN-109",
+      "createdAt": "2026-12-05T11:09:10.644Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-109",
+        "filename": "qa-a26a202b80-artifacts-kan-99-reviews-jira-test-case-result-sync-report.md",
+        "size": 1236,
+        "digest": "a26a202b80676207f748dc1b5ec30783aa6e145a98d578cd74be62591801943f"
+      },
+      "payloadFingerprint": "f92770af28bd3a56d65b57f3e00856fe47e142b35ebdd31823ab433709571fa2",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T11:09:11.459Z"
+      }
+    },
+    {
+      "operationId": "52b0b2c0-710d-40bc-95af-946451c59d7c",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "operationType": "attachment-upload",
+      "targetEntity": "issue:KAN-109",
+      "createdAt": "2026-12-05T11:09:12.456Z",
+      "status": "COMPLETED",
+      "stableIdentity": {
+        "issueKey": "KAN-109",
+        "filename": "qa-d977642031-artifacts-kan-99-reviews-workflow-state-accuracy-report.md",
+        "size": 3299,
+        "digest": "d977642031fd7a773e3796aa51cbdc54fa5611a91c3f67e67a0f8dea9ea0db3e"
+      },
+      "payloadFingerprint": "18241c99693b782b2bd6fa2582950342313c34c19ca7329820d488e797ad77bf",
+      "reconciliationResult": {
+        "outcome": "response-received",
+        "observedAt": "2026-12-05T11:09:13.449Z"
+      }
+    }
+  ]
+}

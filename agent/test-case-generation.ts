@@ -2,6 +2,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 import { randomUUID } from 'crypto';
 import { parseTestCases } from './jira-test-case-dedup';
+import { CAPABILITY_RULES, describeCapabilityModel, loadCapabilityModel } from './capability-validator';
 
 const MODEL = process.env.QA_FACTORY_QA_MODEL || 'qwen3.6:35b-a3b-coding-mtp-q4_K_M';
 const OLLAMA_URL = (process.env.OLLAMA_BASE_URL || 'http://localhost:11434').replace(/\/$/, '');
@@ -115,6 +116,7 @@ async function generateTestCaseArtifactsInternal(
   const requirements = readContext(path.join(artifactDirectory, 'jira-requirements.md'), 10000);
   const siteMap = readContext(path.join(artifactDirectory, 'site-map.json'), 9000);
   const selectors = readContext(path.join(artifactDirectory, 'selectors.json'), 11000);
+  const capabilities = describeCapabilityModel(loadCapabilityModel(artifactDirectory)).slice(0, 8000);
 
   if (requirements === '(not available)') {
     throw new Error('[Test Case Generation] Jira requirements are missing; cannot generate grounded Test Cases.');
@@ -125,6 +127,9 @@ async function generateTestCaseArtifactsInternal(
     `This generation belongs to execution ${options.executionId}.`,
     'Use only behavior stated in the Story requirements and supported by the supplied discovery artifacts. Do not invent product behavior.',
     'Generate practical UI cases across positive, negative, boundary, and accessibility behavior when supported by evidence. Every case must have concise, executable Steps and an observable Expected assertion. Include at least one evidence-supported negative/no-op case.',
+    'CAPABILITY RULES (mandatory; the QA Approval Gate rejects violations as Capability Mismatch):',
+    ...CAPABILITY_RULES.map((rule, index) => `${index + 1}. ${rule}`),
+    'Derive every Precondition, Step and Expected result from both the requirement intent and the "Observed application capabilities" section. Name the specific control (by its label) that each step acts on and the specific element where the expected result is visible.',
     'Use stable sequential IDs starting at TC-001. Keep requirement mappings explicit in each case using a line `Requirement mapping: <requirement or Story section>`.',
     'OUTPUT CONTRACT: This response is consumed by a strict file-block parser. The literal boundary markers below are mandatory syntax, not examples of optional formatting.',
     'Return exactly two blocks in this order. Begin the response with the first ===FILE marker and end it with the second ===END_FILE=== marker.',
@@ -154,6 +159,8 @@ async function generateTestCaseArtifactsInternal(
     '## Discovered site map', siteMap,
     '',
     '## Discovered selectors', selectors,
+    '',
+    '## Observed application capabilities (authoritative)', capabilities,
   ].join('\n');
 
   const fetcher = options.fetcher || fetch;

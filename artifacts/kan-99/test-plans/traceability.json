@@ -1,87 +1,187 @@
 {
   "version": 1,
   "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
-  "updatedAt": "2026-11-29T11:05:50.996Z",
+  "updatedAt": "2026-12-05T11:09:18.418Z",
   "mappings": [
     {
       "testCaseId": "TC-001",
       "sourceReferences": [
-        "Functional Acceptance Criteria - Locate all text input fields"
+        "Locate all text input fields"
       ],
       "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
-      "jiraIssueKey": null,
-      "generatedSpec": null,
-      "playwrightResult": null
+      "jiraIssueKey": "KAN-100",
+      "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+      "testTitle": "[TC-001] Locate all text input fields",
+      "playwrightResult": {
+        "status": "PASSED",
+        "testTitle": "kan-99\\kan-99.batch-001.spec.ts › [TC-001] Locate all text input fields",
+        "durationMs": 2247,
+        "screenshots": [],
+        "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+        "updatedAt": "2026-12-05T11:09:18.416Z"
+      },
+      "playwrightStatus": "PASSED",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7"
     },
     {
       "testCaseId": "TC-002",
       "sourceReferences": [
-        "Functional Acceptance Criteria - Enter valid text into supported inputs"
+        "Enter valid text into supported inputs"
       ],
       "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
-      "jiraIssueKey": null,
-      "generatedSpec": null,
-      "playwrightResult": null
+      "jiraIssueKey": "KAN-101",
+      "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+      "testTitle": "[TC-002] Enter valid text into supported inputs",
+      "playwrightResult": {
+        "status": "PASSED",
+        "testTitle": "kan-99\\kan-99.batch-001.spec.ts › [TC-002] Enter valid text into supported inputs",
+        "durationMs": 2523,
+        "screenshots": [],
+        "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+        "updatedAt": "2026-12-05T11:09:18.416Z"
+      },
+      "playwrightStatus": "PASSED",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7"
     },
     {
       "testCaseId": "TC-003",
       "sourceReferences": [
-        "Functional Acceptance Criteria - Verify entered values are persisted"
+        "Verify entered values are persisted"
       ],
       "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
-      "jiraIssueKey": null,
-      "generatedSpec": null,
-      "playwrightResult": null
+      "jiraIssueKey": "KAN-102",
+      "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+      "testTitle": "[TC-003] Verify entered values are persisted via Submit",
+      "playwrightResult": {
+        "status": "PASSED",
+        "testTitle": "kan-99\\kan-99.batch-001.spec.ts › [TC-003] Verify entered values are persisted via Submit",
+        "durationMs": 2706,
+        "screenshots": [],
+        "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+        "updatedAt": "2026-12-05T11:09:18.416Z"
+      },
+      "playwrightStatus": "PASSED",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7"
     },
     {
       "testCaseId": "TC-004",
       "sourceReferences": [
-        "Functional Acceptance Criteria - Verify disabled inputs cannot be modified"
+        "Verify disabled inputs cannot be modified"
       ],
       "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
-      "jiraIssueKey": null,
-      "generatedSpec": null,
-      "playwrightResult": null
+      "jiraIssueKey": "KAN-103",
+      "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+      "testTitle": "[TC-004] Verify disabled inputs cannot be modified",
+      "playwrightResult": {
+        "status": "PASSED",
+        "testTitle": "kan-99\\kan-99.batch-001.spec.ts › [TC-004] Verify disabled inputs cannot be modified",
+        "durationMs": 2186,
+        "screenshots": [],
+        "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+        "updatedAt": "2026-12-05T11:09:18.416Z"
+      },
+      "playwrightStatus": "PASSED",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7"
     },
     {
       "testCaseId": "TC-005",
       "sourceReferences": [
-        "Functional Acceptance Criteria - Verify input state is reflected correctly in the UI"
+        "Verify input state is reflected correctly in the UI"
       ],
       "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
-      "jiraIssueKey": null,
-      "generatedSpec": null,
-      "playwrightResult": null
+      "jiraIssueKey": "KAN-104",
+      "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+      "testTitle": "[TC-005] Verify input state is reflected correctly in the UI",
+      "playwrightResult": {
+        "status": "PASSED",
+        "testTitle": "kan-99\\kan-99.batch-001.spec.ts › [TC-005] Verify input state is reflected correctly in the UI",
+        "durationMs": 2471,
+        "screenshots": [],
+        "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+        "updatedAt": "2026-12-05T11:09:18.416Z"
+      },
+      "playwrightStatus": "PASSED",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7"
     },
     {
       "testCaseId": "TC-006",
       "sourceReferences": [
-        "Functional Acceptance Criteria - Verify disabled inputs cannot be modified"
+        "Verify Clear Field functionality"
       ],
       "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
-      "jiraIssueKey": null,
-      "generatedSpec": null,
-      "playwrightResult": null
+      "jiraIssueKey": "KAN-105",
+      "specFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+      "testTitle": "[TC-006] Clear field functionality",
+      "playwrightResult": {
+        "status": "PASSED",
+        "testTitle": "kan-99\\kan-99.batch-002.spec.ts › [TC-006] Clear field functionality",
+        "durationMs": 2781,
+        "screenshots": [],
+        "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+        "updatedAt": "2026-12-05T11:09:18.416Z"
+      },
+      "playwrightStatus": "PASSED",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7"
     },
     {
       "testCaseId": "TC-007",
       "sourceReferences": [
-        "Functional Acceptance Criteria - Verify field validation behavior if present"
+        "Verify disabled inputs cannot be modified"
       ],
       "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
-      "jiraIssueKey": null,
-      "generatedSpec": null,
-      "playwrightResult": null
+      "jiraIssueKey": "KAN-106",
+      "specFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+      "testTitle": "[TC-007] Negative case - Attempt to modify a disabled input",
+      "playwrightResult": {
+        "status": "PASSED",
+        "testTitle": "kan-99\\kan-99.batch-002.spec.ts › [TC-007] Negative case - Attempt to modify a disabled input",
+        "durationMs": 2029,
+        "screenshots": [],
+        "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+        "updatedAt": "2026-12-05T11:09:18.416Z"
+      },
+      "playwrightStatus": "PASSED",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7"
     },
     {
       "testCaseId": "TC-008",
       "sourceReferences": [
-        "Functional Acceptance Criteria - Generate Playwright coverage for discovered input controls"
+        "Verify field validation behavior if present"
       ],
       "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
-      "jiraIssueKey": null,
-      "generatedSpec": null,
-      "playwrightResult": null
+      "jiraIssueKey": "KAN-107",
+      "specFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+      "testTitle": "[TC-008] Verify field validation behavior on empty submission",
+      "playwrightResult": {
+        "status": "PASSED",
+        "testTitle": "kan-99\\kan-99.batch-002.spec.ts › [TC-008] Verify field validation behavior on empty submission",
+        "durationMs": 2633,
+        "screenshots": [],
+        "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+        "updatedAt": "2026-12-05T11:09:18.416Z"
+      },
+      "playwrightStatus": "PASSED",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7"
+    },
+    {
+      "testCaseId": "TC-009",
+      "sourceReferences": [
+        "Generate Playwright coverage for discovered input controls"
+      ],
+      "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
+      "jiraIssueKey": "KAN-108",
+      "specFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+      "testTitle": "[TC-009] Generate Playwright coverage for discovered input controls",
+      "playwrightResult": {
+        "status": "PASSED",
+        "testTitle": "kan-99\\kan-99.batch-002.spec.ts › [TC-009] Generate Playwright coverage for discovered input controls",
+        "durationMs": 2864,
+        "screenshots": [],
+        "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+        "updatedAt": "2026-12-05T11:09:18.416Z"
+      },
+      "playwrightStatus": "PASSED",
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7"
     }
   ]
 }

@@ -3,7 +3,7 @@
   "issueKey": "KAN-99",
   "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
   "createdAt": "2026-11-28T17:13:26.671Z",
-  "updatedAt": "2026-12-01T15:57:51.245Z",
+  "updatedAt": "2026-12-05T11:09:34.129Z",
   "stages": {
     "PREPARATION": {
       "status": "completed",
@@ -12,78 +12,110 @@
       "updatedAt": "2026-11-28T17:13:39.537Z"
     },
     "TEST_CASES": {
-      "status": "failed",
-      "startedAt": "2026-12-01T15:57:04.247Z",
-      "updatedAt": "2026-12-01T15:57:51.245Z",
-      "error": "[Test Case Generation] Qwen/Ollama returned HTTP 500: {\"error\":\"llama-server startup failed after projector CPU offload retry: llama-server reported out-of-memory during startup: ggml_backend_cpu_buffer_type_alloc_buffer: failed to allocate buffer of size 4284481536\\nggml_backend_buft_alloc_buffer_n_default: failed to allocate CUDA_Host buffer of size 4284481536\\nerror loading model: unable to allocate CUDA_Host buffer\"} [Forensic evidence: C:\\Users\\dimman\\playwright-ai-framework\\artifacts\\workflows\\4d04d2ef-7711-408f-a08c-11e7628759e7\\forensics\\test-case-generation\\generation-1796140624250-a6674908-ae6a-43f6-8340-3f5d3254b9b9.json]"
+      "status": "completed",
+      "startedAt": "2026-12-03T07:01:47.525Z",
+      "completedAt": "2026-12-03T07:04:17.445Z",
+      "updatedAt": "2026-12-03T07:04:17.445Z"
     },
     "JIRA_TEST_CASE_SYNC": {
-      "status": "pending",
-      "updatedAt": "2026-12-01T15:57:04.245Z"
+      "status": "completed",
+      "startedAt": "2026-12-03T07:04:18.057Z",
+      "completedAt": "2026-12-03T07:04:20.411Z",
+      "updatedAt": "2026-12-03T07:04:20.411Z"
     },
     "QA_APPROVAL_GATE": {
-      "status": "pending",
-      "updatedAt": "2026-12-01T15:57:04.245Z"
+      "status": "completed",
+      "startedAt": "2026-12-05T09:24:25.786Z",
+      "completedAt": "2026-12-05T09:24:25.795Z",
+      "updatedAt": "2026-12-05T09:24:25.795Z"
     },
     "QWEN_GENERATION": {
-      "status": "pending",
-      "updatedAt": "2026-12-01T15:57:04.245Z"
+      "status": "completed",
+      "startedAt": "2026-12-05T09:35:16.227Z",
+      "completedAt": "2026-12-05T09:39:35.198Z",
+      "updatedAt": "2026-12-05T09:39:35.198Z"
     },
     "GENERATED_CODE_REVIEW": {
-      "status": "pending",
-      "updatedAt": "2026-12-01T15:57:04.245Z"
+      "status": "completed",
+      "startedAt": "2026-12-05T11:08:43.876Z",
+      "completedAt": "2026-12-05T11:08:43.886Z",
+      "updatedAt": "2026-12-05T11:08:43.886Z"
     },
     "GENERATED_CODE_VALIDATION": {
-      "status": "pending",
-      "updatedAt": "2026-12-01T15:57:04.245Z"
+      "status": "completed",
+      "startedAt": "2026-12-05T11:08:43.888Z",
+      "completedAt": "2026-12-05T11:08:46.919Z",
+      "updatedAt": "2026-12-05T11:08:46.919Z"
     },
     "BEHAVIOR_VALIDATION": {
-      "status": "pending",
-      "updatedAt": "2026-12-01T15:57:04.245Z"
+      "status": "completed",
+      "startedAt": "2026-12-05T10:52:19.345Z",
+      "completedAt": "2026-12-05T10:52:24.856Z",
+      "updatedAt": "2026-12-05T10:52:24.856Z"
     },
     "PLAYWRIGHT_EXECUTION": {
-      "status": "pending",
-      "updatedAt": "2026-12-01T15:57:04.245Z"
+      "status": "completed",
+      "startedAt": "2026-12-05T10:53:59.453Z",
+      "completedAt": "2026-12-05T10:54:04.579Z",
+      "updatedAt": "2026-12-05T10:54:04.579Z"
     },
     "JIRA_TEST_CASE_RESULT_SYNC": {
-      "status": "pending",
-      "updatedAt": "2026-12-01T15:57:04.245Z"
+      "status": "completed",
+      "startedAt": "2026-12-05T11:09:18.424Z",
+      "completedAt": "2026-12-05T11:09:33.416Z",
+      "updatedAt": "2026-12-05T11:09:33.416Z"
     },
     "JIRA_SCREENSHOT_SYNC": {
-      "status": "pending",
-      "updatedAt": "2026-12-01T15:57:04.245Z"
+      "status": "completed",
+      "startedAt": "2026-12-05T10:54:26.123Z",
+      "completedAt": "2026-12-05T10:54:46.002Z",
+      "updatedAt": "2026-12-05T10:54:46.002Z"
     },
     "JIRA_COMMENT_SYNC": {
-      "status": "pending",
-      "updatedAt": "2026-12-01T15:57:04.245Z"
+      "status": "completed",
+      "startedAt": "2026-12-05T10:54:46.003Z",
+      "completedAt": "2026-12-05T10:54:46.489Z",
+      "updatedAt": "2026-12-05T10:54:46.489Z"
     },
     "QA_REVIEW": {
-      "status": "pending",
-      "updatedAt": "2026-12-01T15:57:04.245Z"
+      "status": "completed",
+      "startedAt": "2026-12-05T11:09:09.064Z",
+      "completedAt": "2026-12-05T11:09:14.161Z",
+      "updatedAt": "2026-12-05T11:09:14.161Z"
     },
     "REMEDIATION": {
-      "status": "pending",
-      "updatedAt": "2026-12-01T15:57:04.245Z"
+      "status": "completed",
+      "startedAt": "2026-12-05T11:09:14.162Z",
+      "completedAt": "2026-12-05T11:09:18.241Z",
+      "updatedAt": "2026-12-05T11:09:18.241Z"
     },
     "REMEDIATION_EXECUTION": {
-      "status": "pending",
-      "updatedAt": "2026-12-01T15:57:04.245Z"
+      "status": "completed",
+      "updatedAt": "2026-12-05T11:09:18.381Z",
+      "startedAt": "2026-12-05T11:09:18.243Z",
+      "completedAt": "2026-12-05T11:09:18.381Z"
     },
     "REMEDIATION_VERIFICATION": {
-      "status": "pending",
-      "updatedAt": "2026-12-01T15:57:04.245Z"
+      "status": "completed",
+      "updatedAt": "2026-12-05T11:09:18.383Z",
+      "completedAt": "2026-12-05T11:09:18.383Z"
     },
     "REMEDIATION_ESCALATED": {
-      "status": "pending",
-      "updatedAt": "2026-12-01T15:57:04.245Z"
+      "status": "completed",
+      "updatedAt": "2026-12-05T11:09:18.384Z",
+      "completedAt": "2026-12-05T11:09:18.384Z"
     },
     "JIRA_DONE_TRANSITION": {
-      "status": "pending",
-      "updatedAt": "2026-12-01T15:57:04.245Z"
+      "status": "completed",
+      "startedAt": "2026-12-05T11:09:33.418Z",
+      "completedAt": "2026-12-05T11:09:33.748Z",
+      "updatedAt": "2026-12-05T11:09:33.748Z"
     },
     "WORKFLOW_STATE_VALIDATION": {
-      "status": "pending",
-      "updatedAt": "2026-12-01T15:57:04.245Z"
+      "status": "completed",
+      "startedAt": "2026-12-05T11:09:33.750Z",
+      "completedAt": "2026-12-05T11:09:34.128Z",
+      "updatedAt": "2026-12-05T11:09:34.128Z"
     }
   },
   "data": {
@@ -94,6 +126,1266 @@
       "status": "In Progress"
     },
     "generatedSpecStrategy": "bounded-v1",
-    "qaApprovalCoverageHash": "6f92b9a98cada8824ad2f9451cc8b58bd53c4f6f99094ba08a474464290ab550"
+    "qaApprovalCoverageHash": "4b45da71d47fb45a687fa0351647f88cf6b858b2586944c1f896d23b478ce7b7",
+    "testCaseLifecycle": {
+      "version": 1,
+      "module": "kan-99",
+      "updatedAt": "2026-12-05T11:09:18.416Z",
+      "cases": {
+        "TC-001": {
+          "testCaseId": "TC-001",
+          "title": "Locate all text input fields",
+          "module": "kan-99",
+          "requirementMapping": [
+            "Locate all text input fields"
+          ],
+          "automationStatus": "PASSED",
+          "updatedAt": "2026-12-05T11:09:18.416Z",
+          "jiraIssueKey": "KAN-100",
+          "jiraMetadataHash": "a88acf7300943cdbf163e954cc5325757d1f1c5ac1f121113baf6a5a0e50273f",
+          "generatedTestFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+          "generatedTestTitle": "[TC-001] Locate all text input fields",
+          "playwrightResult": {
+            "status": "PASSED",
+            "testTitle": "kan-99\\kan-99.batch-001.spec.ts › [TC-001] Locate all text input fields",
+            "durationMs": 2247,
+            "screenshots": [],
+            "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+            "updatedAt": "2026-12-05T11:09:18.416Z"
+          }
+        },
+        "TC-002": {
+          "testCaseId": "TC-002",
+          "title": "Enter valid text into supported inputs",
+          "module": "kan-99",
+          "requirementMapping": [
+            "Enter valid text into supported inputs"
+          ],
+          "automationStatus": "PASSED",
+          "updatedAt": "2026-12-05T11:09:18.416Z",
+          "jiraIssueKey": "KAN-101",
+          "jiraMetadataHash": "b2d6ea0a28fac41cdeaf46d4f0a089a2d0a8ec4c81be0cb887166a9600ec9b5c",
+          "generatedTestFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+          "generatedTestTitle": "[TC-002] Enter valid text into supported inputs",
+          "playwrightResult": {
+            "status": "PASSED",
+            "testTitle": "kan-99\\kan-99.batch-001.spec.ts › [TC-002] Enter valid text into supported inputs",
+            "durationMs": 2523,
+            "screenshots": [],
+            "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+            "updatedAt": "2026-12-05T11:09:18.416Z"
+          }
+        },
+        "TC-003": {
+          "testCaseId": "TC-003",
+          "title": "Verify entered values are persisted via Submit",
+          "module": "kan-99",
+          "requirementMapping": [
+            "Verify entered values are persisted"
+          ],
+          "automationStatus": "PASSED",
+          "updatedAt": "2026-12-05T11:09:18.416Z",
+          "jiraIssueKey": "KAN-102",
+          "jiraMetadataHash": "3082ea282903edad78cb58385cfcd162576e79f480eaed326edf426bbd314ee4",
+          "generatedTestFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+          "generatedTestTitle": "[TC-003] Verify entered values are persisted via Submit",
+          "playwrightResult": {
+            "status": "PASSED",
+            "testTitle": "kan-99\\kan-99.batch-001.spec.ts › [TC-003] Verify entered values are persisted via Submit",
+            "durationMs": 2706,
+            "screenshots": [],
+            "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+            "updatedAt": "2026-12-05T11:09:18.416Z"
+          }
+        },
+        "TC-004": {
+          "testCaseId": "TC-004",
+          "title": "Verify disabled inputs cannot be modified",
+          "module": "kan-99",
+          "requirementMapping": [
+            "Verify disabled inputs cannot be modified"
+          ],
+          "automationStatus": "PASSED",
+          "updatedAt": "2026-12-05T11:09:18.416Z",
+          "jiraIssueKey": "KAN-103",
+          "jiraMetadataHash": "7d07b25f0398fa40c946ea360edc7d5c31f86087ad90da83a1c48e8a7dda3918",
+          "generatedTestFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+          "generatedTestTitle": "[TC-004] Verify disabled inputs cannot be modified",
+          "playwrightResult": {
+            "status": "PASSED",
+            "testTitle": "kan-99\\kan-99.batch-001.spec.ts › [TC-004] Verify disabled inputs cannot be modified",
+            "durationMs": 2186,
+            "screenshots": [],
+            "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+            "updatedAt": "2026-12-05T11:09:18.416Z"
+          }
+        },
+        "TC-005": {
+          "testCaseId": "TC-005",
+          "title": "Verify input state is reflected correctly in the UI",
+          "module": "kan-99",
+          "requirementMapping": [
+            "Verify input state is reflected correctly in the UI"
+          ],
+          "automationStatus": "PASSED",
+          "updatedAt": "2026-12-05T11:09:18.416Z",
+          "jiraIssueKey": "KAN-104",
+          "jiraMetadataHash": "17d427751e226641024dbc5eb456baac948b45b86023763f62e9e03d5c6f7ed8",
+          "generatedTestFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+          "generatedTestTitle": "[TC-005] Verify input state is reflected correctly in the UI",
+          "playwrightResult": {
+            "status": "PASSED",
+            "testTitle": "kan-99\\kan-99.batch-001.spec.ts › [TC-005] Verify input state is reflected correctly in the UI",
+            "durationMs": 2471,
+            "screenshots": [],
+            "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+            "updatedAt": "2026-12-05T11:09:18.416Z"
+          }
+        },
+        "TC-006": {
+          "testCaseId": "TC-006",
+          "title": "Clear field functionality",
+          "module": "kan-99",
+          "requirementMapping": [
+            "Verify Clear Field functionality"
+          ],
+          "automationStatus": "PASSED",
+          "updatedAt": "2026-12-05T11:09:18.416Z",
+          "jiraIssueKey": "KAN-105",
+          "jiraMetadataHash": "046e0400d9dc4addb1e524b430e04c6c19676afe85eb68e8c1826c285ca7083e",
+          "generatedTestFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+          "generatedTestTitle": "[TC-006] Clear field functionality",
+          "playwrightResult": {
+            "status": "PASSED",
+            "testTitle": "kan-99\\kan-99.batch-002.spec.ts › [TC-006] Clear field functionality",
+            "durationMs": 2781,
+            "screenshots": [],
+            "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+            "updatedAt": "2026-12-05T11:09:18.416Z"
+          }
+        },
+        "TC-007": {
+          "testCaseId": "TC-007",
+          "title": "Negative case - Attempt to modify a disabled input",
+          "module": "kan-99",
+          "requirementMapping": [
+            "Verify disabled inputs cannot be modified"
+          ],
+          "automationStatus": "PASSED",
+          "updatedAt": "2026-12-05T11:09:18.416Z",
+          "jiraIssueKey": "KAN-106",
+          "jiraMetadataHash": "cc47b411ac54b668fb44f244d740e7e5dfb3ef518cf2f7926cdd57a8a5b07c22",
+          "generatedTestFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+          "generatedTestTitle": "[TC-007] Negative case - Attempt to modify a disabled input",
+          "playwrightResult": {
+            "status": "PASSED",
+            "testTitle": "kan-99\\kan-99.batch-002.spec.ts › [TC-007] Negative case - Attempt to modify a disabled input",
+            "durationMs": 2029,
+            "screenshots": [],
+            "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+            "updatedAt": "2026-12-05T11:09:18.416Z"
+          }
+        },
+        "TC-008": {
+          "testCaseId": "TC-008",
+          "title": "Verify field validation behavior on empty submission",
+          "module": "kan-99",
+          "requirementMapping": [
+            "Verify field validation behavior if present"
+          ],
+          "automationStatus": "PASSED",
+          "updatedAt": "2026-12-05T11:09:18.416Z",
+          "jiraIssueKey": "KAN-107",
+          "jiraMetadataHash": "9d40682667773c4e6316408bebb7863f298c4b261a990ba0ba5ca6d52554404e",
+          "generatedTestFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+          "generatedTestTitle": "[TC-008] Verify field validation behavior on empty submission",
+          "playwrightResult": {
+            "status": "PASSED",
+            "testTitle": "kan-99\\kan-99.batch-002.spec.ts › [TC-008] Verify field validation behavior on empty submission",
+            "durationMs": 2633,
+            "screenshots": [],
+            "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+            "updatedAt": "2026-12-05T11:09:18.416Z"
+          }
+        },
+        "TC-009": {
+          "testCaseId": "TC-009",
+          "title": "Generate Playwright coverage for discovered input controls",
+          "module": "kan-99",
+          "requirementMapping": [
+            "Generate Playwright coverage for discovered input controls"
+          ],
+          "automationStatus": "PASSED",
+          "updatedAt": "2026-12-05T11:09:18.416Z",
+          "jiraIssueKey": "KAN-108",
+          "jiraMetadataHash": "668ef6c086539bc0f1b992ba1d2983f429cf610cffbd38e3dcb12df1b6c70d8d",
+          "generatedTestFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+          "generatedTestTitle": "[TC-009] Generate Playwright coverage for discovered input controls",
+          "playwrightResult": {
+            "status": "PASSED",
+            "testTitle": "kan-99\\kan-99.batch-002.spec.ts › [TC-009] Generate Playwright coverage for discovered input controls",
+            "durationMs": 2864,
+            "screenshots": [],
+            "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+            "updatedAt": "2026-12-05T11:09:18.416Z"
+          }
+        }
+      }
+    },
+    "testCasesHash": "0d6e4f0155b8f8d44c3ca2fcd5f8ad3e58f1c837c333ce4330d2740cb37d2497",
+    "testCaseGeneration": {
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "generatedAt": "2026-12-03T07:04:17.434Z",
+      "model": "qwen3.6:35b-a3b-coding-mtp-q4_K_M",
+      "testCasesHash": "ad92a2cee69c86d92036ba34a40112b9fd51b3a6403470628fd6173b6b80865f",
+      "coverageHash": "4b45da71d47fb45a687fa0351647f88cf6b858b2586944c1f896d23b478ce7b7",
+      "testCaseCount": 9,
+      "caseIds": [
+        "TC-001",
+        "TC-002",
+        "TC-003",
+        "TC-004",
+        "TC-005",
+        "TC-006",
+        "TC-007",
+        "TC-008",
+        "TC-009"
+      ],
+      "scenarioCount": 8,
+      "forensicEvidence": "C:\\Users\\dimman\\playwright-ai-framework\\artifacts\\workflows\\4d04d2ef-7711-408f-a08c-11e7628759e7\\forensics\\test-case-generation\\generation-1796281307526-79662252-c6a5-4089-98e7-2e0913a0f130.json",
+      "artifacts": {
+        "testCases": "artifacts/kan-99/test-cases/test-cases.md",
+        "coverageMatrix": "artifacts/kan-99/test-cases/coverage-matrix.md",
+        "validationReport": "artifacts/kan-99/reviews/test-case-validation.md"
+      }
+    },
+    "testCaseArtifactState": {
+      "version": 1,
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "generationProvenance": {
+        "testCasesHash": "ad92a2cee69c86d92036ba34a40112b9fd51b3a6403470628fd6173b6b80865f",
+        "coverageHash": "4b45da71d47fb45a687fa0351647f88cf6b858b2586944c1f896d23b478ce7b7"
+      },
+      "sourceHashes": {
+        "requirements": "593d744c1993c659ff2d2a488dc1ad1cf88f3dd1aa047df6b6f5c7c35a02b0d2",
+        "siteMap": "6a9fc258403bbdb760ece52e49fa78e3bbd1816153fb890db3c220e972895c0c",
+        "selectors": "f0eca574bec419152f3abd63f80747cc4132924c7bd0c5baaccf9c79ed6f5d68"
+      },
+      "currentCandidate": {
+        "testCasesHash": "0d6e4f0155b8f8d44c3ca2fcd5f8ad3e58f1c837c333ce4330d2740cb37d2497",
+        "coverageHash": "4b45da71d47fb45a687fa0351647f88cf6b858b2586944c1f896d23b478ce7b7",
+        "status": "APPROVED",
+        "iteration": 3,
+        "updatedAt": "2026-12-05T09:24:25.793Z"
+      },
+      "approved": {
+        "testCasesHash": "0d6e4f0155b8f8d44c3ca2fcd5f8ad3e58f1c837c333ce4330d2740cb37d2497",
+        "coverageHash": "4b45da71d47fb45a687fa0351647f88cf6b858b2586944c1f896d23b478ce7b7",
+        "iteration": 3,
+        "approvedAt": "2026-12-05T09:24:25.793Z"
+      }
+    },
+    "testCaseTraceability": {
+      "version": 1,
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "updatedAt": "2026-12-05T11:09:18.418Z",
+      "mappings": [
+        {
+          "testCaseId": "TC-001",
+          "sourceReferences": [
+            "Locate all text input fields"
+          ],
+          "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
+          "jiraIssueKey": "KAN-100",
+          "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+          "testTitle": "[TC-001] Locate all text input fields",
+          "playwrightResult": {
+            "status": "PASSED",
+            "testTitle": "kan-99\\kan-99.batch-001.spec.ts › [TC-001] Locate all text input fields",
+            "durationMs": 2247,
+            "screenshots": [],
+            "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+            "updatedAt": "2026-12-05T11:09:18.416Z"
+          },
+          "playwrightStatus": "PASSED",
+          "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7"
+        },
+        {
+          "testCaseId": "TC-002",
+          "sourceReferences": [
+            "Enter valid text into supported inputs"
+          ],
+          "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
+          "jiraIssueKey": "KAN-101",
+          "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+          "testTitle": "[TC-002] Enter valid text into supported inputs",
+          "playwrightResult": {
+            "status": "PASSED",
+            "testTitle": "kan-99\\kan-99.batch-001.spec.ts › [TC-002] Enter valid text into supported inputs",
+            "durationMs": 2523,
+            "screenshots": [],
+            "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+            "updatedAt": "2026-12-05T11:09:18.416Z"
+          },
+          "playwrightStatus": "PASSED",
+          "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7"
+        },
+        {
+          "testCaseId": "TC-003",
+          "sourceReferences": [
+            "Verify entered values are persisted"
+          ],
+          "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
+          "jiraIssueKey": "KAN-102",
+          "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+          "testTitle": "[TC-003] Verify entered values are persisted via Submit",
+          "playwrightResult": {
+            "status": "PASSED",
+            "testTitle": "kan-99\\kan-99.batch-001.spec.ts › [TC-003] Verify entered values are persisted via Submit",
+            "durationMs": 2706,
+            "screenshots": [],
+            "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+            "updatedAt": "2026-12-05T11:09:18.416Z"
+          },
+          "playwrightStatus": "PASSED",
+          "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7"
+        },
+        {
+          "testCaseId": "TC-004",
+          "sourceReferences": [
+            "Verify disabled inputs cannot be modified"
+          ],
+          "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
+          "jiraIssueKey": "KAN-103",
+          "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+          "testTitle": "[TC-004] Verify disabled inputs cannot be modified",
+          "playwrightResult": {
+            "status": "PASSED",
+            "testTitle": "kan-99\\kan-99.batch-001.spec.ts › [TC-004] Verify disabled inputs cannot be modified",
+            "durationMs": 2186,
+            "screenshots": [],
+            "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+            "updatedAt": "2026-12-05T11:09:18.416Z"
+          },
+          "playwrightStatus": "PASSED",
+          "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7"
+        },
+        {
+          "testCaseId": "TC-005",
+          "sourceReferences": [
+            "Verify input state is reflected correctly in the UI"
+          ],
+          "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
+          "jiraIssueKey": "KAN-104",
+          "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+          "testTitle": "[TC-005] Verify input state is reflected correctly in the UI",
+          "playwrightResult": {
+            "status": "PASSED",
+            "testTitle": "kan-99\\kan-99.batch-001.spec.ts › [TC-005] Verify input state is reflected correctly in the UI",
+            "durationMs": 2471,
+            "screenshots": [],
+            "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+            "updatedAt": "2026-12-05T11:09:18.416Z"
+          },
+          "playwrightStatus": "PASSED",
+          "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7"
+        },
+        {
+          "testCaseId": "TC-006",
+          "sourceReferences": [
+            "Verify Clear Field functionality"
+          ],
+          "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
+          "jiraIssueKey": "KAN-105",
+          "specFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+          "testTitle": "[TC-006] Clear field functionality",
+          "playwrightResult": {
+            "status": "PASSED",
+            "testTitle": "kan-99\\kan-99.batch-002.spec.ts › [TC-006] Clear field functionality",
+            "durationMs": 2781,
+            "screenshots": [],
+            "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+            "updatedAt": "2026-12-05T11:09:18.416Z"
+          },
+          "playwrightStatus": "PASSED",
+          "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7"
+        },
+        {
+          "testCaseId": "TC-007",
+          "sourceReferences": [
+            "Verify disabled inputs cannot be modified"
+          ],
+          "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
+          "jiraIssueKey": "KAN-106",
+          "specFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+          "testTitle": "[TC-007] Negative case - Attempt to modify a disabled input",
+          "playwrightResult": {
+            "status": "PASSED",
+            "testTitle": "kan-99\\kan-99.batch-002.spec.ts › [TC-007] Negative case - Attempt to modify a disabled input",
+            "durationMs": 2029,
+            "screenshots": [],
+            "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+            "updatedAt": "2026-12-05T11:09:18.416Z"
+          },
+          "playwrightStatus": "PASSED",
+          "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7"
+        },
+        {
+          "testCaseId": "TC-008",
+          "sourceReferences": [
+            "Verify field validation behavior if present"
+          ],
+          "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
+          "jiraIssueKey": "KAN-107",
+          "specFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+          "testTitle": "[TC-008] Verify field validation behavior on empty submission",
+          "playwrightResult": {
+            "status": "PASSED",
+            "testTitle": "kan-99\\kan-99.batch-002.spec.ts › [TC-008] Verify field validation behavior on empty submission",
+            "durationMs": 2633,
+            "screenshots": [],
+            "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+            "updatedAt": "2026-12-05T11:09:18.416Z"
+          },
+          "playwrightStatus": "PASSED",
+          "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7"
+        },
+        {
+          "testCaseId": "TC-009",
+          "sourceReferences": [
+            "Generate Playwright coverage for discovered input controls"
+          ],
+          "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
+          "jiraIssueKey": "KAN-108",
+          "specFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+          "testTitle": "[TC-009] Generate Playwright coverage for discovered input controls",
+          "playwrightResult": {
+            "status": "PASSED",
+            "testTitle": "kan-99\\kan-99.batch-002.spec.ts › [TC-009] Generate Playwright coverage for discovered input controls",
+            "durationMs": 2864,
+            "screenshots": [],
+            "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+            "updatedAt": "2026-12-05T11:09:18.416Z"
+          },
+          "playwrightStatus": "PASSED",
+          "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7"
+        }
+      ]
+    },
+    "caseSyncResults": [
+      {
+        "id": "TC-001",
+        "issueKey": "KAN-100",
+        "created": false
+      },
+      {
+        "id": "TC-002",
+        "issueKey": "KAN-101",
+        "created": false
+      },
+      {
+        "id": "TC-003",
+        "issueKey": "KAN-102",
+        "created": false
+      },
+      {
+        "id": "TC-004",
+        "issueKey": "KAN-103",
+        "created": false
+      },
+      {
+        "id": "TC-005",
+        "issueKey": "KAN-104",
+        "created": false
+      },
+      {
+        "id": "TC-006",
+        "issueKey": "KAN-105",
+        "created": false
+      },
+      {
+        "id": "TC-007",
+        "issueKey": "KAN-106",
+        "created": false
+      },
+      {
+        "id": "TC-008",
+        "issueKey": "KAN-107",
+        "created": false
+      },
+      {
+        "id": "TC-009",
+        "issueKey": "KAN-108",
+        "created": true
+      }
+    ],
+    "qaApprovalGate": {
+      "classification": "APPROVED",
+      "iterations": [
+        {
+          "iteration": 1,
+          "classification": "REQUIRES_REWORK",
+          "contentHash": "ad92a2cee69c86d92036ba34a40112b9fd51b3a6403470628fd6173b6b80865f",
+          "findings": [
+            {
+              "category": "missing_assertions",
+              "message": "TC-008 needs an explicit, observable expected result/assertion.",
+              "testCaseIds": [
+                "TC-008"
+              ]
+            }
+          ],
+          "updatedAt": "2026-12-03T07:04:20.420Z"
+        },
+        {
+          "iteration": 2,
+          "classification": "APPROVED",
+          "contentHash": "76554f27aaf81ac02f562426fb3afe64e913f0f00e1971053a6ae7a2e6e2aff7",
+          "findings": [],
+          "updatedAt": "2026-12-03T07:05:41.499Z"
+        },
+        {
+          "iteration": 3,
+          "classification": "APPROVED",
+          "contentHash": "0d6e4f0155b8f8d44c3ca2fcd5f8ad3e58f1c837c333ce4330d2740cb37d2497",
+          "findings": [],
+          "updatedAt": "2026-12-05T09:24:25.793Z"
+        }
+      ],
+      "contentHash": "0d6e4f0155b8f8d44c3ca2fcd5f8ad3e58f1c837c333ce4330d2740cb37d2497",
+      "findings": [],
+      "approvedAt": "2026-12-05T09:24:25.793Z"
+    },
+    "generatedCodeBatchReviews": {
+      "batch-001": {
+        "classification": "APPROVED",
+        "findings": [],
+        "specHash": "bb2e1adb6307d59ea8b3fdac05c5a08cf1b3e7e3068626b72b8b2ddc8cd63f58"
+      },
+      "batch-002": {
+        "classification": "APPROVED",
+        "findings": [],
+        "specHash": "7817d52793ec3ba52f2007a4701019b29ceff62115baa14b099ec063c64b3517"
+      }
+    },
+    "generatedSpecBatchManifest": "c:\\Users\\dimman\\playwright-ai-framework\\artifacts\\workflows\\4d04d2ef-7711-408f-a08c-11e7628759e7\\generated-specs\\manifest.json",
+    "testCaseBatchTraceability": [
+      {
+        "testCaseId": "TC-001",
+        "jiraIssueKey": "KAN-100",
+        "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+        "testTitle": "[TC-001] Locate all text input fields",
+        "batchId": "batch-001",
+        "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+        "specHash": "bb2e1adb6307d59ea8b3fdac05c5a08cf1b3e7e3068626b72b8b2ddc8cd63f58"
+      },
+      {
+        "testCaseId": "TC-002",
+        "jiraIssueKey": "KAN-101",
+        "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+        "testTitle": "[TC-002] Enter valid text into supported inputs",
+        "batchId": "batch-001",
+        "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+        "specHash": "bb2e1adb6307d59ea8b3fdac05c5a08cf1b3e7e3068626b72b8b2ddc8cd63f58"
+      },
+      {
+        "testCaseId": "TC-003",
+        "jiraIssueKey": "KAN-102",
+        "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+        "testTitle": "[TC-003] Verify entered values are persisted via Submit",
+        "batchId": "batch-001",
+        "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+        "specHash": "bb2e1adb6307d59ea8b3fdac05c5a08cf1b3e7e3068626b72b8b2ddc8cd63f58"
+      },
+      {
+        "testCaseId": "TC-004",
+        "jiraIssueKey": "KAN-103",
+        "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+        "testTitle": "[TC-004] Verify disabled inputs cannot be modified",
+        "batchId": "batch-001",
+        "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+        "specHash": "bb2e1adb6307d59ea8b3fdac05c5a08cf1b3e7e3068626b72b8b2ddc8cd63f58"
+      },
+      {
+        "testCaseId": "TC-005",
+        "jiraIssueKey": "KAN-104",
+        "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+        "testTitle": "[TC-005] Verify input state is reflected correctly in the UI",
+        "batchId": "batch-001",
+        "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+        "specHash": "bb2e1adb6307d59ea8b3fdac05c5a08cf1b3e7e3068626b72b8b2ddc8cd63f58"
+      },
+      {
+        "testCaseId": "TC-006",
+        "jiraIssueKey": "KAN-105",
+        "specFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+        "testTitle": "[TC-006] Clear field functionality",
+        "batchId": "batch-002",
+        "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+        "specHash": "7817d52793ec3ba52f2007a4701019b29ceff62115baa14b099ec063c64b3517"
+      },
+      {
+        "testCaseId": "TC-007",
+        "jiraIssueKey": "KAN-106",
+        "specFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+        "testTitle": "[TC-007] Negative case - Attempt to modify a disabled input",
+        "batchId": "batch-002",
+        "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+        "specHash": "7817d52793ec3ba52f2007a4701019b29ceff62115baa14b099ec063c64b3517"
+      },
+      {
+        "testCaseId": "TC-008",
+        "jiraIssueKey": "KAN-107",
+        "specFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+        "testTitle": "[TC-008] Verify field validation behavior on empty submission",
+        "batchId": "batch-002",
+        "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+        "specHash": "7817d52793ec3ba52f2007a4701019b29ceff62115baa14b099ec063c64b3517"
+      },
+      {
+        "testCaseId": "TC-009",
+        "jiraIssueKey": "KAN-108",
+        "specFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+        "testTitle": "[TC-009] Generate Playwright coverage for discovered input controls",
+        "batchId": "batch-002",
+        "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+        "specHash": "7817d52793ec3ba52f2007a4701019b29ceff62115baa14b099ec063c64b3517"
+      }
+    ],
+    "testCaseAutomationMapping": {
+      "automated": [
+        "TC-001",
+        "TC-002",
+        "TC-003",
+        "TC-004",
+        "TC-005",
+        "TC-006",
+        "TC-007",
+        "TC-008",
+        "TC-009"
+      ],
+      "blocked": [],
+      "mappings": [
+        {
+          "testCaseId": "TC-001",
+          "jiraIssueKey": "KAN-100",
+          "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+          "testTitle": "[TC-001] Locate all text input fields"
+        },
+        {
+          "testCaseId": "TC-002",
+          "jiraIssueKey": "KAN-101",
+          "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+          "testTitle": "[TC-002] Enter valid text into supported inputs"
+        },
+        {
+          "testCaseId": "TC-003",
+          "jiraIssueKey": "KAN-102",
+          "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+          "testTitle": "[TC-003] Verify entered values are persisted via Submit"
+        },
+        {
+          "testCaseId": "TC-004",
+          "jiraIssueKey": "KAN-103",
+          "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+          "testTitle": "[TC-004] Verify disabled inputs cannot be modified"
+        },
+        {
+          "testCaseId": "TC-005",
+          "jiraIssueKey": "KAN-104",
+          "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+          "testTitle": "[TC-005] Verify input state is reflected correctly in the UI"
+        },
+        {
+          "testCaseId": "TC-006",
+          "jiraIssueKey": "KAN-105",
+          "specFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+          "testTitle": "[TC-006] Clear field functionality"
+        },
+        {
+          "testCaseId": "TC-007",
+          "jiraIssueKey": "KAN-106",
+          "specFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+          "testTitle": "[TC-007] Negative case - Attempt to modify a disabled input"
+        },
+        {
+          "testCaseId": "TC-008",
+          "jiraIssueKey": "KAN-107",
+          "specFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+          "testTitle": "[TC-008] Verify field validation behavior on empty submission"
+        },
+        {
+          "testCaseId": "TC-009",
+          "jiraIssueKey": "KAN-108",
+          "specFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+          "testTitle": "[TC-009] Generate Playwright coverage for discovered input controls"
+        }
+      ]
+    },
+    "generatedSpecBatchManifestHash": "cb62e78a90e8d94bdf39e6de0499d99bf53c80ed799a117beae15a6c403d4a8d",
+    "specHashes": {
+      "batch-001": "bb2e1adb6307d59ea8b3fdac05c5a08cf1b3e7e3068626b72b8b2ddc8cd63f58",
+      "batch-002": "7817d52793ec3ba52f2007a4701019b29ceff62115baa14b099ec063c64b3517"
+    },
+    "generatedCodeValidation": {
+      "status": "passed",
+      "diagnostics": [],
+      "batchCount": 2,
+      "testCaseCount": 9,
+      "updatedAt": "2026-12-05T11:08:46.918Z"
+    },
+    "behaviorValidation": {
+      "status": "passed",
+      "diagnostics": [],
+      "checkedLocators": 15,
+      "specHash": "6f185aab11bb81c3560c3980e2818fcc715d56690c600b92ad99d583c4859b75",
+      "discoveryHash": "f4c725f165f2f65add102c75fe39e4c6bb3a3e02411e51d66cce50ebe4c90b7d",
+      "updatedAt": "2026-12-05T10:52:24.854Z"
+    },
+    "playwrightResult": {
+      "testStatus": "PASSED",
+      "testSummaryOutput": "\nRunning 9 tests using 9 workers\n\n\n\n\n\n\n\n\n\n\n[1/9] [chromium] › tests\\generated\\kan-99\\kan-99.batch-001.spec.ts:16:1 › [TC-002] Enter valid text into supported inputs\n[2/9] [chromium] › tests\\generated\\kan-99\\kan-99.batch-001.spec.ts:48:1 › [TC-004] Verify disabled inputs cannot be modified\n[3/9] [chromium] › tests\\generated\\kan-99\\kan-99.batch-001.spec.ts:5:1 › [TC-001] Locate all text input fields\n[4/9] [chromium] › tests\\generated\\kan-99\\kan-99.batch-001.spec.ts:61:1 › [TC-005] Verify input state is reflected correctly in the UI\n[5/9] [chromium] › tests\\generated\\kan-99\\kan-99.batch-002.spec.ts:5:1 › [TC-006] Clear field functionality\n[6/9] [chromium] › tests\\generated\\kan-99\\kan-99.batch-002.spec.ts:54:1 › [TC-009] Generate Playwright coverage for discovered input controls\n[7/9] [chromium] › tests\\generated\\kan-99\\kan-99.batch-001.spec.ts:30:1 › [TC-003] Verify entered values are persisted via Submit\n[8/9] [chromium] › tests\\generated\\kan-99\\kan-99.batch-002.spec.ts:24:1 › [TC-007] Negative case - Attempt to modify a disabled input\n[9/9] [chromium] › tests\\generated\\kan-99\\kan-99.batch-002.spec.ts:35:1 › [TC-008] Verify field validation behavior on empty submission\n  9 passed (3.6s)\n",
+      "screenshots": [
+        "artifacts\\screenshots\\_TC-001_Locate_all_text_input_fields\\01_Navigate_to_target_URL.png",
+        "artifacts\\screenshots\\_TC-001_Locate_all_text_input_fields\\02_Query_all_text_input_fields.png",
+        "artifacts\\screenshots\\_TC-002_Enter_valid_text_into_supported_inputs\\01_Navigate_to_target_URL.png",
+        "artifacts\\screenshots\\_TC-002_Enter_valid_text_into_supported_inputs\\02_Enter_valid_text_into_first_input.png",
+        "artifacts\\screenshots\\_TC-002_Enter_valid_text_into_supported_inputs\\03_Verify_entered_value.png",
+        "artifacts\\screenshots\\_TC-003_Verify_entered_values_are_persisted_via_Su\\01_Navigate_to_target_URL.png",
+        "artifacts\\screenshots\\_TC-003_Verify_entered_values_are_persisted_via_Su\\02_Enter_text_into_Movie_name_field.png",
+        "artifacts\\screenshots\\_TC-003_Verify_entered_values_are_persisted_via_Su\\03_Click_Submit_button.png",
+        "artifacts\\screenshots\\_TC-003_Verify_entered_values_are_persisted_via_Su\\04_Verify_result_text.png",
+        "artifacts\\screenshots\\_TC-004_Verify_disabled_inputs_cannot_be_modified\\01_Navigate_to_target_URL.png",
+        "artifacts\\screenshots\\_TC-004_Verify_disabled_inputs_cannot_be_modified\\02_Verify_disabled_input_state.png",
+        "artifacts\\screenshots\\_TC-005_Verify_input_state_is_reflected_correctly_\\01_Navigate_to_target_URL.png",
+        "artifacts\\screenshots\\_TC-005_Verify_input_state_is_reflected_correctly_\\02_Focus_first_input_and_type_sequentially.png",
+        "artifacts\\screenshots\\_TC-005_Verify_input_state_is_reflected_correctly_\\03_Verify_updated_input_value.png",
+        "artifacts\\screenshots\\_TC-006_Clear_field_functionality\\01_Navigate_to_target_page.png",
+        "artifacts\\screenshots\\_TC-006_Clear_field_functionality\\02_Enter_text_into_Field_to_clear.png",
+        "artifacts\\screenshots\\_TC-006_Clear_field_functionality\\03_Click_Clear_button.png",
+        "artifacts\\screenshots\\_TC-006_Clear_field_functionality\\04_Verify_field_is_empty_and_result_text.png",
+        "artifacts\\screenshots\\_TC-007_Negative_case_-_Attempt_to_modify_a_disabl\\01_Navigate_to_target_page.png",
+        "artifacts\\screenshots\\_TC-007_Negative_case_-_Attempt_to_modify_a_disabl\\02_Verify_disabled_input_state.png",
+        "artifacts\\screenshots\\_TC-008_Verify_field_validation_behavior_on_empty_\\01_Navigate_to_target_page.png",
+        "artifacts\\screenshots\\_TC-008_Verify_field_validation_behavior_on_empty_\\02_Ensure_Movie_name_field_is_empty.png",
+        "artifacts\\screenshots\\_TC-008_Verify_field_validation_behavior_on_empty_\\03_Click_Submit_button.png",
+        "artifacts\\screenshots\\_TC-008_Verify_field_validation_behavior_on_empty_\\04_Verify_validation_message_and_field_state.png",
+        "artifacts\\screenshots\\_TC-009_Generate_Playwright_coverage_for_discovere\\01_Navigate_to_target_page.png",
+        "artifacts\\screenshots\\_TC-009_Generate_Playwright_coverage_for_discovere\\02_Type_into_editable_fields.png",
+        "artifacts\\screenshots\\_TC-009_Generate_Playwright_coverage_for_discovere\\03_Verify_typed_values.png",
+        "artifacts\\screenshots\\_TC-009_Generate_Playwright_coverage_for_discovere\\04_Verify_readonly_and_disabled_fields_remain_unchang.png"
+      ],
+      "testCaseResultFile": "C:\\Users\\dimman\\playwright-ai-framework\\artifacts\\kan-99\\playwright-results.json"
+    },
+    "testCasePlaywrightResults": {
+      "passed": [
+        "TC-001",
+        "TC-002",
+        "TC-003",
+        "TC-004",
+        "TC-005",
+        "TC-006",
+        "TC-007",
+        "TC-008",
+        "TC-009"
+      ],
+      "failed": [],
+      "blocked": []
+    },
+    "testCaseResultSync": [
+      {
+        "testCaseId": "TC-001",
+        "jiraIssueKey": "KAN-100",
+        "result": "PASSED",
+        "jiraStatusTransitioned": false,
+        "statusLabelUpdated": true,
+        "commentAdded": true,
+        "screenshotsAttached": [],
+        "missingScreenshots": [],
+        "timestamp": "2026-12-05T11:09:18.416Z",
+        "jiraStatus": "To Do"
+      },
+      {
+        "testCaseId": "TC-002",
+        "jiraIssueKey": "KAN-101",
+        "result": "PASSED",
+        "jiraStatusTransitioned": false,
+        "statusLabelUpdated": true,
+        "commentAdded": true,
+        "screenshotsAttached": [],
+        "missingScreenshots": [],
+        "timestamp": "2026-12-05T11:09:18.416Z",
+        "jiraStatus": "To Do"
+      },
+      {
+        "testCaseId": "TC-003",
+        "jiraIssueKey": "KAN-102",
+        "result": "PASSED",
+        "jiraStatusTransitioned": false,
+        "statusLabelUpdated": true,
+        "commentAdded": true,
+        "screenshotsAttached": [],
+        "missingScreenshots": [],
+        "timestamp": "2026-12-05T11:09:18.416Z",
+        "jiraStatus": "To Do"
+      },
+      {
+        "testCaseId": "TC-004",
+        "jiraIssueKey": "KAN-103",
+        "result": "PASSED",
+        "jiraStatusTransitioned": false,
+        "statusLabelUpdated": true,
+        "commentAdded": true,
+        "screenshotsAttached": [],
+        "missingScreenshots": [],
+        "timestamp": "2026-12-05T11:09:18.416Z",
+        "jiraStatus": "To Do"
+      },
+      {
+        "testCaseId": "TC-005",
+        "jiraIssueKey": "KAN-104",
+        "result": "PASSED",
+        "jiraStatusTransitioned": false,
+        "statusLabelUpdated": true,
+        "commentAdded": true,
+        "screenshotsAttached": [],
+        "missingScreenshots": [],
+        "timestamp": "2026-12-05T11:09:18.416Z",
+        "jiraStatus": "To Do"
+      },
+      {
+        "testCaseId": "TC-006",
+        "jiraIssueKey": "KAN-105",
+        "result": "PASSED",
+        "jiraStatusTransitioned": false,
+        "statusLabelUpdated": true,
+        "commentAdded": true,
+        "screenshotsAttached": [],
+        "missingScreenshots": [],
+        "timestamp": "2026-12-05T11:09:18.416Z",
+        "jiraStatus": "To Do"
+      },
+      {
+        "testCaseId": "TC-007",
+        "jiraIssueKey": "KAN-106",
+        "result": "PASSED",
+        "jiraStatusTransitioned": false,
+        "statusLabelUpdated": true,
+        "commentAdded": true,
+        "screenshotsAttached": [],
+        "missingScreenshots": [],
+        "timestamp": "2026-12-05T11:09:18.416Z",
+        "jiraStatus": "To Do"
+      },
+      {
+        "testCaseId": "TC-008",
+        "jiraIssueKey": "KAN-107",
+        "result": "PASSED",
+        "jiraStatusTransitioned": false,
+        "statusLabelUpdated": true,
+        "commentAdded": true,
+        "screenshotsAttached": [],
+        "missingScreenshots": [],
+        "timestamp": "2026-12-05T11:09:18.416Z",
+        "jiraStatus": "To Do"
+      },
+      {
+        "testCaseId": "TC-009",
+        "jiraIssueKey": "KAN-108",
+        "result": "PASSED",
+        "jiraStatusTransitioned": false,
+        "statusLabelUpdated": true,
+        "commentAdded": true,
+        "screenshotsAttached": [],
+        "missingScreenshots": [],
+        "timestamp": "2026-12-05T11:09:18.416Z",
+        "jiraStatus": "To Do"
+      }
+    ],
+    "testCaseResultSyncReport": {
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "updatedAt": "2026-12-05T11:09:33.414Z",
+      "successCount": 9,
+      "totalCount": 9,
+      "results": [
+        {
+          "testCaseId": "TC-001",
+          "jiraIssueKey": "KAN-100",
+          "result": "PASSED",
+          "jiraStatusTransitioned": false,
+          "statusLabelUpdated": true,
+          "commentAdded": true,
+          "screenshotsAttached": [],
+          "missingScreenshots": [],
+          "timestamp": "2026-12-05T11:09:18.416Z",
+          "jiraStatus": "To Do"
+        },
+        {
+          "testCaseId": "TC-002",
+          "jiraIssueKey": "KAN-101",
+          "result": "PASSED",
+          "jiraStatusTransitioned": false,
+          "statusLabelUpdated": true,
+          "commentAdded": true,
+          "screenshotsAttached": [],
+          "missingScreenshots": [],
+          "timestamp": "2026-12-05T11:09:18.416Z",
+          "jiraStatus": "To Do"
+        },
+        {
+          "testCaseId": "TC-003",
+          "jiraIssueKey": "KAN-102",
+          "result": "PASSED",
+          "jiraStatusTransitioned": false,
+          "statusLabelUpdated": true,
+          "commentAdded": true,
+          "screenshotsAttached": [],
+          "missingScreenshots": [],
+          "timestamp": "2026-12-05T11:09:18.416Z",
+          "jiraStatus": "To Do"
+        },
+        {
+          "testCaseId": "TC-004",
+          "jiraIssueKey": "KAN-103",
+          "result": "PASSED",
+          "jiraStatusTransitioned": false,
+          "statusLabelUpdated": true,
+          "commentAdded": true,
+          "screenshotsAttached": [],
+          "missingScreenshots": [],
+          "timestamp": "2026-12-05T11:09:18.416Z",
+          "jiraStatus": "To Do"
+        },
+        {
+          "testCaseId": "TC-005",
+          "jiraIssueKey": "KAN-104",
+          "result": "PASSED",
+          "jiraStatusTransitioned": false,
+          "statusLabelUpdated": true,
+          "commentAdded": true,
+          "screenshotsAttached": [],
+          "missingScreenshots": [],
+          "timestamp": "2026-12-05T11:09:18.416Z",
+          "jiraStatus": "To Do"
+        },
+        {
+          "testCaseId": "TC-006",
+          "jiraIssueKey": "KAN-105",
+          "result": "PASSED",
+          "jiraStatusTransitioned": false,
+          "statusLabelUpdated": true,
+          "commentAdded": true,
+          "screenshotsAttached": [],
+          "missingScreenshots": [],
+          "timestamp": "2026-12-05T11:09:18.416Z",
+          "jiraStatus": "To Do"
+        },
+        {
+          "testCaseId": "TC-007",
+          "jiraIssueKey": "KAN-106",
+          "result": "PASSED",
+          "jiraStatusTransitioned": false,
+          "statusLabelUpdated": true,
+          "commentAdded": true,
+          "screenshotsAttached": [],
+          "missingScreenshots": [],
+          "timestamp": "2026-12-05T11:09:18.416Z",
+          "jiraStatus": "To Do"
+        },
+        {
+          "testCaseId": "TC-008",
+          "jiraIssueKey": "KAN-107",
+          "result": "PASSED",
+          "jiraStatusTransitioned": false,
+          "statusLabelUpdated": true,
+          "commentAdded": true,
+          "screenshotsAttached": [],
+          "missingScreenshots": [],
+          "timestamp": "2026-12-05T11:09:18.416Z",
+          "jiraStatus": "To Do"
+        },
+        {
+          "testCaseId": "TC-009",
+          "jiraIssueKey": "KAN-108",
+          "result": "PASSED",
+          "jiraStatusTransitioned": false,
+          "statusLabelUpdated": true,
+          "commentAdded": true,
+          "screenshotsAttached": [],
+          "missingScreenshots": [],
+          "timestamp": "2026-12-05T11:09:18.416Z",
+          "jiraStatus": "To Do"
+        }
+      ]
+    },
+    "qaReviewIssueKey": "KAN-109",
+    "remediationExecution": {
+      "KAN-110": {
+        "issueKey": "KAN-110",
+        "status": "closed",
+        "currentStatus": "closed",
+        "totalAttempts": 1,
+        "attempts": 1,
+        "qwenSucceeded": true,
+        "playwrightSucceeded": false,
+        "firstAttemptAt": "2026-12-05T10:55:03.010Z",
+        "lastAttemptAt": "2026-12-05T10:55:03.010Z",
+        "qwenOutputFile": "artifacts/kan-99/remediation-execution/kan-110/attempt-001/qwen-output.txt",
+        "qwenSummaryFile": "artifacts/kan-99/remediation-execution/kan-110/attempt-001/qwen-summary.md",
+        "resultFile": "artifacts/kan-99/remediation-execution/kan-110/attempt-001/execution-result.md",
+        "resultFilename": "remediation-KAN-110-attempt-1.md",
+        "attemptHistory": [
+          {
+            "attempt": 1,
+            "startedAt": "2026-12-05T10:55:03.010Z",
+            "qwenSucceeded": true,
+            "playwrightSucceeded": false,
+            "completedAt": "2026-12-05T10:56:48.462Z",
+            "resultFile": "artifacts/kan-99/remediation-execution/kan-110/attempt-001/execution-result.md",
+            "outcome": "failed",
+            "failureReason": "Playwright verification failed."
+          }
+        ],
+        "disposition": "NOT_APPLICABLE_FALSE_POSITIVE",
+        "dispositionReason": "False-positive finding from reviews/generated-code-batch-review-report.md (batch approval row parsed as finding); closed in Jira as not applicable (QA-FACTORY-FALSE-POSITIVE:KAN-110:4d04d2ef-7711-408f-a08c-11e7628759e7).",
+        "closedAt": "2026-12-05T11:08:32.854Z",
+        "updatedAt": "2026-12-05T11:08:32.854Z"
+      },
+      "KAN-111": {
+        "issueKey": "KAN-111",
+        "status": "closed",
+        "currentStatus": "closed",
+        "totalAttempts": 0,
+        "attempts": 0,
+        "attemptHistory": [],
+        "disposition": "NOT_APPLICABLE_FALSE_POSITIVE",
+        "dispositionReason": "False-positive finding from reviews/generated-code-batch-review-report.md (batch approval row parsed as finding); closed in Jira as not applicable (QA-FACTORY-FALSE-POSITIVE:KAN-111:4d04d2ef-7711-408f-a08c-11e7628759e7).",
+        "closedAt": "2026-12-05T11:08:32.854Z",
+        "updatedAt": "2026-12-05T11:08:32.854Z"
+      },
+      "KAN-112": {
+        "issueKey": "KAN-112",
+        "status": "closed",
+        "currentStatus": "closed",
+        "totalAttempts": 0,
+        "attempts": 0,
+        "attemptHistory": [],
+        "disposition": "NOT_APPLICABLE_FALSE_POSITIVE",
+        "dispositionReason": "False-positive finding from reviews/qa-decision-behavior-contract.md (historical, resolved QA decision record); closed in Jira as not applicable (QA-FACTORY-FALSE-POSITIVE:KAN-112:4d04d2ef-7711-408f-a08c-11e7628759e7).",
+        "closedAt": "2026-12-05T11:08:32.854Z",
+        "updatedAt": "2026-12-05T11:08:32.854Z"
+      },
+      "KAN-113": {
+        "issueKey": "KAN-113",
+        "status": "closed",
+        "currentStatus": "closed",
+        "totalAttempts": 0,
+        "attempts": 0,
+        "attemptHistory": [],
+        "disposition": "NOT_APPLICABLE_FALSE_POSITIVE",
+        "dispositionReason": "False-positive finding from reviews/qa-decision-behavior-contract.md (historical, resolved QA decision record); closed in Jira as not applicable (QA-FACTORY-FALSE-POSITIVE:KAN-113:4d04d2ef-7711-408f-a08c-11e7628759e7).",
+        "closedAt": "2026-12-05T11:08:32.854Z",
+        "updatedAt": "2026-12-05T11:08:32.854Z"
+      },
+      "KAN-114": {
+        "issueKey": "KAN-114",
+        "status": "closed",
+        "currentStatus": "closed",
+        "totalAttempts": 0,
+        "attempts": 0,
+        "attemptHistory": [],
+        "disposition": "NOT_APPLICABLE_FALSE_POSITIVE",
+        "dispositionReason": "False-positive finding from reviews/qa-decision-behavior-contract.md (historical, resolved QA decision record); closed in Jira as not applicable (QA-FACTORY-FALSE-POSITIVE:KAN-114:4d04d2ef-7711-408f-a08c-11e7628759e7).",
+        "closedAt": "2026-12-05T11:08:32.854Z",
+        "updatedAt": "2026-12-05T11:08:32.854Z"
+      }
+    },
+    "falsePositiveRemediations": {
+      "classifiedAt": "2026-12-05T11:04:11.214Z",
+      "qaReviewIssueKey": "KAN-109",
+      "priorReviewStatus": "NEEDS_REMEDIATION",
+      "priorReviewFingerprint": "990f63e82e56b8ef56cb53a3c6d62d5f2e1857432776d779b99512017b486fe8",
+      "rootCauses": [
+        "Batch approval rows in generated-code-batch-review-report.md were parsed as findings.",
+        "reviews/qa-decision-behavior-contract.md is a historical decision record and already resolved.",
+        "NEEDS_REMEDIATION verdict was triggered by pattern matching rather than active unresolved defects.",
+        "Remediation verification executed the entire repository test suite rather than KAN-99-specific tests.",
+        "The repository-wide execution overwrote artifacts/kan-99/playwright-results.json and introduced unrelated failures.",
+        "The crash \"Invalid transition for TC-001: PASSED -> FAILED\" came from mismatched attribution of the overwritten results, not from a KAN-99 failure."
+      ],
+      "excludedFromActiveRemediationEvaluation": [
+        "artifacts/kan-99/reviews/qa-decision-behavior-contract.md"
+      ],
+      "issues": {
+        "KAN-110": {
+          "issueKey": "KAN-110",
+          "findingIdentity": "id:BATCH-001",
+          "disposition": "NOT_APPLICABLE_FALSE_POSITIVE",
+          "jiraStatus": "Done",
+          "jiraLabel": "qa-factory-false-positive",
+          "jiraAuditMarker": "QA-FACTORY-FALSE-POSITIVE:KAN-110:4d04d2ef-7711-408f-a08c-11e7628759e7",
+          "source": "reviews/generated-code-batch-review-report.md (batch approval row parsed as finding)",
+          "priorExecutionRecord": {
+            "issueKey": "KAN-110",
+            "status": "failed",
+            "currentStatus": "failed",
+            "totalAttempts": 1,
+            "attempts": 1,
+            "updatedAt": "2026-12-05T10:56:48.465Z",
+            "firstAttemptAt": "2026-12-05T10:55:03.010Z",
+            "lastAttemptAt": "2026-12-05T10:55:03.010Z",
+            "lastError": "Playwright verification failed.",
+            "attemptHistory": [
+              {
+                "attempt": 1,
+                "startedAt": "2026-12-05T10:55:03.010Z",
+                "qwenSucceeded": true,
+                "playwrightSucceeded": false,
+                "completedAt": "2026-12-05T10:56:48.462Z",
+                "resultFile": "artifacts/kan-99/remediation-execution/kan-110/attempt-001/execution-result.md",
+                "outcome": "failed",
+                "failureReason": "Playwright verification failed."
+              }
+            ],
+            "qwenOutputFile": "artifacts/kan-99/remediation-execution/kan-110/attempt-001/qwen-output.txt",
+            "qwenSummaryFile": "artifacts/kan-99/remediation-execution/kan-110/attempt-001/qwen-summary.md",
+            "qwenSucceeded": true,
+            "playwrightSucceeded": false,
+            "resultFile": "artifacts/kan-99/remediation-execution/kan-110/attempt-001/execution-result.md",
+            "resultFilename": "remediation-KAN-110-attempt-1.md",
+            "lastFailureReason": "Playwright verification failed."
+          }
+        },
+        "KAN-111": {
+          "issueKey": "KAN-111",
+          "findingIdentity": "id:BATCH-002",
+          "disposition": "NOT_APPLICABLE_FALSE_POSITIVE",
+          "jiraStatus": "Done",
+          "jiraLabel": "qa-factory-false-positive",
+          "jiraAuditMarker": "QA-FACTORY-FALSE-POSITIVE:KAN-111:4d04d2ef-7711-408f-a08c-11e7628759e7",
+          "source": "reviews/generated-code-batch-review-report.md (batch approval row parsed as finding)",
+          "priorExecutionRecord": null
+        },
+        "KAN-112": {
+          "issueKey": "KAN-112",
+          "findingIdentity": "id:TC-003",
+          "disposition": "NOT_APPLICABLE_FALSE_POSITIVE",
+          "jiraStatus": "Done",
+          "jiraLabel": "qa-factory-false-positive",
+          "jiraAuditMarker": "QA-FACTORY-FALSE-POSITIVE:KAN-112:4d04d2ef-7711-408f-a08c-11e7628759e7",
+          "source": "reviews/qa-decision-behavior-contract.md (historical, resolved QA decision record)",
+          "priorExecutionRecord": null
+        },
+        "KAN-113": {
+          "issueKey": "KAN-113",
+          "findingIdentity": "id:TC-006",
+          "disposition": "NOT_APPLICABLE_FALSE_POSITIVE",
+          "jiraStatus": "Done",
+          "jiraLabel": "qa-factory-false-positive",
+          "jiraAuditMarker": "QA-FACTORY-FALSE-POSITIVE:KAN-113:4d04d2ef-7711-408f-a08c-11e7628759e7",
+          "source": "reviews/qa-decision-behavior-contract.md (historical, resolved QA decision record)",
+          "priorExecutionRecord": null
+        },
+        "KAN-114": {
+          "issueKey": "KAN-114",
+          "findingIdentity": "id:TC-008",
+          "disposition": "NOT_APPLICABLE_FALSE_POSITIVE",
+          "jiraStatus": "Done",
+          "jiraLabel": "qa-factory-false-positive",
+          "jiraAuditMarker": "QA-FACTORY-FALSE-POSITIVE:KAN-114:4d04d2ef-7711-408f-a08c-11e7628759e7",
+          "source": "reviews/qa-decision-behavior-contract.md (historical, resolved QA decision record)",
+          "priorExecutionRecord": null
+        }
+      },
+      "kan99ScopedVerification": {
+        "command": "npx playwright test tests/generated/kan-99/kan-99.batch-001.spec.ts tests/generated/kan-99/kan-99.batch-002.spec.ts",
+        "resultFile": "artifacts/kan-99/playwright-results.json",
+        "startTime": "2026-12-05T11:02:23.122Z",
+        "expected": 9,
+        "unexpected": 0,
+        "skipped": 0,
+        "flaky": 0,
+        "suites": [
+          "kan-99/kan-99.batch-001.spec.ts",
+          "kan-99/kan-99.batch-002.spec.ts"
+        ]
+      },
+      "overwrittenResultBackup": "artifacts/workflows/4d04d2ef-7711-408f-a08c-11e7628759e7/forensics/playwright-results.repo-wide-overwrite.json",
+      "stateBeforeRebuild": "artifacts/workflows/4d04d2ef-7711-408f-a08c-11e7628759e7/forensics/false-positive-remediation/workflow-state.before-rebuild.json"
+    },
+    "remediationEscalationSummary": {
+      "status": "none",
+      "issueKeys": [],
+      "updatedAt": "2026-12-05T11:09:34.125Z"
+    },
+    "executionHistory": [
+      {
+        "stage": "REMEDIATION_VERIFICATION",
+        "result": "FAILED",
+        "attempt": 1,
+        "issueKey": "KAN-110",
+        "resolved": false,
+        "evidence": "Playwright verification failed.",
+        "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7"
+      }
+    ],
+    "remediationSummary": {
+      "status": "pending_or_none",
+      "latestExecutionResult": "PASSED",
+      "issueKeys": [
+        "KAN-110",
+        "KAN-111",
+        "KAN-112",
+        "KAN-113",
+        "KAN-114"
+      ],
+      "attemptCount": 1,
+      "resolvedFailureCount": 1,
+      "updatedAt": "2026-12-05T11:09:34.125Z"
+    },
+    "workflowSummary": {
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "latestExecutionResult": "PASSED",
+      "initialPlaywrightResult": "PASSED",
+      "remediationStatus": "pending_or_none",
+      "activeEscalationIssueKeys": [],
+      "updatedAt": "2026-12-05T11:09:34.125Z"
+    },
+    "workflowStateReconciliation": {
+      "actions": [],
+      "detected": [],
+      "reconciledAt": "2026-12-05T11:09:34.125Z"
+    },
+    "workflowStateValidation": {
+      "valid": true,
+      "findings": [],
+      "checkedAt": "2026-12-05T11:09:34.125Z",
+      "evidence": {
+        "parentJiraStatus": "Done",
+        "remediationJiraStatuses": {
+          "KAN-110": "Done",
+          "KAN-111": "Done",
+          "KAN-112": "Done",
+          "KAN-113": "Done",
+          "KAN-114": "Done"
+        }
+      },
+      "reconciliation": {
+        "actions": [],
+        "detected": [],
+        "reconciledAt": "2026-12-05T11:09:34.125Z"
+      },
+      "updatedAt": "2026-12-05T11:09:34.125Z"
+    },
+    "reviewFingerprint": "ae5c792fb56ce1bcf4cf8fddb494fffdb3f91586b7921e604ac1e279f9550e5d",
+    "reviewStatus": "NEEDS_REMEDIATION",
+    "reviewFindingCount": 5,
+    "remediationIssueKeys": {
+      "id:BATCH-001": "KAN-110",
+      "id:BATCH-002": "KAN-111",
+      "id:TC-003": "KAN-112",
+      "id:TC-006": "KAN-113",
+      "id:TC-008": "KAN-114"
+    }
   }
 }

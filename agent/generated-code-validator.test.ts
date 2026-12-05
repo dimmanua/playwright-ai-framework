@@ -21,7 +21,7 @@ async function main(): Promise<void> {
   const validSource = [
     `import { test, expect } from '${REQUIRED_PLAYWRIGHT_FIXTURE}';`,
     '',
-    `test('validates visible behavior', async ({ page }) => {`,
+    `test('[TC-001] validates visible behavior', async ({ page }) => {`,
     `  await expect(page).toHaveTitle(/.+/);`,
     '});',
   ].join('\n');
@@ -53,6 +53,60 @@ async function main(): Promise<void> {
       projectRoot,
     ).some((diagnostic) => diagnostic.includes('must import both "test" and "expect"')),
     'specs must use the required Playwright fixture',
+  );
+
+  // --- Title contract tests ---
+
+  // PASS: title begins with [TC-001]
+  assert.deepStrictEqual(
+    validateGeneratedSpecSource(
+      `import { test, expect } from '${REQUIRED_PLAYWRIGHT_FIXTURE}';\ntest('[TC-001] Login succeeds', async ({ page }) => { expect(true).toBe(true); });`,
+      specFile,
+      projectRoot,
+    ),
+    [],
+    'title [TC-001] Login succeeds must be accepted',
+  );
+
+  // FAIL: title starts with TC-001: (colon instead of bracket)
+  assert.ok(
+    validateGeneratedSpecSource(
+      `import { test, expect } from '${REQUIRED_PLAYWRIGHT_FIXTURE}';\ntest('TC-001: Login succeeds', async ({ page }) => { expect(true).toBe(true); });`,
+      specFile,
+      projectRoot,
+    ).some((d) => d.includes('[TC-001]')),
+    'title TC-001: Login succeeds must be rejected',
+  );
+
+  // FAIL: title starts with TC-001 (no brackets)
+  assert.ok(
+    validateGeneratedSpecSource(
+      `import { test, expect } from '${REQUIRED_PLAYWRIGHT_FIXTURE}';\ntest('TC-001 Login succeeds', async ({ page }) => { expect(true).toBe(true); });`,
+      specFile,
+      projectRoot,
+    ).some((d) => d.includes('[TC-001]')),
+    'title TC-001 Login succeeds must be rejected',
+  );
+
+  // FAIL: title has no TC prefix at all
+  assert.ok(
+    validateGeneratedSpecSource(
+      `import { test, expect } from '${REQUIRED_PLAYWRIGHT_FIXTURE}';\ntest('Login succeeds', async ({ page }) => { expect(true).toBe(true); });`,
+      specFile,
+      projectRoot,
+    ).some((d) => d.includes('[TC-###]')),
+    'title Login succeeds must be rejected',
+  );
+
+  // FAIL: multiple tests, one with bad title
+  const multiResult = validateGeneratedSpecSource(
+    `import { test, expect } from '${REQUIRED_PLAYWRIGHT_FIXTURE}';\ntest('[TC-001] First', async ({ page }) => { expect(true).toBe(true); });\ntest('Second', async ({ page }) => { expect(true).toBe(true); });`,
+    specFile,
+    projectRoot,
+  );
+  assert.ok(
+    multiResult.some((d) => d.includes('[TC-###]')),
+    'second test without TC prefix must be rejected',
   );
 
   let generationAttempts = 0;

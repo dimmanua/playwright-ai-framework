@@ -1,0 +1,242 @@
+[
+  {
+    "tag": "nav",
+    "selector": "#nav",
+    "id": "nav",
+    "role": "navigation",
+    "label": "",
+    "ariaLabel": "Main navigation",
+    "text": "QA PlaygroundHomePracticeDemo AppsChallengesBlogsLog in / Si"
+  },
+  {
+    "tag": "ul",
+    "selector": "ul:nth-of-type(1)",
+    "role": "list",
+    "label": "",
+    "text": "HomePracticeDemo AppsChallengesBlogs"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "ariaLabel": "Switch to dark mode"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(2)",
+    "label": "",
+    "ariaLabel": "Open menu"
+  },
+  {
+    "tag": "div",
+    "selector": "#nav-mobile",
+    "id": "nav-mobile",
+    "role": "dialog",
+    "label": "",
+    "ariaLabel": "Mobile navigation",
+    "text": "HomePracticeDemo AppsChallengesBlogsLog in / Sign upSwitch t"
+  },
+  {
+    "tag": "ul",
+    "selector": "ul:nth-of-type(1)",
+    "role": "list",
+    "label": "",
+    "text": "HomePracticeDemo AppsChallengesBlogs"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "ariaLabel": "Switch to dark mode"
+  },
+  {
+    "tag": "div",
+    "selector": "div:nth-of-type(1)",
+    "role": "tablist",
+    "label": "",
+    "ariaLabel": "Practice page tabs",
+    "text": "Practice6Test Cases12Learn"
+  },
+  {
+    "tag": "button",
+    "selector": "#practice-tab-practice",
+    "id": "practice-tab-practice",
+    "role": "tab",
+    "label": "",
+    "text": "Practice6"
+  },
+  {
+    "tag": "button",
+    "selector": "#practice-tab-testcases",
+    "id": "practice-tab-testcases",
+    "role": "tab",
+    "label": "",
+    "text": "Test Cases12"
+  },
+  {
+    "tag": "button",
+    "selector": "#practice-tab-learn",
+    "id": "practice-tab-learn",
+    "role": "tab",
+    "label": "",
+    "text": "Learn"
+  },
+  {
+    "tag": "div",
+    "selector": "#practice-panel-practice",
+    "id": "practice-panel-practice",
+    "role": "tabpanel",
+    "label": "",
+    "text": "Interactive ScenariosS01Type a Movie NameSubmitNo input yet\ud83d"
+  },
+  {
+    "tag": "input",
+    "selector": "#movieNameInput",
+    "id": "movieNameInput",
+    "label": "",
+    "ariaLabel": "Movie name"
+  },
+  {
+    "tag": "button",
+    "selector": "#submitMovieBtn",
+    "id": "submitMovieBtn",
+    "label": "",
+    "text": "Submit"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(2)",
+    "label": "",
+    "text": "💡 Show Hint"
+  },
+  {
+    "tag": "input",
+    "selector": "#appendInput",
+    "id": "appendInput",
+    "label": "",
+    "ariaLabel": "Append text and press Tab"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "text": "💡 Show Hint"
+  },
+  {
+    "tag": "input",
+    "selector": "#readValueInput",
+    "id": "readValueInput",
+    "label": "",
+    "ariaLabel": "Field with a value to read"
+  },
+  {
+    "tag": "button",
+    "selector": "#readValueBtn",
+    "id": "readValueBtn",
+    "label": "",
+    "text": "Read Value"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(2)",
+    "label": "",
+    "text": "💡 Show Hint"
+  },
+  {
+    "tag": "input",
+    "selector": "#clearInput",
+    "id": "clearInput",
+    "label": "",
+    "ariaLabel": "Field to clear"
+  },
+  {
+    "tag": "button",
+    "selector": "#clearFieldBtn",
+    "id": "clearFieldBtn",
+    "label": "",
+    "text": "Clear"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(2)",
+    "label": "",
+    "text": "💡 Show Hint"
+  },
+  {
+    "tag": "input",
+    "selector": "#disabledInput",
+    "id": "disabledInput",
+    "label": "",
+    "ariaLabel": "Disabled input"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "text": "💡 Show Hint"
+  },
+  {
+    "tag": "input",
+    "selector": "#readonlyInput",
+    "id": "readonlyInput",
+    "label": "",
+    "ariaLabel": "Readonly input"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "text": "💡 Show Hint"
+  },
+  {
+    "tag": "div",
+    "selector": "div:nth-of-type(1)",
+    "role": "progressbar",
+    "label": "",
+    "ariaLabel": "Practice progress"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "text": "Selenium"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(2)",
+    "label": "",
+    "text": "Playwright"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(3)",
+    "label": "",
+    "text": "Cypress"
+  },
+  {
+    "tag": "div",
+    "selector": "#practice-panel-testcases",
+    "id": "practice-panel-testcases",
+    "role": "tabpanel",
+    "label": "",
+    "text": "All 12✅ Positive❌ Negative⚠️ EdgeShowing 12 test casesIDScen"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(1)",
+    "label": "",
+    "text": "All 12"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(2)",
+    "label": "",
+    "text": "✅ Positive"
+  },
+  {
+    "tag": "button",
+    "selector": "button:nth-of-type(3)",
+    "label": "",
+    "text": "❌ Negative"
+  }
+]

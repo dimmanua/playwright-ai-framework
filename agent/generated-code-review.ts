@@ -6,7 +6,7 @@ import * as ts from 'typescript';
 export type GeneratedCodeReviewClassification = 'APPROVED' | 'REQUIRES_REWORK';
 
 export interface GeneratedCodeReviewFinding {
-  category: 'selectors' | 'assertions' | 'maintainability' | 'duplication' | 'fixture_usage' | 'anti_patterns';
+  category: 'selectors' | 'assertions' | 'maintainability' | 'duplication' | 'fixture_usage' | 'anti_patterns' | 'title_format';
   message: string;
   testTitle?: string;
 }
@@ -59,10 +59,86 @@ function testDeclarations(sourceFile: ts.SourceFile): Array<{ title: string; nod
   });
 }
 
+/**
+ * Validates that generated test titles strictly follow the `[TC-###]` prefix format.
+ *
+ * Accepts: `[TC-\d+]` followed by a space and description (e.g. `[TC-001] Describe the test scenario`).
+ * Rejects:
+ *   - `TC-###:` (missing brackets, colon variant)
+ *   - `TC-###` (missing brackets)
+ *   - `[TC-###` (missing closing bracket)
+ *   - Any title that does not begin with `[TC-\d+] `.
+ *
+ * Also verifies that every expected `testCaseId` appears in the generated code with a valid title.
+ */
+export function validateTestTitles(
+  generatedCode: string,
+  testCaseIds: string[],
+): GeneratedCodeReviewFinding[] {
+  const findings: GeneratedCodeReviewFinding[] = [];
+
+  // Extract all test() call titles from the generated code
+  const testTitleRegex = /test\((?:'([^']*)'|"([^"]*)")/g;
+  let match: RegExpExecArray | null;
+
+  while ((match = testTitleRegex.exec(generatedCode)) !== null) {
+    const title = match[1] ?? match[2] ?? '';
+
+    // Valid format: starts with [TC-<digits>] followed by a space and description
+    const validTitlePattern = /^\[TC-\d+\] .+/;
+    if (!validTitlePattern.test(title)) {
+      let finding: GeneratedCodeReviewFinding;
+
+      if (title.startsWith('TC-')) {
+        finding = {
+          category: 'title_format',
+          message: 'Test title is missing square brackets around the TC ID. Expected format: "[TC-001] Describe the test scenario".',
+          testTitle: title,
+        };
+      } else if (title.includes('TC-')) {
+        finding = {
+          category: 'title_format',
+          message: 'TC ID must appear at the very start of the title with square brackets.',
+          testTitle: title,
+        };
+      } else {
+        finding = {
+          category: 'title_format',
+          message: 'Test title must begin with [TC-###] prefix (e.g. "[TC-001] Describe the test scenario").',
+          testTitle: title,
+        };
+      }
+
+      findings.push(finding);
+    }
+  }
+
+  // Verify all expected testCaseIds appear in the generated code with valid titles
+  const extractedIds = new Set<string>();
+  const tcIdRegex = /\[TC-(\d+)\]/g;
+  let tcMatch: RegExpExecArray | null;
+  while ((tcMatch = tcIdRegex.exec(generatedCode)) !== null) {
+    extractedIds.add(`TC-${tcMatch[1]}`);
+  }
+
+  for (const expectedId of testCaseIds) {
+    const normalizedId = expectedId.toUpperCase();
+    if (!extractedIds.has(normalizedId)) {
+      findings.push({
+        category: 'title_format',
+        message: `Expected test case ${normalizedId} not found in generated code.`,
+      });
+    }
+  }
+
+  return findings;
+}
+
 export function reviewGeneratedCode(
   source: string,
   specFile: string,
   iteration: number,
+  testCaseIds: string[] = [],
 ): GeneratedCodeReviewResult {
   const findings: GeneratedCodeReviewFinding[] = [];
   const parsed = ts.createSourceFile(specFile, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TS);
@@ -134,6 +210,10 @@ export function reviewGeneratedCode(
   for (const [pattern, message] of antiPatterns) {
     if (pattern.test(source)) findings.push({ category: 'anti_patterns', message });
   }
+
+  // Validate test title format and expected TC IDs
+  const titleFindings = validateTestTitles(source, testCaseIds);
+  findings.push(...titleFindings);
 
   const lines = source.split(/\r?\n/).length;
   if (lines > 900) findings.push({ category: 'maintainability', message: `Spec has ${lines} lines; split or simplify the generated implementation.` });

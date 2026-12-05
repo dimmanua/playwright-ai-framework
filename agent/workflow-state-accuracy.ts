@@ -35,6 +35,14 @@ interface RemediationRecord {
   updatedAt?: string;
   verifiedAt?: string;
   closedAt?: string;
+  /** Set when the finding behind this remediation was audited as a false positive and closed as not applicable. */
+  disposition?: 'NOT_APPLICABLE_FALSE_POSITIVE';
+  dispositionReason?: string;
+}
+
+/** A closed false-positive remediation never needed a fix, so it carries no Qwen/Playwright success evidence. */
+function isFalsePositiveClosure(record: RemediationRecord): boolean {
+  return record.status === 'closed' && record.disposition === 'NOT_APPLICABLE_FALSE_POSITIVE';
 }
 
 export interface WorkflowStateValidationEvidence {
@@ -360,7 +368,7 @@ export function validateWorkflowStateAccuracy(
     if (record.currentStatus !== record.status) findings.push(finding('STATUS_MISMATCH', `currentStatus ${record.currentStatus || 'missing'} differs from ${record.status}.`, record.issueKey));
     if (!Number.isInteger(record.totalAttempts) || record.totalAttempts !== record.attempts) findings.push(finding('RETRY_COUNT_MISMATCH', 'totalAttempts and attempts are not equal valid integers.', record.issueKey));
     if (record.status === 'closed') {
-      if (record.qwenSucceeded !== true || record.playwrightSucceeded !== true) findings.push(finding('INVALID_CLOSED_STATE', 'Closed remediation lacks successful Qwen and Playwright evidence.', record.issueKey));
+      if (!isFalsePositiveClosure(record) && (record.qwenSucceeded !== true || record.playwrightSucceeded !== true)) findings.push(finding('INVALID_CLOSED_STATE', 'Closed remediation lacks successful Qwen and Playwright evidence.', record.issueKey));
       if (record.lastFailureReason || record.lastError || record.escalationReason || record.escalatedAt || record.escalationDisposition) findings.push(finding('STALE_RESOLVED_METADATA', 'Closed remediation retains active failure/escalation metadata.', record.issueKey));
     }
     if (record.status === 'verified' && record.playwrightSucceeded !== true) findings.push(finding('INVALID_VERIFIED_STATE', 'Verified remediation has no successful Playwright result.', record.issueKey));
@@ -380,8 +388,8 @@ export function validateWorkflowStateAccuracy(
   const workflowSummary = state.data.workflowSummary as { latestExecutionResult?: unknown } | undefined;
   if (!workflowSummary?.latestExecutionResult) findings.push(finding('MISSING_WORKFLOW_SUMMARY', 'Latest execution result summary is missing.'));
   if (workflowSummary?.latestExecutionResult === 'PASSED' && activeEscalations.length > 0) findings.push(finding('CONTRADICTORY_FINAL_RESULT', 'Workflow is summarized as passed while escalations remain active.'));
-  if (workflowSummary?.latestExecutionResult === 'PASSED' && statuses.some((record) =>
-    !['verified', 'closed'].includes(record.status) || record.qwenSucceeded !== true || record.playwrightSucceeded !== true,
+  if (workflowSummary?.latestExecutionResult === 'PASSED' && statuses.some((record) => !isFalsePositiveClosure(record) && (
+    !['verified', 'closed'].includes(record.status) || record.qwenSucceeded !== true || record.playwrightSucceeded !== true),
   )) findings.push(finding('CONTRADICTORY_FINAL_RESULT', 'Workflow is summarized as passed while remediation work is unresolved or unverified.'));
   if (evidence.parentJiraStatus && jiraStatusIsDone(evidence.parentJiraStatus)) {
     const liveStatuses = statuses.filter((record) => Object.prototype.hasOwnProperty.call(evidence.remediationJiraStatuses || {}, record.issueKey));

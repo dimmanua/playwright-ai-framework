@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "strategy": "bounded-v1",
+  "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+  "issueKey": "KAN-99",
+  "testCasesHash": "0d6e4f0155b8f8d44c3ca2fcd5f8ad3e58f1c837c333ce4330d2740cb37d2497",
+  "groupingVersion": 1,
+  "batchSize": 5,
+  "aggregateStatus": "completed",
+  "batches": [
+    {
+      "batchId": "batch-001",
+      "testCaseIds": [
+        "TC-001",
+        "TC-002",
+        "TC-003",
+        "TC-004",
+        "TC-005"
+      ],
+      "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+      "status": "validated",
+      "attempts": 1,
+      "updatedAt": "2026-12-05T09:37:31.576Z",
+      "error": "Batch output absent, stale, or not fully reviewed and validated.",
+      "review": {
+        "classification": "APPROVED",
+        "findings": [],
+        "specHash": "bb2e1adb6307d59ea8b3fdac05c5a08cf1b3e7e3068626b72b8b2ddc8cd63f58"
+      },
+      "validation": {
+        "valid": true,
+        "diagnostics": [],
+        "specHash": "bb2e1adb6307d59ea8b3fdac05c5a08cf1b3e7e3068626b72b8b2ddc8cd63f58"
+      },
+      "sourceHash": "bb2e1adb6307d59ea8b3fdac05c5a08cf1b3e7e3068626b72b8b2ddc8cd63f58"
+    },
+    {
+      "batchId": "batch-002",
+      "testCaseIds": [
+        "TC-006",
+        "TC-007",
+        "TC-008",
+        "TC-009"
+      ],
+      "specFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+      "status": "validated",
+      "attempts": 1,
+      "updatedAt": "2026-12-05T09:39:35.193Z",
+      "error": "Batch output absent, stale, or not fully reviewed and validated.",
+      "review": {
+        "classification": "APPROVED",
+        "findings": [],
+        "specHash": "7817d52793ec3ba52f2007a4701019b29ceff62115baa14b099ec063c64b3517"
+      },
+      "validation": {
+        "valid": true,
+        "diagnostics": [],
+        "specHash": "7817d52793ec3ba52f2007a4701019b29ceff62115baa14b099ec063c64b3517"
+      },
+      "sourceHash": "7817d52793ec3ba52f2007a4701019b29ceff62115baa14b099ec063c64b3517"
+    }
+  ],
+  "updatedAt": "2026-12-05T11:08:46.915Z"
+}

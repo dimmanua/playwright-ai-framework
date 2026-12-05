@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "strategy": "bounded-v1",
+  "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+  "issueKey": "KAN-99",
+  "testCasesHash": "76554f27aaf81ac02f562426fb3afe64e913f0f00e1971053a6ae7a2e6e2aff7",
+  "groupingVersion": 1,
+  "batchSize": 5,
+  "aggregateStatus": "completed",
+  "batches": [
+    {
+      "batchId": "batch-001",
+      "testCaseIds": [
+        "TC-001",
+        "TC-002",
+        "TC-003",
+        "TC-004",
+        "TC-005"
+      ],
+      "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+      "status": "validated",
+      "attempts": 3,
+      "updatedAt": "2026-12-03T10:24:47.820Z",
+      "error": "Batch output absent, stale, or not fully reviewed and validated.",
+      "review": {
+        "classification": "APPROVED",
+        "findings": [],
+        "specHash": "5b63fd43030ff92dee3a8adfd48760609c7a6d48d2452b10da1e56f5b3833828"
+      },
+      "validation": {
+        "valid": true,
+        "diagnostics": [],
+        "specHash": "5b63fd43030ff92dee3a8adfd48760609c7a6d48d2452b10da1e56f5b3833828"
+      },
+      "sourceHash": "5b63fd43030ff92dee3a8adfd48760609c7a6d48d2452b10da1e56f5b3833828"
+    },
+    {
+      "batchId": "batch-002",
+      "testCaseIds": [
+        "TC-006",
+        "TC-007",
+        "TC-008",
+        "TC-009"
+      ],
+      "specFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+      "status": "validated",
+      "attempts": 1,
+      "updatedAt": "2026-12-03T07:11:47.948Z",
+      "error": "Batch output absent, stale, or not fully reviewed and validated.",
+      "review": {
+        "classification": "APPROVED",
+        "findings": [],
+        "specHash": "cd7270cc7b8926e87ca32822fcadc4a0b8fff205bb6480ef4f5c089fdcc7a4e2"
+      },
+      "validation": {
+        "valid": true,
+        "diagnostics": [],
+        "specHash": "cd7270cc7b8926e87ca32822fcadc4a0b8fff205bb6480ef4f5c089fdcc7a4e2"
+      },
+      "sourceHash": "cd7270cc7b8926e87ca32822fcadc4a0b8fff205bb6480ef4f5c089fdcc7a4e2"
+    }
+  ],
+  "updatedAt": "2026-12-05T08:33:27.162Z",
+  "supersededAt": "2026-12-05T09:35:16.222Z",
+  "supersededReason": "Stale manifest: approved Test Cases hash 76554f27aaf81ac02f562426fb3afe64e913f0f00e1971053a6ae7a2e6e2aff7 != 0d6e4f0155b8f8d44c3ca2fcd5f8ad3e58f1c837c333ce4330d2740cb37d2497"
+}

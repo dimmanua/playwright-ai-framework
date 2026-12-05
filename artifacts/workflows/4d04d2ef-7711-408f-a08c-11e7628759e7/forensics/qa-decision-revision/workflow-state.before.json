@@ -1,0 +1,702 @@
+{
+  "version": 10,
+  "issueKey": "KAN-99",
+  "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+  "createdAt": "2026-11-28T17:13:26.671Z",
+  "updatedAt": "2026-12-05T08:33:41.299Z",
+  "stages": {
+    "PREPARATION": {
+      "status": "completed",
+      "startedAt": "2026-11-28T17:13:28.167Z",
+      "completedAt": "2026-11-28T17:13:39.537Z",
+      "updatedAt": "2026-11-28T17:13:39.537Z"
+    },
+    "TEST_CASES": {
+      "status": "completed",
+      "startedAt": "2026-12-03T07:01:47.525Z",
+      "completedAt": "2026-12-03T07:04:17.445Z",
+      "updatedAt": "2026-12-03T07:04:17.445Z"
+    },
+    "JIRA_TEST_CASE_SYNC": {
+      "status": "completed",
+      "startedAt": "2026-12-03T07:04:18.057Z",
+      "completedAt": "2026-12-03T07:04:20.411Z",
+      "updatedAt": "2026-12-03T07:04:20.411Z"
+    },
+    "QA_APPROVAL_GATE": {
+      "status": "completed",
+      "startedAt": "2026-12-03T07:04:20.417Z",
+      "completedAt": "2026-12-03T07:05:41.505Z",
+      "updatedAt": "2026-12-03T07:05:41.505Z"
+    },
+    "QWEN_GENERATION": {
+      "status": "completed",
+      "startedAt": "2026-12-03T10:14:41.389Z",
+      "completedAt": "2026-12-03T10:24:47.830Z",
+      "updatedAt": "2026-12-03T10:24:47.830Z"
+    },
+    "GENERATED_CODE_REVIEW": {
+      "status": "completed",
+      "startedAt": "2026-12-05T08:33:24.569Z",
+      "completedAt": "2026-12-05T08:33:24.578Z",
+      "updatedAt": "2026-12-05T08:33:24.578Z"
+    },
+    "GENERATED_CODE_VALIDATION": {
+      "status": "completed",
+      "startedAt": "2026-12-05T08:33:24.579Z",
+      "completedAt": "2026-12-05T08:33:27.165Z",
+      "updatedAt": "2026-12-05T08:33:27.165Z"
+    },
+    "BEHAVIOR_VALIDATION": {
+      "status": "failed",
+      "startedAt": "2026-12-05T08:33:32.391Z",
+      "updatedAt": "2026-12-05T08:33:41.298Z",
+      "error": "[BEHAVIOR] Generated behavior validation failed. No Playwright tests were run. tests/generated/kan-99/kan-99.batch-001.spec.ts: tests/generated/kan-99/kan-99.batch-001.spec.ts:34:18: locator matched no discovered or live control: page.locator('text=TestMovie123').first() | tests/generated/kan-99/kan-99.batch-001.spec.ts: tests/generated/kan-99/kan-99.batch-001.spec.ts:34:18: locator matched no discovered or live control: page.locator('text=TestMovie123') | tests/generated/kan-99/kan-99.batch-001.spec.ts: tests/generated/kan-99/kan-99.batch-001.spec.ts:23:11: fill() targets a disabled control: page.locator('input[type=\"text\"]').first() | tests/generated/kan-99/kan-99.batch-001.spec.ts: tests/generated/kan-99/kan-99.batch-001.spec.ts:55:11: press() targets a disabled control: page.locator('input[type=\"text\"]').first() | tests/generated/kan-99/kan-99.batch-001.spec.ts: tests/generated/kan-99/kan-99.batch-001.spec.ts:56:11: press() targets a disabled control: page.locator('input[type=\"text\"]').first() | tests/generated/kan-99/kan-99.batch-002.spec.ts: tests/generated/kan-99/kan-99.batch-002.spec.ts:84:21: arguments to locator() are not statically resolvable: page.locator(input.selector) | tests/generated/kan-99/kan-99.batch-002.spec.ts: tests/generated/kan-99/kan-99.batch-002.spec.ts:64:18: locator matched no discovered or live control: page.locator('role=alert') | tests/generated/kan-99/kan-99.batch-002.spec.ts: tests/generated/kan-99/kan-99.batch-002.spec.ts:37:11: fill() targets a disabled control: page.getByRole('textbox', { name: 'Disabled input' })"
+    },
+    "PLAYWRIGHT_EXECUTION": {
+      "status": "pending",
+      "updatedAt": "2026-12-05T08:33:38.168Z"
+    },
+    "JIRA_TEST_CASE_RESULT_SYNC": {
+      "status": "pending",
+      "updatedAt": "2026-12-05T08:33:38.168Z"
+    },
+    "JIRA_SCREENSHOT_SYNC": {
+      "status": "pending",
+      "updatedAt": "2026-12-05T08:33:38.168Z"
+    },
+    "JIRA_COMMENT_SYNC": {
+      "status": "pending",
+      "updatedAt": "2026-12-05T08:33:38.168Z"
+    },
+    "QA_REVIEW": {
+      "status": "pending",
+      "updatedAt": "2026-12-05T08:33:38.168Z"
+    },
+    "REMEDIATION": {
+      "status": "pending",
+      "updatedAt": "2026-12-05T08:33:38.168Z"
+    },
+    "REMEDIATION_EXECUTION": {
+      "status": "pending",
+      "updatedAt": "2026-12-05T08:33:38.168Z"
+    },
+    "REMEDIATION_VERIFICATION": {
+      "status": "pending",
+      "updatedAt": "2026-12-05T08:33:38.168Z"
+    },
+    "REMEDIATION_ESCALATED": {
+      "status": "pending",
+      "updatedAt": "2026-12-05T08:33:38.168Z"
+    },
+    "JIRA_DONE_TRANSITION": {
+      "status": "pending",
+      "updatedAt": "2026-12-05T08:33:38.168Z"
+    },
+    "WORKFLOW_STATE_VALIDATION": {
+      "status": "pending",
+      "updatedAt": "2026-12-05T08:33:38.168Z"
+    }
+  },
+  "data": {
+    "activeJiraStory": {
+      "id": "10108",
+      "key": "KAN-99",
+      "summary": "[validation] E2E Autonomous Workflow Validation 2",
+      "status": "In Progress"
+    },
+    "generatedSpecStrategy": "bounded-v1",
+    "qaApprovalCoverageHash": "4b45da71d47fb45a687fa0351647f88cf6b858b2586944c1f896d23b478ce7b7",
+    "testCaseLifecycle": {
+      "version": 1,
+      "module": "kan-99",
+      "updatedAt": "2026-12-05T08:33:40.657Z",
+      "cases": {
+        "TC-001": {
+          "testCaseId": "TC-001",
+          "title": "Locate all text input fields",
+          "module": "kan-99",
+          "requirementMapping": [
+            "Locate all text input fields"
+          ],
+          "automationStatus": "BLOCKED",
+          "updatedAt": "2026-12-05T08:33:38.732Z",
+          "jiraIssueKey": "KAN-100",
+          "jiraMetadataHash": "d774bbee85a42b76650bb2ab12be5f081936587e852b94aacaecb0259aa654f4",
+          "generatedTestFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+          "generatedTestTitle": "[TC-001] Locate all text input fields",
+          "blockedReason": "Behavior Validation blocked Playwright execution; see persisted behaviorValidation diagnostics."
+        },
+        "TC-002": {
+          "testCaseId": "TC-002",
+          "title": "Enter valid text into supported inputs",
+          "module": "kan-99",
+          "requirementMapping": [
+            "Enter valid text into supported inputs"
+          ],
+          "automationStatus": "BLOCKED",
+          "updatedAt": "2026-12-05T08:33:38.809Z",
+          "jiraIssueKey": "KAN-101",
+          "jiraMetadataHash": "91c25dec7cdfb6665f18d0df6c1bde0079d0a9cb08eb63bb10af658ea830bbe5",
+          "generatedTestFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+          "generatedTestTitle": "[TC-002] Enter valid text into supported inputs",
+          "blockedReason": "Behavior Validation blocked Playwright execution; see persisted behaviorValidation diagnostics."
+        },
+        "TC-003": {
+          "testCaseId": "TC-003",
+          "title": "Verify entered values are persisted via Read Value",
+          "module": "kan-99",
+          "requirementMapping": [
+            "Verify entered values are persisted"
+          ],
+          "automationStatus": "BLOCKED",
+          "updatedAt": "2026-12-05T08:33:38.778Z",
+          "jiraIssueKey": "KAN-102",
+          "jiraMetadataHash": "ab1eafae42d7dacc3de62a6a3a5a144e5104b56e0455b316dbb1a016e7d82187",
+          "generatedTestFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+          "generatedTestTitle": "[TC-003] Verify entered values are persisted via Read Value",
+          "blockedReason": "Behavior Validation blocked Playwright execution; see persisted behaviorValidation diagnostics."
+        },
+        "TC-004": {
+          "testCaseId": "TC-004",
+          "title": "Verify disabled inputs cannot be modified",
+          "module": "kan-99",
+          "requirementMapping": [
+            "Verify disabled inputs cannot be modified"
+          ],
+          "automationStatus": "BLOCKED",
+          "updatedAt": "2026-12-05T08:33:38.745Z",
+          "jiraIssueKey": "KAN-103",
+          "jiraMetadataHash": "eef68657b1ad0b7ff732c7d325203fda1f919618d8e7f5effd867ca82b84e1cb",
+          "generatedTestFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+          "generatedTestTitle": "[TC-004] Verify disabled inputs cannot be modified",
+          "blockedReason": "Behavior Validation blocked Playwright execution; see persisted behaviorValidation diagnostics."
+        },
+        "TC-005": {
+          "testCaseId": "TC-005",
+          "title": "Verify input state is reflected correctly in the UI",
+          "module": "kan-99",
+          "requirementMapping": [
+            "Verify input state is reflected correctly in the UI"
+          ],
+          "automationStatus": "BLOCKED",
+          "updatedAt": "2026-12-05T08:33:38.756Z",
+          "jiraIssueKey": "KAN-104",
+          "jiraMetadataHash": "d7ac3fcfc77c189d6cfd6c5fb9dc92fa912270aa702f2d086356a0cfce828734",
+          "generatedTestFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+          "generatedTestTitle": "[TC-005] Verify input state is reflected correctly in the UI",
+          "blockedReason": "Behavior Validation blocked Playwright execution; see persisted behaviorValidation diagnostics."
+        },
+        "TC-006": {
+          "testCaseId": "TC-006",
+          "title": "Clear field functionality",
+          "module": "kan-99",
+          "requirementMapping": [
+            "Verify Clear Field functionality"
+          ],
+          "automationStatus": "BLOCKED",
+          "updatedAt": "2026-12-05T08:33:39.222Z",
+          "jiraIssueKey": "KAN-105",
+          "jiraMetadataHash": "d98b4ec7dc363bb99dc9fc7f65e16f2e453b2666c780bb5fddb9fbf94f31796f",
+          "generatedTestFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+          "generatedTestTitle": "[TC-006] Clear field functionality",
+          "blockedReason": "Behavior Validation blocked Playwright execution; see persisted behaviorValidation diagnostics."
+        },
+        "TC-007": {
+          "testCaseId": "TC-007",
+          "title": "Negative case - Attempt to modify a disabled input",
+          "module": "kan-99",
+          "requirementMapping": [
+            "Verify disabled inputs cannot be modified"
+          ],
+          "automationStatus": "BLOCKED",
+          "updatedAt": "2026-12-05T08:33:39.735Z",
+          "jiraIssueKey": "KAN-106",
+          "jiraMetadataHash": "f8be356bb1454da1c89896375313c084463878732e323efb79f9b87b78497848",
+          "generatedTestFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+          "generatedTestTitle": "[TC-007] Negative case - Attempt to modify a disabled input",
+          "blockedReason": "Behavior Validation blocked Playwright execution; see persisted behaviorValidation diagnostics."
+        },
+        "TC-008": {
+          "testCaseId": "TC-008",
+          "title": "Verify field validation behavior on empty submission",
+          "module": "kan-99",
+          "requirementMapping": [
+            "Verify field validation behavior if present"
+          ],
+          "automationStatus": "BLOCKED",
+          "updatedAt": "2026-12-05T08:33:40.205Z",
+          "jiraIssueKey": "KAN-107",
+          "jiraMetadataHash": "949569dc64281751a4dc750316f82ffbed4a7ea366e0a636f1bd267a36c6a0fe",
+          "generatedTestFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+          "generatedTestTitle": "[TC-008] Verify field validation behavior on empty submission",
+          "blockedReason": "Behavior Validation blocked Playwright execution; see persisted behaviorValidation diagnostics."
+        },
+        "TC-009": {
+          "testCaseId": "TC-009",
+          "title": "Generate Playwright coverage for discovered input controls",
+          "module": "kan-99",
+          "requirementMapping": [
+            "Generate Playwright coverage for discovered input controls"
+          ],
+          "automationStatus": "BLOCKED",
+          "updatedAt": "2026-12-05T08:33:40.657Z",
+          "jiraIssueKey": "KAN-108",
+          "jiraMetadataHash": "22d4502bd200de3c73e4cf8ad0237b1069c8127064b9727fd39eec6920c04333",
+          "generatedTestFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+          "generatedTestTitle": "[TC-009] Generate Playwright coverage for discovered input controls",
+          "blockedReason": "Behavior Validation blocked Playwright execution; see persisted behaviorValidation diagnostics."
+        }
+      }
+    },
+    "testCasesHash": "76554f27aaf81ac02f562426fb3afe64e913f0f00e1971053a6ae7a2e6e2aff7",
+    "testCaseGeneration": {
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "generatedAt": "2026-12-03T07:04:17.434Z",
+      "model": "qwen3.6:35b-a3b-coding-mtp-q4_K_M",
+      "testCasesHash": "ad92a2cee69c86d92036ba34a40112b9fd51b3a6403470628fd6173b6b80865f",
+      "coverageHash": "4b45da71d47fb45a687fa0351647f88cf6b858b2586944c1f896d23b478ce7b7",
+      "testCaseCount": 9,
+      "caseIds": [
+        "TC-001",
+        "TC-002",
+        "TC-003",
+        "TC-004",
+        "TC-005",
+        "TC-006",
+        "TC-007",
+        "TC-008",
+        "TC-009"
+      ],
+      "scenarioCount": 8,
+      "forensicEvidence": "C:\\Users\\dimman\\playwright-ai-framework\\artifacts\\workflows\\4d04d2ef-7711-408f-a08c-11e7628759e7\\forensics\\test-case-generation\\generation-1796281307526-79662252-c6a5-4089-98e7-2e0913a0f130.json",
+      "artifacts": {
+        "testCases": "artifacts/kan-99/test-cases/test-cases.md",
+        "coverageMatrix": "artifacts/kan-99/test-cases/coverage-matrix.md",
+        "validationReport": "artifacts/kan-99/reviews/test-case-validation.md"
+      }
+    },
+    "testCaseArtifactState": {
+      "version": 1,
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "generationProvenance": {
+        "testCasesHash": "ad92a2cee69c86d92036ba34a40112b9fd51b3a6403470628fd6173b6b80865f",
+        "coverageHash": "4b45da71d47fb45a687fa0351647f88cf6b858b2586944c1f896d23b478ce7b7"
+      },
+      "sourceHashes": {
+        "requirements": "593d744c1993c659ff2d2a488dc1ad1cf88f3dd1aa047df6b6f5c7c35a02b0d2",
+        "siteMap": "6a9fc258403bbdb760ece52e49fa78e3bbd1816153fb890db3c220e972895c0c",
+        "selectors": "f0eca574bec419152f3abd63f80747cc4132924c7bd0c5baaccf9c79ed6f5d68"
+      },
+      "currentCandidate": {
+        "testCasesHash": "76554f27aaf81ac02f562426fb3afe64e913f0f00e1971053a6ae7a2e6e2aff7",
+        "coverageHash": "4b45da71d47fb45a687fa0351647f88cf6b858b2586944c1f896d23b478ce7b7",
+        "status": "APPROVED",
+        "iteration": 2,
+        "updatedAt": "2026-12-03T07:05:41.500Z"
+      },
+      "approved": {
+        "testCasesHash": "76554f27aaf81ac02f562426fb3afe64e913f0f00e1971053a6ae7a2e6e2aff7",
+        "coverageHash": "4b45da71d47fb45a687fa0351647f88cf6b858b2586944c1f896d23b478ce7b7",
+        "iteration": 2,
+        "approvedAt": "2026-12-03T07:05:41.500Z"
+      }
+    },
+    "testCaseTraceability": {
+      "version": 1,
+      "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+      "updatedAt": "2026-12-05T08:33:40.659Z",
+      "mappings": [
+        {
+          "testCaseId": "TC-001",
+          "sourceReferences": [
+            "Locate all text input fields"
+          ],
+          "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
+          "jiraIssueKey": "KAN-100",
+          "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+          "testTitle": "[TC-001] Locate all text input fields",
+          "playwrightResult": null,
+          "playwrightStatus": "BLOCKED",
+          "executionId": null
+        },
+        {
+          "testCaseId": "TC-002",
+          "sourceReferences": [
+            "Enter valid text into supported inputs"
+          ],
+          "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
+          "jiraIssueKey": "KAN-101",
+          "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+          "testTitle": "[TC-002] Enter valid text into supported inputs",
+          "playwrightResult": null,
+          "playwrightStatus": "BLOCKED",
+          "executionId": null
+        },
+        {
+          "testCaseId": "TC-003",
+          "sourceReferences": [
+            "Verify entered values are persisted"
+          ],
+          "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
+          "jiraIssueKey": "KAN-102",
+          "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+          "testTitle": "[TC-003] Verify entered values are persisted via Read Value",
+          "playwrightResult": null,
+          "playwrightStatus": "BLOCKED",
+          "executionId": null
+        },
+        {
+          "testCaseId": "TC-004",
+          "sourceReferences": [
+            "Verify disabled inputs cannot be modified"
+          ],
+          "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
+          "jiraIssueKey": "KAN-103",
+          "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+          "testTitle": "[TC-004] Verify disabled inputs cannot be modified",
+          "playwrightResult": null,
+          "playwrightStatus": "BLOCKED",
+          "executionId": null
+        },
+        {
+          "testCaseId": "TC-005",
+          "sourceReferences": [
+            "Verify input state is reflected correctly in the UI"
+          ],
+          "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
+          "jiraIssueKey": "KAN-104",
+          "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+          "testTitle": "[TC-005] Verify input state is reflected correctly in the UI",
+          "playwrightResult": null,
+          "playwrightStatus": "BLOCKED",
+          "executionId": null
+        },
+        {
+          "testCaseId": "TC-006",
+          "sourceReferences": [
+            "Verify Clear Field functionality"
+          ],
+          "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
+          "jiraIssueKey": "KAN-105",
+          "specFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+          "testTitle": "[TC-006] Clear field functionality",
+          "playwrightResult": null,
+          "playwrightStatus": "BLOCKED",
+          "executionId": null
+        },
+        {
+          "testCaseId": "TC-007",
+          "sourceReferences": [
+            "Verify disabled inputs cannot be modified"
+          ],
+          "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
+          "jiraIssueKey": "KAN-106",
+          "specFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+          "testTitle": "[TC-007] Negative case - Attempt to modify a disabled input",
+          "playwrightResult": null,
+          "playwrightStatus": "BLOCKED",
+          "executionId": null
+        },
+        {
+          "testCaseId": "TC-008",
+          "sourceReferences": [
+            "Verify field validation behavior if present"
+          ],
+          "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
+          "jiraIssueKey": "KAN-107",
+          "specFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+          "testTitle": "[TC-008] Verify field validation behavior on empty submission",
+          "playwrightResult": null,
+          "playwrightStatus": "BLOCKED",
+          "executionId": null
+        },
+        {
+          "testCaseId": "TC-009",
+          "sourceReferences": [
+            "Generate Playwright coverage for discovered input controls"
+          ],
+          "testCaseFile": "artifacts/kan-99/test-cases/test-cases.md",
+          "jiraIssueKey": "KAN-108",
+          "specFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+          "testTitle": "[TC-009] Generate Playwright coverage for discovered input controls",
+          "playwrightResult": null,
+          "playwrightStatus": "BLOCKED",
+          "executionId": null
+        }
+      ]
+    },
+    "caseSyncResults": [
+      {
+        "id": "TC-001",
+        "issueKey": "KAN-100",
+        "created": false
+      },
+      {
+        "id": "TC-002",
+        "issueKey": "KAN-101",
+        "created": false
+      },
+      {
+        "id": "TC-003",
+        "issueKey": "KAN-102",
+        "created": false
+      },
+      {
+        "id": "TC-004",
+        "issueKey": "KAN-103",
+        "created": false
+      },
+      {
+        "id": "TC-005",
+        "issueKey": "KAN-104",
+        "created": false
+      },
+      {
+        "id": "TC-006",
+        "issueKey": "KAN-105",
+        "created": false
+      },
+      {
+        "id": "TC-007",
+        "issueKey": "KAN-106",
+        "created": false
+      },
+      {
+        "id": "TC-008",
+        "issueKey": "KAN-107",
+        "created": false
+      },
+      {
+        "id": "TC-009",
+        "issueKey": "KAN-108",
+        "created": true
+      }
+    ],
+    "qaApprovalGate": {
+      "classification": "APPROVED",
+      "iterations": [
+        {
+          "iteration": 1,
+          "classification": "REQUIRES_REWORK",
+          "contentHash": "ad92a2cee69c86d92036ba34a40112b9fd51b3a6403470628fd6173b6b80865f",
+          "findings": [
+            {
+              "category": "missing_assertions",
+              "message": "TC-008 needs an explicit, observable expected result/assertion.",
+              "testCaseIds": [
+                "TC-008"
+              ]
+            }
+          ],
+          "updatedAt": "2026-12-03T07:04:20.420Z"
+        },
+        {
+          "iteration": 2,
+          "classification": "APPROVED",
+          "contentHash": "76554f27aaf81ac02f562426fb3afe64e913f0f00e1971053a6ae7a2e6e2aff7",
+          "findings": [],
+          "updatedAt": "2026-12-03T07:05:41.499Z"
+        }
+      ],
+      "contentHash": "76554f27aaf81ac02f562426fb3afe64e913f0f00e1971053a6ae7a2e6e2aff7",
+      "findings": [],
+      "approvedAt": "2026-12-03T07:05:41.499Z"
+    },
+    "generatedCodeBatchReviews": {
+      "batch-001": {
+        "classification": "APPROVED",
+        "findings": [],
+        "specHash": "5b63fd43030ff92dee3a8adfd48760609c7a6d48d2452b10da1e56f5b3833828"
+      },
+      "batch-002": {
+        "classification": "APPROVED",
+        "findings": [],
+        "specHash": "cd7270cc7b8926e87ca32822fcadc4a0b8fff205bb6480ef4f5c089fdcc7a4e2"
+      }
+    },
+    "generatedSpecBatchManifest": "C:\\Users\\dimman\\playwright-ai-framework\\artifacts\\workflows\\4d04d2ef-7711-408f-a08c-11e7628759e7\\generated-specs\\manifest.json",
+    "generatedSpecBatchManifestHash": "b91f3d78033e7d6d64426002b150231d2b30f906f73cc39546fea8348c456a55",
+    "specHashes": {
+      "batch-001": "5b63fd43030ff92dee3a8adfd48760609c7a6d48d2452b10da1e56f5b3833828",
+      "batch-002": "cd7270cc7b8926e87ca32822fcadc4a0b8fff205bb6480ef4f5c089fdcc7a4e2"
+    },
+    "generatedCodeValidation": {
+      "status": "passed",
+      "diagnostics": [],
+      "batchCount": 2,
+      "testCaseCount": 9,
+      "updatedAt": "2026-12-05T08:33:27.164Z"
+    },
+    "testCaseBatchTraceability": [
+      {
+        "testCaseId": "TC-001",
+        "jiraIssueKey": "KAN-100",
+        "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+        "testTitle": "[TC-001] Locate all text input fields",
+        "batchId": "batch-001",
+        "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+        "specHash": "5b63fd43030ff92dee3a8adfd48760609c7a6d48d2452b10da1e56f5b3833828"
+      },
+      {
+        "testCaseId": "TC-002",
+        "jiraIssueKey": "KAN-101",
+        "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+        "testTitle": "[TC-002] Enter valid text into supported inputs",
+        "batchId": "batch-001",
+        "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+        "specHash": "5b63fd43030ff92dee3a8adfd48760609c7a6d48d2452b10da1e56f5b3833828"
+      },
+      {
+        "testCaseId": "TC-003",
+        "jiraIssueKey": "KAN-102",
+        "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+        "testTitle": "[TC-003] Verify entered values are persisted via Read Value",
+        "batchId": "batch-001",
+        "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+        "specHash": "5b63fd43030ff92dee3a8adfd48760609c7a6d48d2452b10da1e56f5b3833828"
+      },
+      {
+        "testCaseId": "TC-004",
+        "jiraIssueKey": "KAN-103",
+        "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+        "testTitle": "[TC-004] Verify disabled inputs cannot be modified",
+        "batchId": "batch-001",
+        "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+        "specHash": "5b63fd43030ff92dee3a8adfd48760609c7a6d48d2452b10da1e56f5b3833828"
+      },
+      {
+        "testCaseId": "TC-005",
+        "jiraIssueKey": "KAN-104",
+        "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+        "testTitle": "[TC-005] Verify input state is reflected correctly in the UI",
+        "batchId": "batch-001",
+        "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+        "specHash": "5b63fd43030ff92dee3a8adfd48760609c7a6d48d2452b10da1e56f5b3833828"
+      },
+      {
+        "testCaseId": "TC-006",
+        "jiraIssueKey": "KAN-105",
+        "specFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+        "testTitle": "[TC-006] Clear field functionality",
+        "batchId": "batch-002",
+        "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+        "specHash": "cd7270cc7b8926e87ca32822fcadc4a0b8fff205bb6480ef4f5c089fdcc7a4e2"
+      },
+      {
+        "testCaseId": "TC-007",
+        "jiraIssueKey": "KAN-106",
+        "specFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+        "testTitle": "[TC-007] Negative case - Attempt to modify a disabled input",
+        "batchId": "batch-002",
+        "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+        "specHash": "cd7270cc7b8926e87ca32822fcadc4a0b8fff205bb6480ef4f5c089fdcc7a4e2"
+      },
+      {
+        "testCaseId": "TC-008",
+        "jiraIssueKey": "KAN-107",
+        "specFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+        "testTitle": "[TC-008] Verify field validation behavior on empty submission",
+        "batchId": "batch-002",
+        "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+        "specHash": "cd7270cc7b8926e87ca32822fcadc4a0b8fff205bb6480ef4f5c089fdcc7a4e2"
+      },
+      {
+        "testCaseId": "TC-009",
+        "jiraIssueKey": "KAN-108",
+        "specFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+        "testTitle": "[TC-009] Generate Playwright coverage for discovered input controls",
+        "batchId": "batch-002",
+        "executionId": "4d04d2ef-7711-408f-a08c-11e7628759e7",
+        "specHash": "cd7270cc7b8926e87ca32822fcadc4a0b8fff205bb6480ef4f5c089fdcc7a4e2"
+      }
+    ],
+    "testCaseAutomationMapping": {
+      "automated": [
+        "TC-001",
+        "TC-002",
+        "TC-003",
+        "TC-004",
+        "TC-005",
+        "TC-006",
+        "TC-007",
+        "TC-008",
+        "TC-009"
+      ],
+      "blocked": [],
+      "mappings": [
+        {
+          "testCaseId": "TC-001",
+          "jiraIssueKey": "KAN-100",
+          "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+          "testTitle": "[TC-001] Locate all text input fields"
+        },
+        {
+          "testCaseId": "TC-002",
+          "jiraIssueKey": "KAN-101",
+          "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+          "testTitle": "[TC-002] Enter valid text into supported inputs"
+        },
+        {
+          "testCaseId": "TC-003",
+          "jiraIssueKey": "KAN-102",
+          "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+          "testTitle": "[TC-003] Verify entered values are persisted via Read Value"
+        },
+        {
+          "testCaseId": "TC-004",
+          "jiraIssueKey": "KAN-103",
+          "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+          "testTitle": "[TC-004] Verify disabled inputs cannot be modified"
+        },
+        {
+          "testCaseId": "TC-005",
+          "jiraIssueKey": "KAN-104",
+          "specFile": "tests/generated/kan-99/kan-99.batch-001.spec.ts",
+          "testTitle": "[TC-005] Verify input state is reflected correctly in the UI"
+        },
+        {
+          "testCaseId": "TC-006",
+          "jiraIssueKey": "KAN-105",
+          "specFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+          "testTitle": "[TC-006] Clear field functionality"
+        },
+        {
+          "testCaseId": "TC-007",
+          "jiraIssueKey": "KAN-106",
+          "specFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+          "testTitle": "[TC-007] Negative case - Attempt to modify a disabled input"
+        },
+        {
+          "testCaseId": "TC-008",
+          "jiraIssueKey": "KAN-107",
+          "specFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+          "testTitle": "[TC-008] Verify field validation behavior on empty submission"
+        },
+        {
+          "testCaseId": "TC-009",
+          "jiraIssueKey": "KAN-108",
+          "specFile": "tests/generated/kan-99/kan-99.batch-002.spec.ts",
+          "testTitle": "[TC-009] Generate Playwright coverage for discovered input controls"
+        }
+      ]
+    },
+    "behaviorValidation": {
+      "status": "failed",
+      "diagnostics": [
+        "tests/generated/kan-99/kan-99.batch-001.spec.ts: tests/generated/kan-99/kan-99.batch-001.spec.ts:34:18: locator matched no discovered or live control: page.locator('text=TestMovie123').first()",
+        "tests/generated/kan-99/kan-99.batch-001.spec.ts: tests/generated/kan-99/kan-99.batch-001.spec.ts:34:18: locator matched no discovered or live control: page.locator('text=TestMovie123')",
+        "tests/generated/kan-99/kan-99.batch-001.spec.ts: tests/generated/kan-99/kan-99.batch-001.spec.ts:23:11: fill() targets a disabled control: page.locator('input[type=\"text\"]').first()",
+        "tests/generated/kan-99/kan-99.batch-001.spec.ts: tests/generated/kan-99/kan-99.batch-001.spec.ts:55:11: press() targets a disabled control: page.locator('input[type=\"text\"]').first()",
+        "tests/generated/kan-99/kan-99.batch-001.spec.ts: tests/generated/kan-99/kan-99.batch-001.spec.ts:56:11: press() targets a disabled control: page.locator('input[type=\"text\"]').first()",
+        "tests/generated/kan-99/kan-99.batch-002.spec.ts: tests/generated/kan-99/kan-99.batch-002.spec.ts:84:21: arguments to locator() are not statically resolvable: page.locator(input.selector)",
+        "tests/generated/kan-99/kan-99.batch-002.spec.ts: tests/generated/kan-99/kan-99.batch-002.spec.ts:64:18: locator matched no discovered or live control: page.locator('role=alert')",
+        "tests/generated/kan-99/kan-99.batch-002.spec.ts: tests/generated/kan-99/kan-99.batch-002.spec.ts:37:11: fill() targets a disabled control: page.getByRole('textbox', { name: 'Disabled input' })"
+      ],
+      "checkedLocators": 9,
+      "specHash": "24c96f180fc9ce79c197d2ae2c4b73ea96f42e0255355416e67bdab36423abed",
+      "discoveryHash": "f4c725f165f2f65add102c75fe39e4c6bb3a3e02411e51d66cce50ebe4c90b7d",
+      "updatedAt": "2026-12-05T08:33:38.166Z"
+    }
+  }
+}

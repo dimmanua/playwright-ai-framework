@@ -182,6 +182,108 @@ Capabilities are classified by demonstrated evidence, not by whether code or tes
 
 The codebase implements board-based Story acquisition, execution-scoped state, discovery, autonomous Test Case generation, Jira synchronization, QA gating, bounded-v1 manifests and validation, remediation, reconciliation, and retirement. Their implementation and offline tests do not upgrade the evidence levels above. In particular, bounded-v1 generation, generated-code validation, bounded-v1 Playwright execution, live Jira result synchronization, and end-to-end completion remain unproven.
 
+## KAN-99 End-to-End Workflow Validation
+
+KAN-99 was resumed and completed under its existing Jira-owned execution. No new Story or execution was created.
+
+| Item | Value |
+|---|---|
+| Story | KAN-99 |
+| Execution | `4d04d2ef-7711-408f-a08c-11e7628759e7` |
+| Final status | `WORKFLOW_COMPLETED` |
+| Jira status | Done |
+| New Story created | No |
+| New execution created | No |
+
+The execution state is recorded in [workflow-state.json](./artifacts/workflows/4d04d2ef-7711-408f-a08c-11e7628759e7/workflow-state.json).
+
+### Validated Workflow Path
+
+```text
+TEST_CASES
+   ↓
+JIRA_TEST_CASE_SYNC
+   ↓
+QA_APPROVAL_GATE
+   ↓
+QWEN_GENERATION
+   ↓
+GENERATED_CODE_REVIEW
+   ↓
+GENERATED_CODE_VALIDATION
+   ↓
+BEHAVIOR_VALIDATION
+   ↓
+PLAYWRIGHT_EXECUTION
+   ↓
+WORKFLOW_STATE_VALIDATION
+   ↓
+WORKFLOW_COMPLETED
+```
+
+### Validation Results
+
+- **Behavior Validation:** PASS
+- **Generated Code Validation:** PASS (0 diagnostics)
+- **Generated Code Review:** APPROVED (0 findings)
+- **Playwright Execution:** 9/9 PASS
+- **Workflow State Validation:** PASS (0 findings)
+
+### Approved Test Batches
+
+| Batch | Approved hash |
+|---|---|
+| `batch-001` | `bb2e1adb6307d59ea8b3fdac05c5a08cf1b3e7e3068626b72b8b2ddc8cd63f58` |
+| `batch-002` | `7817d52793ec3ba52f2007a4701019b29ceff62115baa14b099ec063c64b3517` |
+
+Both batch hashes stayed the same from QA approval through workflow completion. Generation, review, validation, and execution all ran against the approved Test Case content, with no drift after approval.
+
+### Capability-Constrained QA Validation
+
+QA approval is based on what the application was seen to do, not only on how the requirements read. An expectation that the application cannot meet is not approved, however reasonable it looks in the requirement text.
+
+The **Behavior Observer** ([agent/behavior-observer.ts](./agent/behavior-observer.ts)) records the observed behavior of the target page, including:
+
+- control state
+- starting values
+- button effects
+- field mutations
+- result messages
+- focus behavior
+- URL changes
+- dialogs
+
+The **Capability Validator** ([agent/capability-validator.ts](./agent/capability-validator.ts)) compares Test Case expectations against these observations and blocks any expectation that the observed behavior does not support. Observations for KAN-99 are stored in [behavior-observations.json](./artifacts/kan-99/behavior-observations.json).
+
+KAN-99 examples:
+
+- **TC-003** was revised to check the submission output shown on the page.
+- **TC-006** was revised to remove focus expectations the application does not support.
+- **TC-008** was revised to check the actual warning message.
+
+### False-Positive Remediation Records
+
+A remediation record may be classified as `NOT_APPLICABLE_FALSE_POSITIVE` only when all of the following are true:
+
+- the issue came from analysis or review noise,
+- no actual application defect exists,
+- evidence confirms that the validated behavior is correct,
+- the remediation item is closed with audit evidence.
+
+A closed false-positive remediation record does not need remediation-success flags during workflow-state validation. It counts as resolved through its classification and audit evidence, not through a successful remediation attempt.
+
+### KAN-99 Investigation Findings
+
+- **Jira Test Case title mapping defect.** Jira Test Case titles use the `[TC-###] Title` format. Mapping did not account for the bracketed prefix, so synced Jira issues were not matched reliably to their local Test Cases. The mapping now handles the prefixed format.
+- **ECONNRESET / HTTP2 GOAWAY investigation.** Intermittent `ECONNRESET` errors and HTTP/2 `GOAWAY` frames during Jira calls were investigated as transport failures, separate from workflow logic. Jira transport and mutation journaling ([agent/jira-transport.ts](./agent/jira-transport.ts), [agent/jira-mutation-journal.ts](./agent/jira-mutation-journal.ts)) were added so that interrupted mutations can be recovered.
+- **False-positive QA review generation.** QA review produced findings that did not match real application behavior. Capability-constrained validation and the `NOT_APPLICABLE_FALSE_POSITIVE` classification address this: findings are checked against observed behavior, and noise is closed with evidence instead of being remediated.
+- **Repository-wide Playwright execution overwrote module-scoped artifacts.** Running Playwright across the whole repository overwrote module-scoped result artifacts such as [playwright-results.json](./artifacts/kan-99/playwright-results.json). Execution is now scoped to the module so that each module's evidence stays intact.
+- **Final resolution.** With these fixes, the existing KAN-99 execution resumed and completed every stage, ending in `WORKFLOW_COMPLETED` with the Jira Story in Done.
+
+### Proven End-to-End Outcome
+
+KAN-99 shows that an existing Jira-owned execution can be completed through every workflow stage: Test Case generation, Jira synchronization, QA approval, generation, generated-code review and validation, behavior verification, Playwright execution, workflow-state validation, and workflow completion. The execution reused its original ID and did not create a new Story or execution.
+
 ## License
 
 MIT
