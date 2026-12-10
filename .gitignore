@@ -16,3 +16,13 @@ artifacts/screenshots/
 !/readme-evidence-taxonomy-update-report.md
 copilot-instructions.md
 *report.md
+
+# Generated run output: large or temporary, never commit
+dist/
+screenshots/
+artifacts/**/screenshots/
+artifacts/workflows/*/forensics/
+playwright-results*.json
+*.bak
+*output*.txt
+!artifacts/**/qwen-output.txt
