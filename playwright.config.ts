@@ -6,12 +6,12 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 1 : undefined,
+  workers: process.env.CI ? 2 : undefined,
   reporter: process.env.QA_FACTORY_PLAYWRIGHT_JSON_REPORT
     ? [
-        ['html'],
-        ['json', { outputFile: process.env.QA_FACTORY_PLAYWRIGHT_JSON_REPORT }],
-      ]
+      ['html'],
+      ['json', { outputFile: process.env.QA_FACTORY_PLAYWRIGHT_JSON_REPORT }],
+    ]
     : 'html',
   use: {
     baseURL: 'https://qaplayground.com',

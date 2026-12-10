@@ -2,7 +2,7 @@ import { test, expect } from '../../fixtures/step-screenshot-fixture';
 
 const TARGET_URL = 'https://qaplayground.com/practice/radio-checkbox';
 
-test('[TC-001] Positive - Select radio button in plan group', async ({ page, step }) => {
+test('[TC-001] Positive - Select radio button in plan group', { tag: '@smoke' }, async ({ page, step }) => {
   await step('Navigate to target URL', async () => {
     await page.goto(TARGET_URL);
   });

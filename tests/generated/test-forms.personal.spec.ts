@@ -1,7 +1,7 @@
 import { expect, test } from '../fixtures/forms-fixture';
 
 test.describe('Forms - Personal Details', () => {
-  test('TC-005: accepts valid personal details', async ({ page, step }) => {
+  test('TC-005: accepts valid personal details', { tag: '@smoke' }, async ({ page, step }) => {
     await step('Fills valid personal details', async () => {
       await page.getByLabel('First Name').fill('Ada');
       await page.getByLabel('Last Name').fill('Lovelace');

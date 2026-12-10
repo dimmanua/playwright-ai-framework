@@ -2,7 +2,7 @@ import { test, expect } from '../../fixtures/step-screenshot-fixture';
 
 const BASE_URL = 'https://qaplayground.com/practice/input-fields';
 
-test('[TC-001] Locate all text input fields', async ({ page, step }) => {
+test('[TC-001] Locate all text input fields', { tag: '@smoke' }, async ({ page, step }) => {
   await step('Navigate to target URL', async () => {
     await page.goto(BASE_URL);
   });

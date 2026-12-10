@@ -1,7 +1,7 @@
 import { expect, test } from '../../fixtures/input-fields-fixture';
 
 test.describe('Input Fields — core interactions', () => {
-  test('TC-001: loads the page with Practice selected', async ({
+  test('TC-001: loads the page with Practice selected', { tag: '@smoke' }, async ({
     inputFieldsPage,
     page,
   }) => {
@@ -19,7 +19,7 @@ test.describe('Input Fields — core interactions', () => {
     await expect(inputFieldsPage.movieNameInput).toBeVisible();
   });
 
-  test('TC-002: submits a typical movie name', async ({
+  test('TC-002: submits a typical movie name', { tag: '@smoke' }, async ({
     inputFieldsPage,
   }) => {
     await inputFieldsPage.movieNameInput.fill('The Matrix');

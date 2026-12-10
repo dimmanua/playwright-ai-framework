@@ -7,7 +7,7 @@ test.describe('KAN-81: Alerts and Dialogs', () => {
     await page.goto(BASE_URL);
   });
 
-  test('TC-001: Info dialog opens after its trigger is clicked', async ({ page, step }) => {
+  test('TC-001: Info dialog opens after its trigger is clicked', { tag: '@smoke' }, async ({ page, step }) => {
     await step('Click Open Info Dialog button', async () => {
       await page.getByRole('button', { name: 'Open Info Dialog' }).click();
     });

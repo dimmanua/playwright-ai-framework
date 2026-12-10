@@ -287,7 +287,7 @@ test.describe('KAN-1 Dropdowns', () => {
     });
   });
 
-  test('TC-011: City combobox filters and selects Pune', async ({ page, step }) => {
+  test('TC-011: City combobox filters and selects Pune', { tag: '@smoke' }, async ({ page, step }) => {
     const cityCombobox = page.getByRole('combobox', { name: 'City' });
     const cityResults = page.getByRole('listbox', { name: 'City results' });
 

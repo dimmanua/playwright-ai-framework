@@ -1,7 +1,7 @@
 import { expect, test } from '../fixtures/forms-fixture';
 
 test.describe('Forms - Login', () => {
-  test('TC-001: accepts valid login credentials', async ({ page, step }) => {
+  test('TC-001: accepts valid login credentials', { tag: '@smoke' }, async ({ page, step }) => {
     await step('Fills login credentials', async () => {
       await page.getByLabel('Email').fill('qa.user@example.com');
       await page.locator('#login-password').fill('Secure123');
